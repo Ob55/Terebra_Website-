@@ -12,12 +12,13 @@
 <meta property="og:image" content="https://terebraagri.co.ke/logo/logo.jpg">
 <meta property="og:url" content="https://terebraagri.co.ke/where-we-work">
 <link rel="stylesheet" href="/css/style.css">
+<link href="https://unpkg.com/maplibre-gl@4.5.0/dist/maplibre-gl.css" rel="stylesheet">
 </head>
 <body>
 
 <nav>
   <div class="nav-in">
-    <a href="/" class="nav-logo"><img src="/logo/logo.png" alt="Terebra Agri Services" height="34" width="auto"></a>
+    <a href="/" class="nav-logo"><img src="/logo/logo.png" alt="Terebra Agri Services" height="46" width="auto"></a>
     <button class="burger" aria-label="Menu">&#9776;</button>
     <div class="nav-links">
       <a href="/">Home</a>
@@ -38,37 +39,8 @@
     <h1>On the ground across Kenya.</h1>
     <p class="lede">Terebra services are in use today in Matiliku, Kigogoini and Kiptangwanyi, with further sites under assessment for agricultural leasing across the country.</p>
     <div class="map-wrap" style="margin-top:36px">
-      <div class="map-card">
-        <svg viewBox="0 0 590 700" role="img" aria-label="Map of Kenya showing Terebra locations" style="width:100%;height:auto">
-          <defs>
-            <linearGradient id="ke" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#e9f5e0"/><stop offset="1" stop-color="#d9edcb"/>
-            </linearGradient>
-          </defs>
-          <path d="M22,428 L31,367 L34,340 L46,318 L65,286 L81,266 L92,224 L87,184 L57,111 L26,73 L95,17 L159,46 L224,58 L306,115 L360,122 L425,97 L517,92 L564,92 L503,171 L503,360 L503,418 L542,475 L496,515 L445,571 L425,605 L412,636 L391,663 L381,678 L286,610 L272,568 L218,533 Z"
-            fill="url(#ke)" stroke="#9CC183" stroke-width="2.5" stroke-linejoin="round"/>
-          <path d="M167,58 L177,88 L190,136 L204,160 L194,184 L180,143 L163,88 Z" fill="#bfe3f2" stroke="#9cc9dd" stroke-width="1.5"/>
-          <text x="210" y="150" class="map-label dim" font-size="11">L. Turkana</text>
-
-          <!-- Nairobi reference -->
-          <circle cx="219" cy="448" r="3.5" fill="#22301f"/>
-          <text x="230" y="452" class="map-label dim">Nairobi</text>
-
-          <!-- Active sites -->
-          <circle cx="272" cy="496" r="9" class="dot-a pulse"/><circle cx="272" cy="496" r="9" class="dot-a"/>
-          <text x="286" y="500" class="map-label">Matiliku</text>
-          <circle cx="228" cy="391" r="9" class="dot-a pulse"/><circle cx="228" cy="391" r="9" class="dot-a"/>
-          <text x="242" y="386" class="map-label">Kigogoini</text>
-          <circle cx="177" cy="396" r="9" class="dot-a pulse"/><circle cx="177" cy="396" r="9" class="dot-a"/>
-          <text x="60" y="415" class="map-label">Kiptangwanyi</text>
-
-          <!-- Potential -->
-          <circle cx="408" cy="564" r="7" class="dot-p"/><text x="420" y="568" class="map-label dim">Galana</text>
-          <circle cx="90" cy="372" r="7" class="dot-p"/><text x="102" y="368" class="map-label dim">Kano Plains</text>
-          <circle cx="95" cy="291" r="7" class="dot-p"/><text x="107" y="288" class="map-label dim">Trans Nzoia</text>
-          <circle cx="200" cy="342" r="7" class="dot-p"/><text x="212" y="338" class="map-label dim">Laikipia</text>
-          <circle cx="297" cy="524" r="7" class="dot-p"/><text x="309" y="528" class="map-label dim">Kibwezi</text>
-        </svg>
+      <div>
+        <div id="map" role="img" aria-label="Satellite map of Kenya showing Terebra locations"></div>
         <div class="legend">
           <span><i style="background:var(--green)"></i>Services in use</span>
           <span><i style="background:#9aa39a"></i>Potential land for agricultural leasing</span>
@@ -91,7 +63,7 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <span class="foot-logo"><img src="/logo/logo.png" alt="Terebra Agri Services" height="30"></span>
+        <span class="foot-logo"><img src="/logo/logo.png" alt="Terebra Agri Services" height="38"></span>
         <p style="font-size:.9rem;max-width:40ch">Institutional-grade agri-services across the production and post-harvest value chain, for crops and livestock across Kenya.</p>
       </div>
       <div>
@@ -116,5 +88,66 @@
 </footer>
 
 <script src="/js/main.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.5.0/dist/maplibre-gl.js"></script>
+<script>
+(function(){
+  var mapEl = document.getElementById('map');
+  if(!mapEl) return;
+
+  var map = new maplibregl.Map({
+    container: 'map',
+    style: {
+      version: 8,
+      sources: {
+        'esri-satellite': {
+          type: 'raster',
+          tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+          tileSize: 256,
+          attribution: '&copy; Esri'
+        }
+      },
+      layers: [{
+        id: 'satellite',
+        type: 'raster',
+        source: 'esri-satellite'
+      }]
+    },
+    center: [37.0, -0.5],
+    zoom: 5.8,
+    maxZoom: 12,
+    minZoom: 5,
+    attributionControl: false
+  });
+
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-right');
+  map.addControl(new maplibregl.AttributionControl({compact:true}), 'bottom-right');
+
+  var locations = [
+    {name:'Matiliku', county:'Makueni County', status:'active', desc:'Agri-services and utilities in active delivery.', lng:37.657, lat:-1.950},
+    {name:'Kigogoini', county:'Nyeri County', status:'active', desc:'Farm management and produce handling operations.', lng:36.952, lat:-0.428},
+    {name:'Kiptangwanyi', county:'Nakuru County', status:'active', desc:'Site services and production support.', lng:36.080, lat:-0.303},
+    {name:'Galana', county:'Kilifi / Tana River', status:'potential', desc:'Potential land for agricultural leasing.', lng:39.85, lat:-2.83},
+    {name:'Kano Plains', county:'Kisumu', status:'potential', desc:'Potential land for agricultural leasing.', lng:34.75, lat:-0.10},
+    {name:'Trans Nzoia', county:'Trans Nzoia', status:'potential', desc:'Potential land for agricultural leasing.', lng:34.95, lat:1.05},
+    {name:'Laikipia', county:'Laikipia', status:'potential', desc:'Potential land for agricultural leasing.', lng:36.85, lat:0.15},
+    {name:'Kibwezi', county:'Makueni', status:'potential', desc:'Potential land for agricultural leasing.', lng:37.97, lat:-2.42}
+  ];
+
+  map.on('load', function(){
+    locations.forEach(function(loc){
+      var el = document.createElement('div');
+      el.className = 'map-marker ' + (loc.status === 'active' ? 'active' : 'potential');
+
+      var popup = new maplibregl.Popup({offset:12, closeButton:false})
+        .setHTML('<h4>'+loc.name+'</h4><p>'+loc.county+'</p><p>'+loc.desc+'</p>');
+
+      new maplibregl.Marker({element:el})
+        .setLngLat([loc.lng, loc.lat])
+        .setPopup(popup)
+        .addTo(map);
+    });
+  });
+})();
+</script>
 </body>
 </html>

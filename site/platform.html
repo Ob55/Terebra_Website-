@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Platform | Terebra Agri Services</title>
-<meta name="description" content="A proprietary digital platform providing traceability, verified records and client reporting for every parcel, service and consignment.">
+<meta name="description" content="Run farm operations, manage outgrowers and track every parcel and consignment on Terebra's proprietary digital platform. Register for access.">
 <link rel="canonical" href="https://terebraagri.co.ke/platform">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Platform | Terebra Agri Services">
-<meta property="og:description" content="A proprietary digital platform providing traceability, verified records and client reporting for every parcel, service and consignment.">
+<meta property="og:description" content="Run farm operations, manage outgrowers and track every parcel and consignment on Terebra's proprietary digital platform.">
 <meta property="og:image" content="https://terebraagri.co.ke/logo/logo.jpg">
 <meta property="og:url" content="https://terebraagri.co.ke/platform">
 <link rel="stylesheet" href="/css/style.css">
@@ -17,7 +17,7 @@
 
 <nav>
   <div class="nav-in">
-    <a href="/" class="nav-logo"><img src="/logo/logo.png" alt="Terebra Agri Services" height="34" width="auto"></a>
+    <a href="/" class="nav-logo"><img src="/logo/logo.png" alt="Terebra Agri Services" height="46" width="auto"></a>
     <button class="burger" aria-label="Menu">&#9776;</button>
     <div class="nav-links">
       <a href="/">Home</a>
@@ -33,16 +33,31 @@
 <div class="page">
 
 <section>
+  <div class="wrap">
+    <p class="kick">The Terebra platform</p>
+    <h1>Your farm operations, managed and measured in one place.</h1>
+    <p class="lede">Our proprietary digital platform is the backbone of every Terebra engagement. It is purpose-built for running farm operations, managing outgrower programmes, tracking utilities and maintaining full traceability from parcel to consignment.</p>
+
+    <div class="plat-features">
+      <div class="card"><h3>Farm operations</h3><p>Plan seasons, assign tasks, record field activities and track production against targets, all with time-stamped evidence.</p></div>
+      <div class="card"><h3>Outgrower management</h3><p>Register, verify and manage neighbouring producers. Track deliveries, quality grading and payments in one place.</p></div>
+      <div class="card"><h3>Utilities monitoring</h3><p>Metered water and power with real-time availability tracking, verified against contracted service levels.</p></div>
+      <div class="card"><h3>Tenure &amp; compliance</h3><p>Parcel register with verified ownership, Land Control Board consents and data protection built in from day one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
   <div class="wrap map-wrap">
     <div>
-      <p class="kick">The Terebra platform</p>
-      <h1>Proprietary software. Proven service.</h1>
-      <p class="lede">Our digital platform is the backbone of every engagement. It holds the authoritative record of every parcel, tenure document, consent, metered service and consignment, and turns them into traceability our clients can rely on.</p>
+      <p class="kick">Capabilities</p>
+      <h2>Proprietary software. Proven service.</h2>
       <div style="margin-top:22px;color:var(--grey);font-size:.98rem;line-height:2">
         <div><span class="tick">&#10003;</span>Parcel and tenure register with verified ownership records</div>
         <div><span class="tick">&#10003;</span>Metered water and power with availability verified against contract</div>
         <div><span class="tick">&#10003;</span>Field activities and works captured with time, place and evidence</div>
         <div><span class="tick">&#10003;</span>Traceability per consignment from field to dispatch</div>
+        <div><span class="tick">&#10003;</span>Outgrower registration, deliveries and quality grading</div>
         <div><span class="tick">&#10003;</span>A secure client view of your sites, only your sites</div>
         <div><span class="tick">&#10003;</span>Built for Kenya's Data Protection Act from the first record</div>
       </div>
@@ -73,13 +88,54 @@
   </div>
 </section>
 
+<!-- Registration -->
+<section id="register">
+  <div class="wrap">
+    <div class="reg-section">
+      <h2>Register on the platform</h2>
+      <p class="lede" style="margin-bottom:28px">Whether you are a client, landowner, outgrower or partner, register your interest and our team will set up your access.</p>
+      <form id="platform-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+        <div class="hp" aria-hidden="true">
+          <label>Do not fill this out</label>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="reg-grid">
+          <div class="field"><label for="pn">Full name</label><input id="pn" name="name" placeholder="Your name" required><span class="field-error">Please enter your name</span></div>
+          <div class="field"><label for="po">Organisation</label><input id="po" name="organisation" placeholder="Company or institution"></div>
+          <div class="field"><label for="pe">Email</label><input id="pe" name="email" type="email" placeholder="you@company.com" required><span class="field-error">Please enter a valid email</span></div>
+          <div class="field"><label for="pp">Phone</label><input id="pp" name="phone" type="tel" placeholder="+254 7XX XXX XXX"></div>
+        </div>
+        <div class="field"><label for="pr">I am a</label>
+          <select id="pr" name="role">
+            <option value="">Select your role</option>
+            <option>Farm manager or agronomist</option>
+            <option>Outgrower or smallholder</option>
+            <option>Investor or institution</option>
+            <option>Landowner</option>
+            <option>Buyer or off-taker</option>
+            <option>Government or development partner</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label for="pm">Tell us about your interest</label><textarea id="pm" name="message" rows="3" placeholder="What you want to use the platform for"></textarea></div>
+        <div class="consent">
+          <input type="checkbox" id="plat-consent">
+          <label for="plat-consent">I agree that Terebra Agri Services may use this information to set up my platform access and contact me. See our <a href="/privacy" style="color:var(--green-deep);text-decoration:underline">privacy notice</a>.</label>
+        </div>
+        <button class="btn btn-green" type="submit">Register interest</button>
+        <div class="form-status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
 </div>
 
 <footer>
   <div class="wrap">
     <div class="cols">
       <div>
-        <span class="foot-logo"><img src="/logo/logo.png" alt="Terebra Agri Services" height="30"></span>
+        <span class="foot-logo"><img src="/logo/logo.png" alt="Terebra Agri Services" height="38"></span>
         <p style="font-size:.9rem;max-width:40ch">Institutional-grade agri-services across the production and post-harvest value chain, for crops and livestock across Kenya.</p>
       </div>
       <div>

@@ -8,7 +8,6 @@
     burger.addEventListener('click', function(){
       navLinks.classList.toggle('open');
     });
-    // Close menu when a link is clicked (mobile)
     navLinks.querySelectorAll('a').forEach(function(a){
       a.addEventListener('click', function(){
         navLinks.classList.remove('open');
@@ -19,12 +18,6 @@
   // Navigation: set active class based on current page
   var path = window.location.pathname.replace(/\/$/,'').replace(/\.html$/,'');
   var pageName = path.split('/').pop() || 'index';
-  var navMap = {
-    'index':'/', '':'/',
-    'about':'/about', 'services':'/services',
-    'platform':'/platform', 'where-we-work':'/where-we-work',
-    'contact':'/contact'
-  };
   document.querySelectorAll('.nav-links a:not(.nav-cta)').forEach(function(a){
     var href = a.getAttribute('href');
     var isActive = false;
@@ -72,17 +65,26 @@
     timer = setInterval(function(){ show(cur+1); },5200);
   }
 
-  // Contact form (only on Contact page)
-  var form = document.getElementById('contact-form');
-  if(form){
-    var fields = {
-      cn: {required:true, msg:'Please enter your name'},
-      ce: {required:true, msg:'Please enter a valid email', validate: function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }},
-      cm: {required:true, msg:'Please enter a message'}
-    };
+  // Form handler (shared between contact and platform forms)
+  function initForm(formId, consentId){
+    var form = document.getElementById(formId);
+    if(!form) return;
+
+    var fields = {};
+    form.querySelectorAll('[required]').forEach(function(el){
+      var id = el.id;
+      var cfg = {required:true, msg:'This field is required'};
+      if(el.type === 'email'){
+        cfg.msg = 'Please enter a valid email';
+        cfg.validate = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+      }
+      if(el.tagName === 'TEXTAREA') cfg.msg = 'Please enter a message';
+      fields[id] = cfg;
+    });
 
     function validateField(id){
       var el = document.getElementById(id);
+      if(!el) return true;
       var field = el.closest('.field');
       var cfg = fields[id];
       if(!cfg) return true;
@@ -116,20 +118,22 @@
       });
       if(!allValid) return;
 
-      var consent = document.getElementById('consent');
-      if(consent && !consent.checked){
-        var statusEl = form.querySelector('.form-status');
-        statusEl.className = 'form-status error';
-        statusEl.textContent = 'Please agree to the privacy notice before submitting.';
-        return;
+      if(consentId){
+        var consent = document.getElementById(consentId);
+        if(consent && !consent.checked){
+          var statusEl = form.querySelector('.form-status');
+          statusEl.className = 'form-status error';
+          statusEl.textContent = 'Please agree to the privacy notice before submitting.';
+          return;
+        }
       }
 
       var btn = form.querySelector('button[type="submit"]');
+      var originalText = btn.textContent;
       btn.disabled = true;
       btn.textContent = 'Sending...';
 
       var data = new FormData(form);
-      // Remove honeypot from submission
       data.delete('_gotcha');
 
       fetch(form.action, {
@@ -140,22 +144,27 @@
         var statusEl = form.querySelector('.form-status');
         if(res.ok){
           statusEl.className = 'form-status success';
-          statusEl.textContent = 'Message sent. Thank you. We will come back to you within two working days.';
+          statusEl.textContent = formId === 'platform-form'
+            ? 'Registration received. Our team will be in touch to set up your access.'
+            : 'Message sent. Thank you. We will come back to you within two working days.';
           form.reset();
           btn.textContent = 'Sent';
         } else {
           statusEl.className = 'form-status error';
           statusEl.textContent = 'Something went wrong. Please email us at info@terebraagri.co.ke instead.';
           btn.disabled = false;
-          btn.textContent = 'Send message';
+          btn.textContent = originalText;
         }
       }).catch(function(){
         var statusEl = form.querySelector('.form-status');
         statusEl.className = 'form-status error';
         statusEl.textContent = 'Something went wrong. Please email us at info@terebraagri.co.ke instead.';
         btn.disabled = false;
-        btn.textContent = 'Send message';
+        btn.textContent = originalText;
       });
     });
   }
+
+  initForm('contact-form', 'consent');
+  initForm('platform-form', 'plat-consent');
 })();
