@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://terebraagri.co.ke/sitemap.xml
