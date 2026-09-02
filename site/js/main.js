@@ -167,4 +167,29 @@
 
   initForm('contact-form', 'consent');
   initForm('platform-form', 'plat-consent');
+
+  // Nav shadow on scroll
+  var nav = document.querySelector('nav');
+  if(nav){
+    var onScroll = function(){
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+  }
+
+  // Scroll-reveal animations
+  var revealEls = document.querySelectorAll('section > .wrap, .stats, .svc-grid, .plat-features, .mv, .dark-band, .contact-grid, .map-wrap, .reg-section');
+  if(revealEls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    revealEls.forEach(function(el){ el.classList.add('reveal'); });
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(function(el){ observer.observe(el); });
+  }
 })();
