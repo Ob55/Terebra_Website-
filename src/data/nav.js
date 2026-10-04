@@ -4,6 +4,7 @@ export const navLinks = [
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Platform', to: '/platform' },
+  { label: 'Products', to: '/products' },
   { label: 'Where we work', to: '/where-we-work' },
 ]
 
@@ -11,6 +12,7 @@ export const footerCompanyLinks = [
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Platform', to: '/platform' },
+  { label: 'Products', to: '/products' },
   { label: 'Where we work', to: '/where-we-work' },
 ]
 

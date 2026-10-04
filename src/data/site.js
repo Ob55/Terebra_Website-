@@ -31,6 +31,11 @@ export const pageMeta = {
     description:
       'The Terebra platform runs farm operations, outgrower programmes, metered utilities and tenure records with full traceability from parcel to consignment.',
   },
+  '/products': {
+    title: 'Products — Terebra Agri Services',
+    description:
+      'Products grown, processed and packed in Kenya. Our flagship product lines are coming soon.',
+  },
   '/where-we-work': {
     title: 'Where we work — Terebra Agri Services',
     description:

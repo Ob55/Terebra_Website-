@@ -43,7 +43,7 @@ export default function Navbar() {
   }, [])
 
   const linkClass = ({ isActive }) =>
-    `relative rounded-full px-3.5 py-2 text-sm font-medium transition-all duration-ui ease-soft ${
+    `relative whitespace-nowrap rounded-full px-2 py-2 text-[13px] font-medium lg:px-3.5 lg:text-sm transition-all duration-ui ease-soft ${
       isActive
         ? 'bg-forest text-white'
         : 'text-ink/80 hover:-translate-y-0.5 hover:text-ink motion-reduce:transform-none'
@@ -63,7 +63,7 @@ export default function Navbar() {
         <Logo imgClassName={scrolled ? 'h-7 sm:h-8' : 'h-8 sm:h-10'} />
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label="Primary">
           {navLinks.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.to === '/'} className={linkClass}>
               {link.label}
@@ -71,7 +71,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden shrink-0 md:block">
           <Button to="/contact" variant="primary">
             Talk to us
           </Button>

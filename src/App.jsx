@@ -5,6 +5,7 @@ import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Services from './pages/Services.jsx'
 import Platform from './pages/Platform.jsx'
+import Products from './pages/Products.jsx'
 import WhereWeWork from './pages/WhereWeWork.jsx'
 import Contact from './pages/Contact.jsx'
 import Privacy from './pages/Privacy.jsx'
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
         <Route path="/platform" element={<Platform />} />
+        <Route path="/products" element={<Products />} />
         <Route path="/where-we-work" element={<WhereWeWork />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy" element={<Privacy />} />
