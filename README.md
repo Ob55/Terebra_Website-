@@ -68,7 +68,7 @@ public/
   hero/               # the photographs that cycle behind the hero (+ CREDITS.txt)
   hero-field.jpg      # farm photo from the mockup — source for og-image.jpg
   og-image.jpg        # 1200×630 social preview card
-  favicon-32.png, icon-192.png, icon-512.png, apple-touch-icon.png
+  favicon.ico (16/32/48), favicon.png (96), icon-192.png, icon-512.png, apple-touch-icon.png
   robots.txt, sitemap.xml
   _headers            # security headers for static hosting
   _redirects          # SPA fallback for client-side routing
