@@ -1,0 +1,42 @@
+Pillar photography credits
+==========================
+
+Placeholder photographs for the seven sections of /360-approach, used until
+TereBra supplies its own. They are not photographs of TereBra’s work.
+Each is cropped to 4:3 and resized; crops of CC BY-SA originals are shared
+under the same licence. Replace the files and update src/data/pillarPhotos.js.
+
+restore-1200.webp / restore-800.webp
+  "Young mangroves (halophytes).jpg" by Queen Asali
+  CC BY 4.0 — https://creativecommons.org/licenses/by/4.0
+  Source: https://commons.wikimedia.org/wiki/File:Young_mangroves_(halophytes).jpg
+
+grow-1200.webp / grow-800.webp
+  "Africa Food Security 20 (10665337483).jpg" by Kate Holt/AusAID
+  CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
+  Source: https://commons.wikimedia.org/wiki/File:Africa_Food_Security_20_(10665337483).jpg
+
+preserve-1200.webp / preserve-800.webp
+  "A2613-Nairobi National Museum-Warbugia ugadensis.jpg" by A2613
+  CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+  Source: https://commons.wikimedia.org/wiki/File:A2613-Nairobi_National_Museum-Warbugia_ugadensis.jpg
+
+discover-1200.webp / discover-800.webp
+  "Africa Food Security Research 6 (10665380363).jpg" by Kate Holt/AusAID
+  CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
+  Source: https://commons.wikimedia.org/wiki/File:Africa_Food_Security_Research_6_(10665380363).jpg
+
+nourish-1200.webp / nourish-800.webp
+  "Terere harvesting.jpg" by Anitah Pezz
+  CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+  Source: https://commons.wikimedia.org/wiki/File:Terere_harvesting.jpg
+
+empower-1200.webp / empower-800.webp
+  "Women smallholder farmers in Kenya.jpg" by McKay Savage from London, UK
+  CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
+  Source: https://commons.wikimedia.org/wiki/File:Women_smallholder_farmers_in_Kenya.jpg
+
+renew-1200.webp / renew-800.webp
+  "Rachel the tireless tree planter, Kenya photo 2.jpg" by Caroletravis
+  CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+  Source: https://commons.wikimedia.org/wiki/File:Rachel_the_tireless_tree_planter,_Kenya_photo_2.jpg

@@ -2,12 +2,21 @@ import Section from '../components/Section.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { IconPin, IconMail, IconPhone } from '../components/icons/Icons.jsx'
+import { IconPin, IconMail, IconPhone, IconChat } from '../components/icons/Icons.jsx'
+import { ADDRESS, EMAIL, PHONE, PHONE_HREF, WHATSAPP_URL } from '../data/site.js'
 
 const contactInfo = [
-  { Icon: IconPin, title: 'Nairobi, Kenya', note: 'Serving sites across the country' },
-  { Icon: IconMail, title: 'info@terebra.africa', note: 'General and client enquiries' },
-  { Icon: IconPhone, title: '+254 726 535 597', note: 'Monday to Friday, 8am to 5pm EAT' },
+  { Icon: IconChat, title: 'WhatsApp', note: 'The quickest way to reach us', href: WHATSAPP_URL, external: true },
+  { Icon: IconMail, title: EMAIL, note: 'All enquiries', href: `mailto:${EMAIL}` },
+  { Icon: IconPhone, title: PHONE, note: 'Monday to Friday, 8am to 5pm EAT', href: PHONE_HREF },
+  {
+    Icon: IconPin,
+    title: ADDRESS.street,
+    note: `${ADDRESS.locality} · ${ADDRESS.postal}`,
+    href: ADDRESS.mapUrl,
+    external: true,
+    linkLabel: 'Open in Google Maps',
+  },
 ]
 
 export default function Contact() {
@@ -16,41 +25,35 @@ export default function Contact() {
       <SectionHeading
         eyebrow="Contact us"
         as="h1"
-        title="Tell us what you want to grow."
-        intro="Whether you are an investor, an institution, a landowner or a producer, we will come back to you within two working days."
+        title="Let’s restore the land together."
+        intro="Restoration projects, partnerships, consultancy, products, research or media: choose what your enquiry is about and it reaches the right person. We reply within two working days."
       />
 
-      <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-        {/* Form */}
+      <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         <Reveal variant="left" className="rounded-card border border-line bg-surface p-6 shadow-card sm:p-8">
           <ContactForm />
         </Reveal>
 
-        {/* Info sidebar */}
-        <div className="flex flex-col gap-6 lg:max-w-md lg:justify-self-end">
-          <ul className="space-y-5">
-            {contactInfo.map(({ Icon, title, note }, i) => (
-              <Reveal as="li" key={title} delay={i * 80} variant="right" className="group flex items-start gap-3.5">
+        <ul className="flex flex-col gap-6 lg:max-w-md lg:justify-self-end">
+          {contactInfo.map(({ Icon, title, note, href, external, linkLabel }, i) => (
+            <Reveal as="li" key={title} delay={i * 80} variant="right">
+              <a
+                href={href}
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                className="group flex items-start gap-3.5"
+              >
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-badge-bg text-brand-700 transition-transform duration-ui ease-soft group-hover:scale-110 motion-reduce:transform-none">
                   <Icon width={20} height={20} />
                 </span>
-                <div>
-                  <p className="font-semibold text-ink">{title}</p>
-                  <p className="text-sm text-body">{note}</p>
-                </div>
-              </Reveal>
-            ))}
-          </ul>
-
-          <Reveal variant="right" delay={240} className="rounded-card border border-line bg-muted p-6">
-            <h3 className="text-base font-semibold text-ink">Landowners</h3>
-            <p className="mt-2 text-sm leading-relaxed text-body">
-              Own agricultural land in Kenya? Terebra structures fair, transparent, long-term
-              land-access arrangements and keeps your land productive and well cared for. Ask us how
-              it works.
-            </p>
-          </Reveal>
-        </div>
+                <span>
+                  <span className="block font-semibold text-ink group-hover:underline">{title}</span>
+                  <span className="block text-sm text-body">{note}</span>
+                  {linkLabel && <span className="mt-1 block text-sm font-medium text-brand-800">{linkLabel} →</span>}
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </Section>
   )

@@ -3,15 +3,18 @@ import useSeo from './hooks/useSeo.js'
 import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
-import Services from './pages/Services.jsx'
-import Platform from './pages/Platform.jsx'
+import ThreeSixty from './pages/ThreeSixty.jsx'
+import LandRestoration from './pages/LandRestoration.jsx'
+import Consultancy from './pages/Consultancy.jsx'
+import KnowledgeKeepers from './pages/KnowledgeKeepers.jsx'
+import OurBrands from './pages/OurBrands.jsx'
 import Products from './pages/Products.jsx'
-import WhereWeWork from './pages/WhereWeWork.jsx'
+import Impact from './pages/Impact.jsx'
 import Contact from './pages/Contact.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Terms from './pages/Terms.jsx'
 import Credits from './pages/Credits.jsx'
-import ScopingCall from './pages/ScopingCall.jsx'
+import Consultation from './pages/Consultation.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
@@ -20,17 +23,20 @@ export default function App() {
 
   return (
     <Routes>
-      {/* Standalone conversion landing page — its own minimal chrome */}
-      <Route path="/scoping-call" element={<ScopingCall />} />
+      {/* Conversion landing page — shared nav, its own short footer */}
+      <Route path="/consultation" element={<Consultation />} />
 
       {/* Main site — shared nav + footer */}
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/platform" element={<Platform />} />
+        <Route path="/360-approach" element={<ThreeSixty />} />
+        <Route path="/land-restoration" element={<LandRestoration />} />
+        <Route path="/consultancy" element={<Consultancy />} />
+        <Route path="/knowledge-keepers" element={<KnowledgeKeepers />} />
+        <Route path="/our-brands" element={<OurBrands />} />
         <Route path="/products" element={<Products />} />
-        <Route path="/where-we-work" element={<WhereWeWork />} />
+        <Route path="/impact" element={<Impact />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />

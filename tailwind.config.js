@@ -4,37 +4,41 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Brand tokens extracted from the Terebra mockups
+        // TereBra palette — Strategy & Developer Reference v2 (8 Dec 2026)
         brand: {
-          // vivid lime-green accent — CTAs, badges, checkmarks, progress
-          DEFAULT: '#7ed957',
-          500: '#6dcb45',
-          600: '#57b733',
-          700: '#3f9a22',
-          // darkest step — small text on white/muted (WCAG AA)
-          800: '#2f7d2f',
-          // deep green used in the logo wordmark
-          ink: '#1f6b2e',
+          // TereBra green #7AC943 — CTAs and accents on Forest (5.8:1)
+          DEFAULT: '#7AC943',
+          500: '#6BBA36',
+          600: '#5FA82F',
+          // icons and graphics on light (≥3:1)
+          700: '#4A8A25',
+          // green text on white / ivory (AA: 5.6:1 / 5.1:1)
+          800: '#3D7420',
+          ink: '#1F3D2B',
         },
         forest: {
-          // dark feature bands / footer
-          DEFAULT: '#0e1f14',
-          900: '#0a1710',
-          800: '#12271a',
-          700: '#1b3524',
+          // Forest #1F3D2B — dark bands, footer, anchor colour
+          DEFAULT: '#1F3D2B',
+          900: '#172E20',
+          800: '#24452F',
+          700: '#2E5239',
         },
-        ink: '#111714', // near-black body headings
-        body: '#5b6660', // muted body text
-        line: '#e7e9e4', // subtle borders
-        surface: '#ffffff',
-        muted: '#f4f6f1', // light gray-green section fill
+        gold: '#C8A24A', // Savannah gold — accents on Forest (4.9:1)
+        soil: '#8B4A2B', // Soil — warm accent text on ivory (6.1:1)
+        ochre: '#C98B2E',
+        ink: '#2B2B2B', // Charcoal — headings
+        body: '#5E6158', // body text (6.3:1 on white)
+        line: '#E6E0D2', // warm hairline
+        surface: '#FFFFFF',
+        muted: '#F7F3EA', // Warm ivory section fill
         badge: {
-          bg: '#e4f5de',
-          fg: '#2f7d2f',
+          bg: '#E8F3DD',
+          fg: '#3D7420',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Work Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
       },
       maxWidth: {
         container: '2000px',

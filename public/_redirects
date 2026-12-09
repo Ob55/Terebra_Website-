@@ -1,3 +1,9 @@
-# SPA fallback — serve index.html for client-side routes (Netlify / Cloudflare Pages).
-# Without this, deep links like /platform return 404 on a static host.
+# Old routes from the previous site → their new homes (Netlify / Cloudflare Pages).
+/platform        /consultancy        301
+/services        /consultancy        301
+/where-we-work   /land-restoration   301
+/scoping-call    /consultation       301
+
+# SPA fallback — serve index.html for client-side routes.
+# Without this, deep links like /consultancy return 404 on a static host.
 /*    /index.html   200

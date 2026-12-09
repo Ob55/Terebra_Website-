@@ -5,7 +5,7 @@ import Reveal from '../components/Reveal.jsx'
 import Prose from '../components/Prose.jsx'
 
 // DRAFT. The processing described here matches what this website actually
-// does today (three enquiry forms, no cookies, no analytics, no ad tech).
+// does today (enquiry forms, a WhatsApp link, no cookies, no analytics, no ad tech).
 // Placeholders in [BRACKETS] need real values, and a Kenyan data-protection
 // practitioner should review the final text before launch.
 export default function Privacy() {
@@ -25,8 +25,8 @@ export default function Privacy() {
 
           <h2>Who we are</h2>
           <p>
-            Terebra Agri Services Ltd ([COMPANY REGISTRATION NUMBER]) of [REGISTERED ADDRESS],
-            Nairobi, Kenya is the data controller for personal data submitted through this
+            Terebra Agri Services Ltd (PVT-OD16985J), trading as TereBra, of Sharp Center, off
+            Wambui Road, Muthaiga, Nairobi (P.O. Box 65551-00607, Kamiti), Kenya is the data controller for personal data submitted through this
             website. For any question about this notice, or to exercise the rights set out below,
             contact us at <a href="mailto:info@terebra.africa">info@terebra.africa</a> or
             [DATA PROTECTION CONTACT].
@@ -35,16 +35,18 @@ export default function Privacy() {
           <h2>What we collect</h2>
           <p>
             We only collect what you type into one of our forms. Depending on the form, that is
-            your name, email address, organisation, phone number, the role you select, and the
-            free-text description of what you want to grow, raise or source. We do not buy
+            your name, email address, organisation, phone number, the type of enquiry you select,
+            where your land is, and the message you write to us. We do not buy
             personal data, and we do not collect special categories of personal data through this
             website.
           </p>
 
           <h2>Why we use it</h2>
           <p>
-            We use your details to reply to your enquiry, prepare a scoping note, set up platform
-            access where you have asked for it, and keep a record of the engagement. The lawful
+            We use your details to reply to your enquiry, route it to the right team (restoration,
+            partnerships, consultancy, products, research or media), arrange a consultation or site
+            visit where you have asked for one, add you to the TereBra Botanicals waitlist if you
+            chose it, and keep a record of the engagement. The lawful
             basis is your consent, given when you submit the form, and our legitimate interest in
             responding to business enquiries.
           </p>
@@ -53,13 +55,14 @@ export default function Privacy() {
           <p>
             This website sets no cookies and runs no analytics, advertising or tracking scripts.
             Nothing about your visit is recorded beyond the standard request logs kept by our
-            hosting provider, [HOSTING PROVIDER], for security and reliability.
+            hosting provider, Vercel Inc., for security and reliability.
           </p>
 
           <h2>Who else sees it</h2>
           <p>
             Form submissions are delivered to us through [FORM PROVIDER], which processes them on
-            our instructions. We do not sell personal data or share it for marketing. We disclose
+            our instructions. If you choose to contact us on WhatsApp, your messages are handled by
+            WhatsApp under its own privacy policy as well as this notice. We do not sell personal data or share it for marketing. We disclose
             data to third parties only where the law requires it, or where a professional adviser
             needs it to act for us under a duty of confidentiality.
           </p>

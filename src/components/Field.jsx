@@ -2,7 +2,9 @@
  * Accessible labelled form control. Renders an input, textarea, or select
  * based on `as`. Shows an inline error message wired up via aria-describedby.
  */
-export default function Field({
+import { forwardRef } from 'react'
+
+const Field = forwardRef(function Field({
   as = 'input',
   name,
   label,
@@ -12,7 +14,7 @@ export default function Field({
   className = '',
   children,
   ...rest
-}) {
+}, ref) {
   const id = `field-${name}`
   const describedBy = error ? `${id}-error` : undefined
 
@@ -36,6 +38,7 @@ export default function Field({
       {as === 'textarea' ? (
         <textarea
           id={id}
+          ref={ref}
           name={name}
           rows={4}
           aria-invalid={error ? 'true' : undefined}
@@ -46,6 +49,7 @@ export default function Field({
       ) : as === 'select' ? (
         <select
           id={id}
+          ref={ref}
           name={name}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy}
@@ -57,6 +61,7 @@ export default function Field({
       ) : (
         <input
           id={id}
+          ref={ref}
           name={name}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy}
@@ -72,4 +77,6 @@ export default function Field({
       )}
     </div>
   )
-}
+})
+
+export default Field

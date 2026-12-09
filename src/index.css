@@ -1,8 +1,9 @@
-@import '@fontsource/inter/400.css';
-@import '@fontsource/inter/500.css';
-@import '@fontsource/inter/600.css';
-@import '@fontsource/inter/700.css';
-@import '@fontsource/inter/800.css';
+@import '@fontsource/fraunces/400.css';
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/fraunces/400-italic.css';
+@import '@fontsource/work-sans/400.css';
+@import '@fontsource/work-sans/500.css';
+@import '@fontsource/work-sans/600.css';
 
 @tailwind base;
 @tailwind components;
@@ -33,11 +34,12 @@
     @apply bg-surface text-body font-sans antialiased;
   }
 
-  /* Bold, tight display headings — matches the mockup's grotesk feel */
+  /* Fraunces headings — warm, slightly organic serif (Brand Book) */
   h1,
   h2,
   h3 {
-    @apply text-ink font-bold tracking-tightish;
+    @apply font-display font-semibold text-ink;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
@@ -117,17 +119,6 @@
     animation: map-ping 3s var(--ease-out) infinite;
   }
 
-  /* Meter fill used by the platform data panel: grows to --meter once the
-     surrounding .reveal has entered the viewport. */
-  .meter-fill {
-    width: 0;
-    transition: width 900ms var(--ease-out);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  .reveal.is-visible .meter-fill {
-    width: var(--meter, 0%);
-  }
 }
 
 @keyframes beat-rise {

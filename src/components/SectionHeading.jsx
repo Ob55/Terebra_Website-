@@ -26,7 +26,7 @@ export default function SectionHeading({
 
   const heading = (
     <>
-      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      {eyebrow && <Eyebrow className={tone === 'light' ? 'text-brand' : ''}>{eyebrow}</Eyebrow>}
       <TitleTag
         className={`mt-3 text-3xl leading-[1.1] sm:text-4xl ${titleColor} ${titleClassName}`}
       >

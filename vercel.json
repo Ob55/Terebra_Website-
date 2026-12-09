@@ -4,6 +4,28 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/platform",
+      "destination": "/consultancy",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/consultancy",
+      "permanent": true
+    },
+    {
+      "source": "/where-we-work",
+      "destination": "/land-restoration",
+      "permanent": true
+    },
+    {
+      "source": "/scoping-call",
+      "destination": "/consultation",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
@@ -51,6 +73,24 @@
     },
     {
       "source": "/hero/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/pillars/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/photos/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

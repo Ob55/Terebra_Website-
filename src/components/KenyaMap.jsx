@@ -26,7 +26,7 @@ export default function KenyaMap({ className = '' }) {
         viewBox={`-2 -2 ${MAP_WIDTH + 4} ${MAP_HEIGHT + 4}`}
         className="h-auto w-full overflow-visible"
         role="img"
-        aria-label="Map of Kenya showing Terebra service locations in Makueni, Nyeri and Nakuru counties, and further production areas under assessment"
+        aria-label="Map of Kenya showing active TereBra sites in Makueni, Nyeri and Nakuru counties, and further areas under assessment"
       >
         {/* Outer border: thick strokes are painted over by the fills below,
             so only the national outline survives. */}

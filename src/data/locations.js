@@ -4,7 +4,7 @@ export const locations = [
   {
     name: 'Matiliku, Makueni County',
     county: 'Makueni',
-    note: 'Agri services and utilities in active delivery.',
+    note: 'An active TereBra site.',
     status: 'in-service',
     lon: 37.5364,
     lat: -1.9482,
@@ -14,7 +14,7 @@ export const locations = [
   {
     name: 'Kigogoini, Nyeri County',
     county: 'Nyeri',
-    note: 'Farm management and produce handling operations.',
+    note: 'An active TereBra site.',
     status: 'in-service',
     lon: 36.8837,
     lat: -0.458,
@@ -22,14 +22,14 @@ export const locations = [
   {
     name: 'Kiptangwanyi, Nakuru County',
     county: 'Nakuru',
-    note: 'Site services and production support.',
+    note: 'An active TereBra site.',
     status: 'in-service',
     lon: 36.1167,
     lat: -0.5644,
   },
   {
     name: 'Galana (Kilifi / Tana River), Kano Plains (Kisumu), Trans Nzoia, Laikipia, Kibwezi (Makueni)',
-    note: 'Regions where Terebra has identified potential production areas for agricultural development. Speak to us about siting your next programme.',
+    note: 'Areas TereBra is assessing for future work. Speak to us about land you would like to restore.',
     status: 'under-assessment',
     // Plotted individually on the map from the list above.
     areas: [
@@ -46,6 +46,6 @@ export const locations = [
 export const reference = { name: 'Nairobi', lon: 36.8173, lat: -1.289 }
 
 export const locationStatusLabels = {
-  'in-service': 'In service',
+  'in-service': 'Active',
   'under-assessment': 'Under assessment',
 }

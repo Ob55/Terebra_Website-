@@ -24,14 +24,14 @@ export default function Terms() {
 
           <h2>Who publishes this site</h2>
           <p>
-            This website is published by Terebra Agri Services Ltd ([COMPANY REGISTRATION NUMBER]),
-            a company incorporated in Kenya with its registered office at [REGISTERED ADDRESS],
-            Nairobi.
+            This website is published by Terebra Agri Services Ltd (PVT-OD16985J),
+            trading as TereBra, a company incorporated in Kenya, of Sharp Center, off Wambui Road,
+            Muthaiga, Nairobi.
           </p>
 
           <h2>The information here is indicative</h2>
           <p>
-            Descriptions of our services, sites, figures and platform features are provided for
+            Descriptions of our services, sites, figures, brands and products are provided for
             information. They are not an offer, a warranty, or advice you should act on without
             speaking to us. Nothing on this site forms a contract or a commitment to deliver a
             particular result on a particular site.
@@ -46,7 +46,7 @@ export default function Terms() {
 
           <h2>Intellectual property</h2>
           <p>
-            The Terebra name, logo, copy, photography and the design of this site belong to Terebra
+            The TereBra name, logo, copy, photography and the design of this site belong to Terebra
             Agri Services Ltd or its licensors. You may read, quote and link to this site. You may
             not copy it wholesale, or reuse our brand assets, without written permission.
           </p>

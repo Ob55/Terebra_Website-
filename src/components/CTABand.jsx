@@ -9,7 +9,7 @@ import { IconArrowRight } from './icons/Icons.jsx'
 export default function CTABand({
   title,
   intro,
-  cta = 'Book a scoping call',
+  cta = 'Talk to us',
   to = '/contact',
 }) {
   return (

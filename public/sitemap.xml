@@ -2,57 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.terebra.africa/</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.terebra.africa/about</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.terebra.africa/services</loc>
-    <lastmod>2026-09-18</lastmod>
+    <loc>https://www.terebra.africa/360-approach</loc>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.terebra.africa/platform</loc>
-    <lastmod>2026-09-18</lastmod>
+    <loc>https://www.terebra.africa/land-restoration</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.terebra.africa/consultancy</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.terebra.africa/knowledge-keepers</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.terebra.africa/our-brands</loc>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.terebra.africa/products</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.7</priority>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.terebra.africa/where-we-work</loc>
-    <lastmod>2026-09-18</lastmod>
-    <priority>0.7</priority>
+    <loc>https://www.terebra.africa/impact</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.terebra.africa/contact</loc>
-    <lastmod>2026-09-18</lastmod>
-    <priority>0.7</priority>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.terebra.africa/scoping-call</loc>
-    <lastmod>2026-09-18</lastmod>
-    <priority>0.6</priority>
+    <loc>https://www.terebra.africa/consultation</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.terebra.africa/privacy</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.terebra.africa/terms</loc>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://www.terebra.africa/credits</loc>
-    <lastmod>2026-09-18</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.2</priority>
-  </url>
-  <url>
-    <loc>https://www.terebra.africa/terms</loc>
-    <lastmod>2026-09-18</lastmod>
-    <priority>0.3</priority>
   </url>
 </urlset>

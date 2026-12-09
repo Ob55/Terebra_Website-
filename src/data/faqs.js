@@ -1,27 +1,23 @@
-// FAQ for the scoping-call landing page.
-export const scopingFaqs = [
+// FAQ for the "Book a consultation" page.
+export const consultationFaqs = [
   {
-    q: 'Do we have to buy or lease land?',
-    a: 'No. Terebra can structure land access on your behalf, or operate on land you already control. We advise on the arrangement that fits your risk appetite.',
+    q: 'Who do you work with?',
+    a: 'Landowners and farmers, NGOs and conservancies, county governments, CSR teams, funders and institutions: anyone with land to restore or an agricultural enterprise to strengthen.',
   },
   {
-    q: 'What does Terebra actually run?',
-    a: 'The full value chain: land strategy and tenure, utilities and infrastructure, farm management against agronomic targets, and post-harvest handling and delivery.',
+    q: 'What can a consultation cover?',
+    a: 'Land restoration, regenerative farming, food and feed value chains, livestock and bees, nurseries and agribusiness advisory, singly or together.',
   },
   {
-    q: 'Where do you operate?',
-    a: 'Services are live in Matiliku, Kigogoini and Kiptangwanyi, with further production areas under assessment across Kenya.',
+    q: 'Do you supply indigenous seedlings?',
+    a: 'Our nurseries propagate African indigenous trees and shrubs. Tell us about your site and we will advise on species and quantities.',
   },
   {
-    q: 'How is my crop and consignment tracked?',
-    a: 'Every parcel, litre and consignment is on the record in our platform, with field events captured by time, place and evidence — traceable from field to dispatch.',
+    q: 'Do you visit the site?',
+    a: 'Yes. Most restoration work starts with a site visit to understand the soil, water, rainfall and what already grows there.',
   },
   {
-    q: 'Can I engage you for one site or several?',
-    a: 'Either. We run single sites and multi-site programmes, including outgrower networks registered and managed under one auditable programme.',
-  },
-  {
-    q: 'What happens after the scoping call?',
-    a: 'We turn the conversation into a written scope: what land, what utilities, what targets and what it will take to deliver, so you can decide with the numbers in front of you.',
+    q: 'What happens after the consultation?',
+    a: 'We write up what we discussed and what we recommend, so you can decide on the next step with the detail in front of you.',
   },
 ]

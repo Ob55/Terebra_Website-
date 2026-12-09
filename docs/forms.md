@@ -1,11 +1,27 @@
 # Forms
 
-Three forms share one implementation: **Contact** (`/contact`), **Register on the
-platform** (`/platform`) and **Book a scoping call** (`/scoping-call`).
+Two form components share one implementation:
+
+- **`ContactForm`**: on `/contact`, and inline on `/land-restoration` with
+  `type="restoration"` fixed.
+- **`ConsultationForm`**: on `/consultation`.
+
+## Routing by enquiry type
+
+Every submission carries an `enquiry_type` field so it can be routed (brief: "Enquiry
+forms that route by type"): `restoration`, `partnership`, `consultancy`, `products`
+(which includes the TereBra Botanicals waitlist), `research`, `media` or `other`. The
+list lives in `src/data/enquiryTypes.js`. Link to `/contact?type=<value>` to preselect
+one; it is applied after mount, so the prerendered HTML still hydrates cleanly. Most
+form services can filter or forward on a field value; set up one rule per type.
+
+All forms also require the data-protection consent checkbox (`ConsentCheckbox`), and
+ask only for what is needed: name, email and a message. Phone and organisation are
+optional.
 
 ## How it works
 
-All three use the [`useFormSubmit`](../src/hooks/useFormSubmit.js) hook and the shared
+All of them use the [`useFormSubmit`](../src/hooks/useFormSubmit.js) hook and the shared
 [`Field`](../src/components/Field.jsx) control:
 
 1. **Client-side validation** — required fields + email format. Invalid fields show an

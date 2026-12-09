@@ -23,26 +23,6 @@ export function IconStrategy(props) {
   )
 }
 
-export function IconInfrastructure(props) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M4 21V9l8-5 8 5v12" />
-      <path d="M9 21v-6h6v6" />
-      <path d="M4 13h16" />
-    </svg>
-  )
-}
-
-export function IconManage(props) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M3 21h18" />
-      <path d="M6 21v-8M12 21V7M18 21v-5" />
-      <path d="M4 9l6-4 4 3 6-4" />
-    </svg>
-  )
-}
-
 export function IconHarvest(props) {
   return (
     <svg {...base} {...props}>
@@ -90,15 +70,6 @@ export function IconDrop(props) {
   )
 }
 
-export function IconChart(props) {
-  return (
-    <svg {...base} {...props}>
-      <path d="M4 4v16h16" />
-      <path d="M8 16l3-4 3 2 4-6" />
-    </svg>
-  )
-}
-
 export function IconTruck(props) {
   return (
     <svg {...base} {...props}>
@@ -106,15 +77,6 @@ export function IconTruck(props) {
       <path d="M14 9h4l3 3v3h-7z" />
       <circle cx="7" cy="18" r="1.8" />
       <circle cx="17" cy="18" r="1.8" />
-    </svg>
-  )
-}
-
-export function IconSun(props) {
-  return (
-    <svg {...base} {...props}>
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
     </svg>
   )
 }
@@ -171,24 +133,56 @@ export function IconPhone(props) {
   )
 }
 
-// Map service-data icon keys to components so pages stay declarative.
-export const serviceIcons = {
-  strategy: IconStrategy,
-  infrastructure: IconInfrastructure,
-  manage: IconManage,
-  harvest: IconHarvest,
-  outgrower: IconOutgrower,
-  compliance: IconCompliance,
+export function IconTree(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 21v-7" />
+      <path d="M12 14c-4.4 0-7-2.6-7-6a7 7 0 0 1 14 0c0 3.4-2.6 6-7 6Z" />
+      <path d="M9 21h6" />
+    </svg>
+  )
 }
 
-// Icon row shown under the Home hero.
-export const heroStepIcons = [
-  IconSeed,
-  IconLeaf,
-  IconDrop,
-  IconManage,
-  IconTruck,
-  IconChart,
-  IconSun,
-  IconCompliance,
-]
+export function IconBee(props) {
+  return (
+    <svg {...base} {...props}>
+      <ellipse cx="12" cy="14" rx="4" ry="5.5" />
+      <path d="M8.3 12h7.4M8.3 15.5h7.4" />
+      <path d="M10 8.8C8 5 4.5 5.5 4.5 8s3 3.4 5.5 2.6M14 8.8C16 5 19.5 5.5 19.5 8s-3 3.4-5.5 2.6" />
+    </svg>
+  )
+}
+
+export function IconBook(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" />
+      <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" />
+      <path d="M9 7h7" />
+    </svg>
+  )
+}
+
+export function IconChat(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 20l1.3-3.9A8 8 0 1 1 8.2 19L4 20Z" />
+      <path d="M9 10.5c.3 1.8 2 3.6 4 4l1.2-1.2 1.8.8-.4 1.6c-3.6.3-7.4-3.4-7-7l1.6-.4.8 1.8L9 10.5Z" />
+    </svg>
+  )
+}
+
+// Map data icon keys to components so pages stay declarative.
+export const serviceIcons = {
+  restore: IconTree,
+  farming: IconLeaf,
+  valuechain: IconTruck,
+  bees: IconBee,
+  nursery: IconSeed,
+  advisory: IconStrategy,
+  harvest: IconHarvest,
+  community: IconOutgrower,
+  compliance: IconCompliance,
+  drop: IconDrop,
+  book: IconBook,
+}

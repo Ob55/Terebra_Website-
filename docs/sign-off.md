@@ -1,0 +1,85 @@
+# Launch sign-off
+
+The site was rebuilt on 9 December 2026 to two client documents:
+
+- **Website Upgrade Brief**, Terebra AgriService and Terebra Botanicals websites (Elijah Njoroge Kang'ara, 8 Dec 2026)
+- **TereBra Website Strategy and Developer Reference v2** (8 Dec 2026). This supersedes the brief's positioning. The brief's technical and compliance requirements still apply.
+
+Both documents say that **nothing goes live until Elijah signs it off**. Pushing to `main` deploys to production (Vercel). This branch must not be merged until every **blocking** item below is ticked or explicitly waived in writing.
+
+Where each item appears in the code is given in brackets.
+
+---
+
+## 1. Knowledge and archive (blocking)
+
+- [ ] **Dr Jack Githae's written consent** to use his name, story, quotes and (later) image. This covers the whole of `/knowledge-keepers`, the homepage feature and the Botanicals brand card (`src/pages/KnowledgeKeepers.jsx`, `src/pages/Home.jsx`, `src/data/brands.js`).
+- [ ] **Confirmed relationship.** The brief describes him as patent holder and knowledge originator, "beyond an advisor or partner role". The site calls him "the source of the knowledge behind our work: an elder and originator, not a product endorser."
+- [ ] **"56 years of practice"**: verify. It appears on the homepage, Knowledge Keepers and in the Indigenous Knowledge Centre text (`src/data/knowledge.js` → `keeperFigures`).
+- [ ] **"15 volumes of knowledge"**: verify, and supply titles and covers. v2 phrases it as "described by the TereBra team". That attribution was left out of the public copy, so the figure must be confirmed before it can stand alone.
+- [ ] **Career facts**: formal agricultural training; livestock development "with FAO and UNDP"; SAMTECH, Nyeri ("reported pioneering processing and training facility, 2002–03"); KEMRI medicinal-plant screening collaboration. Confirm the nature, dates and current status of each. The timeline shows **no dates** until they are confirmed (`keeperTimeline`).
+- [ ] **Commonwealth Secretariat support and the WHO regional committee role** (from the speaker profile) are **not on the site**. Add them only once dates and affiliations are confirmed.
+- [ ] **Patent.** The site does **not** cite it. If it is to be mentioned, the brief requires its exact title and number.
+- [ ] **Which plants and knowledge areas** he is comfortable having named publicly. None are named yet.
+- [ ] **Other knowledge keepers or communities** to feature alongside him?
+- [ ] **Benefit-sharing understanding** in place (Protection of Traditional Knowledge and Cultural Expressions Act, 2016). The site states this as a commitment (`knowledgeCommitments`).
+- [ ] **Approved portrait** (and ideally a short field or nursery video). Until then, the portrait slots on `/knowledge-keepers` and the homepage feature show captioned Mount Kenya forest photographs. Deliberately, no photo of any other person stands in for him.
+- [ ] Historical quote on climate change and antimicrobial resistance: **not used**. If wanted, use it only in an educational article, after checking the original source and consent.
+
+## 2. Scientific credibility (blocking)
+
+- [ ] KEMRI, WHO, FAO, UNDP, Commonwealth and SAMTECH: confirm exact relationships, dates and permissions. The Knowledge Keepers "Research context" section states plainly that mentioning research "does not mean any institution has tested, approved or endorsed TereBra or its products".
+- [ ] **No institutional logos** are used anywhere. Keep it that way unless written permission is received.
+- [ ] If KEMRI articles are cited, add links to the original articles (brief: "with links to the original articles").
+
+## 3. Products and health wording (blocking)
+
+- [ ] A lawyer or regulatory adviser reviews all product and health wording (brief requirement). That covers `/products`, the Botanicals brand card and the health disclaimer (`src/components/HealthDisclaimer.jsx`).
+- [ ] **"Organic"** appears in v2's adopted wording: "Organic wholeness" (Uzima Farm Shops) and "an end-to-end organic and regenerative agricultural value chain" (homepage). v2 itself says not to claim organic certification without evidence, and the brand name *TereBra Botanicals* was chosen over *Terebra Organics* for exactly this reason. Confirm or reword (`src/data/brands.js`, `src/pages/Home.jsx`).
+- [ ] **"Prevention" / "preventive care"** appears in v2's homepage copy ("holistic preventive care", "nourishment, prevention and conscious living"). It is used about wellbeing in general, never next to a product, but the reviewer should confirm.
+- [ ] **Uzima Collection.** The site shows only the public names and descriptors (Imara Move, Mizani Balance, Moto Spark, Shujaa Men's Tonic, Amani Calm, Pumzi Fresh, Safi Renew). Internal codes and working names never appear (`src/data/uzima.js`). Confirm the descriptors match the Brand Book.
+- [ ] Stated standards on `/products`: "Teas on sale only once the KEBS Standardisation Mark is granted" and "Herbal medicines listed only after Pharmacy and Poisons Board registration". Confirm.
+- [ ] **Children's nutrition** ("age-appropriate, nutrient-rich foods") is v2 copy and is phrased as work in progress. It needs an age-specific nutrition and safety review before any product claim, and no developmental outcomes are claimed.
+
+An automated check (see "Verification" in the README) confirms that the built pages contain none of: *cure, treat, treatment, HIV, malaria, cancer, diabetes,* or the internal codes HT01–HT07.
+
+## 4. Operations, brands and impact (blocking)
+
+- [ ] **Three brands** (TereBra AgriServices, TereBra Botanicals, Uzima Farm Shops). The site presents them as parts of one enterprise, not separate legal entities. Confirm. Status badges are *Operating* / *Launching* / *Planned* (`src/data/brands.js`).
+- [ ] **Uzima Farm Shops**: confirm it is shown as *Planned*. No shop locations are shown (v2: "only once operational").
+- [ ] **Indigenous Knowledge Centre**: shown as *proposed*. Confirm.
+- [ ] **Falcon, GreenFAJ, GreenHedge**: v2 names them as examples or related workstreams, but their commercial relationships are unconfirmed, so **they are not named on the site**. Supply a one-line description of each if they should appear.
+- [ ] **Consultancy services list** (brief: "to confirm"). Currently: land restoration, regenerative farming, food and feed value chains, livestock and bees, nurseries, agribusiness advisory (`src/data/consultancy.js`).
+- [ ] **Project sites**: Matiliku (Makueni), Kigogoini (Nyeri) and Kiptangwanyi (Nakuru) are carried over from the old site and described neutrally as "an active TereBra site". Galana, Kano Plains, Trans Nzoia, Laikipia and Kibwezi are shown as "under assessment". Confirm each is still accurate and what work happens there (`src/data/locations.js`).
+- [ ] **Impact figures**: none are published. Every measure on `/impact` reads "Being verified". Supply verified hectares, trees, species, growers and people (brief: "No estimates published as facts").
+- [ ] **Partner names and logos**: only those who have agreed in writing.
+- [ ] **Mission statement** (brief: Elijah to supply). The current mission and vision on `/about` are drafted from the brief's "core purpose" and v2's legacy copy.
+- [ ] **Before-and-after photographs**: `/land-restoration` currently shows a degraded riverbank (Migori, Kenya) next to a restored exclosure (Tigray, Ethiopia). They are captioned as two different places that are not TereBra sites. Supply dated before-and-after photographs of the same spot on TereBra land.
+- [ ] **Indigenous species list** with local and botanical names for `/land-restoration` (team to supply).
+
+## 5. Brand and content decisions
+
+- [ ] **Tagline**: the site uses *Restore the land. Renew life.* (Elijah's preference, adopted as master tagline in v2). The brief says Dennis and Zeph help make the final choice.
+- [ ] **Spelling**: brand copy uses *TereBra* (v2). The registered name *Terebra Agri Services Ltd (PVT-OD16985J)* is kept in the copyright line, legal pages and structured data.
+- [ ] **Logo**: the existing `public/logo.png` and `logo-light.png` still read "Terebra Agri Services". Supply the Brand Book logo family (SVG) for TereBra AgriServices.
+- [ ] **Photography**: the hero still cycles the four openly licensed placeholder photos (tea, maize and beans, intercropping). The seven pillar sections on `/360-approach` use openly licensed Wikimedia Commons photos chosen to match each pillar (`src/data/pillarPhotos.js`). Their captions describe only what each photo shows, and they are not TereBra's own work. The species, degraded/restored, Knowledge Keepers and Home images come from the same source (`src/data/sitePhotos.js`). All of these are credited on `/credits`. Replace them all with TereBra's own photography when available. Supply real photos of nurseries, planting days, restored sites (dated before and after shots of the same spot), plants and people, with permission from anyone shown.
+- [ ] **Founders sentence** is used verbatim on `/about` and nowhere else. No individual founder is profiled.
+
+## 6. Two-site plan
+
+- [ ] **TereBra Botanicals web address.** Set `BOTANICALS_URL` in `src/data/site.js`. While it is `null`, every "Shop at TereBra Botanicals" button becomes "Join the TereBra Botanicals waitlist" (a products enquiry), and the homepage hides its "Explore our products" button.
+- [ ] Is "TereBra Botanicals" registered as a business or trade name? (KIPI filing.)
+- [ ] Do both sites launch together, or the corporate site first?
+- [ ] The Botanicals shop itself (M-Pesa checkout, cart, stock, SMS or email confirmation, one page per tea) is a **separate site** and is **not** part of this repository.
+
+## 7. Data and technical
+
+- [ ] **Form delivery**: set `VITE_FORM_ENDPOINT` (see `docs/forms.md`). Each submission carries `enquiry_type` (restoration / partnership / consultancy / products / research / media / other) for routing.
+- [ ] **Privacy notice placeholders**: `[DATE]`, `[DATA PROTECTION CONTACT]`, `[FORM PROVIDER]`, `[RETENTION PERIOD]` (`src/pages/Privacy.jsx`); `[DATE]` (`src/pages/Terms.jsx`). Company number, address and host (Vercel) are filled in. Confirm the Sharp Center address is the registered office. A Kenyan data-protection practitioner should review both pages.
+- [ ] **Analytics**: not installed (brief "must have"). Adding Google Analytics needs a measurement ID, a cookie consent banner, an update to the privacy notice's "Cookies and tracking" section, and CSP changes in `vercel.json`. None of this has been done.
+- [ ] **Editable content system (CMS)**: brief "must have". The site is a static React build, so content lives in `src/data/*.js` and the page files, and edits need a developer. Options: a Git-based CMS (Decap, TinaCMS) over the existing data files, or a headless CMS (Sanity, Contentful) fetched at build time. Decision needed.
+- [ ] **Google Business Profile** link: not supplied.
+- [ ] **WhatsApp**: +254 726 535 597 on every page. Confirm that number is on WhatsApp Business and monitored.
+- [ ] **LinkedIn and other social links**: not supplied.
+- [ ] Kiswahili versions of key pages and a newsletter sign-up: "nice to have", not built.
+- [ ] Backups, admin credentials, staff training and handover: brief requirement, outside the code.

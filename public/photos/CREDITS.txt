@@ -1,0 +1,42 @@
+Photography credits (Land restoration, Knowledge Keepers, Home)
+================================================================
+
+Placeholder photographs used until TereBra supplies its own. None shows
+TereBra’s own sites or Dr Jack Githae. Each is cropped and resized; crops of
+CC BY-SA originals are shared under the same licence.
+Replace the files and update src/data/sitePhotos.js.
+
+species-1200.webp / species-800.webp
+  "Kerio Valley tree nursery.jpg" by Trees ForTheFuture
+  CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
+  Source: https://commons.wikimedia.org/wiki/File:Kerio_Valley_tree_nursery.jpg
+
+degraded-1200.webp / degraded-800.webp
+  "Ragana river .jpg" by Duncan wankio wankuru
+  CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+  Source: https://commons.wikimedia.org/wiki/File:Ragana_river_.jpg
+
+restored-1200.webp / restored-800.webp
+  "Lafa exclosure 3.jpg" by Jan Nyssen
+  CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+  Source: https://commons.wikimedia.org/wiki/File:Lafa_exclosure_3.jpg
+
+kk-forest-880.webp / kk-forest-600.webp
+  "Montane forest on Mount Kenya.jpg" by Daniel Case
+  CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+  Source: https://commons.wikimedia.org/wiki/File:Montane_forest_on_Mount_Kenya.jpg
+
+collections-1200.webp / collections-800.webp
+  "A2613-Nairobi National Museum-Plant collections.jpg" by A2613
+  CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+  Source: https://commons.wikimedia.org/wiki/File:A2613-Nairobi_National_Museum-Plant_collections.jpg
+
+home-forest-880.webp / home-forest-600.webp
+  "Montane forest with understory, Mount Kenya.jpg" by Daniel Case
+  CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+  Source: https://commons.wikimedia.org/wiki/File:Montane_forest_with_understory,_Mount_Kenya.jpg
+
+market-1200.webp / market-800.webp
+  "A vegetable stall in the outskirts of Nairobi, Kenya.jpg" by Terryngari
+  CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+  Source: https://commons.wikimedia.org/wiki/File:A_vegetable_stall_in_the_outskirts_of_Nairobi,_Kenya.jpg
