@@ -78,7 +78,7 @@ export default function Terms() {
             <ul className="mt-4 space-y-2 text-sm">
               <li>
                 <Link to="/privacy" className="text-brand-800 underline underline-offset-2">
-                  Privacy notice
+                  Privacy policy
                 </Link>
               </li>
               <li>

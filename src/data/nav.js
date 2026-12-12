@@ -44,7 +44,7 @@ export const footerContactLinks = [
 
 // Small print in the footer's bottom row.
 export const footerLegalLinks = [
-  { label: 'Privacy notice', to: '/privacy' },
+  { label: 'Privacy policy', to: '/privacy' },
   { label: 'Terms of use', to: '/terms' },
   { label: 'Credits', to: '/credits' },
 ]

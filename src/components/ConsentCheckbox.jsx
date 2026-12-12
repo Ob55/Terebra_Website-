@@ -8,7 +8,7 @@ export default function ConsentCheckbox() {
       <span>
         I agree that TereBra may use the information I provide to respond to my enquiry. See our{' '}
         <Link to="/privacy" className="font-medium text-brand-800 underline underline-offset-2">
-          privacy notice
+          privacy policy
         </Link>
         .
       </span>

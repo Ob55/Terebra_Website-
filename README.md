@@ -136,7 +136,7 @@ visible and in place.
 | `/impact`            | Impact measures (figures pending verification), partnerships   |
 | `/contact`           | Routed enquiry form (`?type=consultancy` etc. preselects)      |
 | `/consultation`      | "Book a consultation" landing page (shared nav, short footer)  |
-| `/privacy`           | Privacy notice (**draft**)                                     |
+| `/privacy`           | Privacy policy (text in `src/data/privacyPolicy.js`)         |
 | `/terms`             | Terms of use (**draft**)                                       |
 | `/credits`           | Photography and map-data attribution                          |
 
@@ -164,7 +164,7 @@ The full checklist is [`docs/sign-off.md`](docs/sign-off.md). The technical item
 - **Botanicals link**: set `BOTANICALS_URL` in `src/data/site.js` once the consumer
   shop has an address. Until then, product buttons become waitlist enquiries.
 - **Forms**: set `VITE_FORM_ENDPOINT`. Every submission includes `enquiry_type`.
-- **Legal pages**: `/privacy` and `/terms` still have `[BRACKETED]` placeholders and
+- **Legal pages**: `/terms` still has a `[DATE]` placeholder; both `/privacy` and `/terms`
   need review by someone qualified.
 - **Photography**: the hero uses openly licensed placeholders (see
   `public/hero/CREDITS.txt` and `/credits`).
@@ -173,4 +173,4 @@ The full checklist is [`docs/sign-off.md`](docs/sign-off.md). The technical item
   **under 300 KB each**, save as `public/hero/<slug>-1600.webp` and `-800.webp`, update
   `src/data/heroImages.js`, and re-check hero text contrast.
 - **Analytics**: none is installed, so the site sets no cookies and needs no consent
-  banner. Adding analytics changes both, plus the privacy notice and the CSP.
+  banner. Adding analytics changes both, plus the privacy policy and the CSP.

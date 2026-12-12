@@ -93,9 +93,9 @@ export const pageMeta = {
       'Book a consultation with TereBra AgriServices about restoring your land, regenerative farming, nurseries or agribusiness advisory.',
   },
   '/privacy': {
-    title: t('Privacy notice'),
+    title: t('Privacy policy'),
     description:
-      'How Terebra Agri Services Ltd collects, uses and protects personal data submitted through this website, under Kenya’s Data Protection Act, 2019.',
+      'How Terebra Agri Services Ltd collects, uses, shares and protects personal data from this website and enquiries, and your rights under Kenya’s Data Protection Act, 2019.',
   },
   '/terms': {
     title: t('Terms of use'),

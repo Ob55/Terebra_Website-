@@ -145,7 +145,7 @@ export default function Consultation() {
         <Container className="flex flex-col items-start gap-3 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 {LEGAL_NAME}.</p>
           <nav className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Legal">
-            <Link to="/privacy" className="transition-colors duration-micro hover:text-white">Privacy notice</Link>
+            <Link to="/privacy" className="transition-colors duration-micro hover:text-white">Privacy policy</Link>
             <Link to="/terms" className="transition-colors duration-micro hover:text-white">Terms of use</Link>
             <Link to="/credits" className="transition-colors duration-micro hover:text-white">Credits</Link>
             <Link to="/" className="transition-colors duration-micro hover:text-white">Back to main site</Link>
