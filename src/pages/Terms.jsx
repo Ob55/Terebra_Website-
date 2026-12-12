@@ -4,9 +4,9 @@ import SectionHeading from '../components/SectionHeading.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Prose from '../components/Prose.jsx'
 
-// DRAFT. Covers use of this website only — not the terms of any Terebra
-// engagement, which are contracted separately. Placeholders in [BRACKETS]
-// need real values and legal review before launch.
+// Covers use of this website only — not the terms of any Terebra
+// engagement, which are contracted separately. Should be reviewed by a
+// Kenyan lawyer.
 export default function Terms() {
   return (
     <Section>
@@ -20,7 +20,7 @@ export default function Terms() {
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,44rem)_minmax(0,1fr)] lg:gap-16">
         <Reveal>
           <Prose>
-          <p className="text-sm text-body">Last updated: [DATE]</p>
+          <p className="text-sm text-body">Last updated: 9 December 2026</p>
 
           <h2>Who publishes this site</h2>
           <p>

@@ -164,7 +164,7 @@ The full checklist is [`docs/sign-off.md`](docs/sign-off.md). The technical item
 - **Botanicals link**: set `BOTANICALS_URL` in `src/data/site.js` once the consumer
   shop has an address. Until then, product buttons become waitlist enquiries.
 - **Forms**: set `VITE_FORM_ENDPOINT`. Every submission includes `enquiry_type`.
-- **Legal pages**: `/terms` still has a `[DATE]` placeholder; both `/privacy` and `/terms`
+- **Legal pages**: `/privacy` and `/terms` have no placeholders left; both
   need review by someone qualified.
 - **Photography**: the hero uses openly licensed placeholders (see
   `public/hero/CREDITS.txt` and `/credits`).

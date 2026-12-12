@@ -75,7 +75,7 @@ An automated check (see "Verification" in the README) confirms that the built pa
 ## 7. Data and technical
 
 - [ ] **Form delivery**: set `VITE_FORM_ENDPOINT` (see `docs/forms.md`). Each submission carries `enquiry_type` (restoration / partnership / consultancy / products / research / media / other) for routing.
-- [ ] **Privacy policy** (`src/data/privacyPolicy.js`, rendered at `/privacy`): placeholders filled. Confirm the 24-month retention for unconverted enquiries, that Formspree is the form provider, and that the Sharp Center address is the registered office. `[DATE]` remains in `src/pages/Terms.jsx`. A Kenyan data-protection practitioner should review both pages.
+- [ ] **Privacy policy** (`src/data/privacyPolicy.js`, rendered at `/privacy`): placeholders filled. Confirm the 24-month retention for unconverted enquiries, that Formspree is the form provider, and that the Sharp Center address is the registered office. Terms of use dated 9 December 2026. A Kenyan data-protection practitioner should review both pages.
 - [ ] **Analytics**: not installed (brief "must have"). Adding Google Analytics needs a measurement ID, a cookie consent banner, an update to the privacy policy's "Cookies and tracking" section, and CSP changes in `vercel.json`. None of this has been done.
 - [ ] **Editable content system (CMS)**: brief "must have". The site is a static React build, so content lives in `src/data/*.js` and the page files, and edits need a developer. Options: a Git-based CMS (Decap, TinaCMS) over the existing data files, or a headless CMS (Sanity, Contentful) fetched at build time. Decision needed.
 - [ ] **Google Business Profile** link: not supplied.
