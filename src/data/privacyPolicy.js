@@ -1,20 +1,23 @@
 // The privacy policy text, kept as data so the /privacy page and the Word copy
-// shared with the team come from one source.
+// shared with the team come from one source. Current text: TereBra Privacy
+// Policy v1.1, approved by the Terebra CTO, 14 December 2026.
 //
-// Describes what this website actually does: two enquiry forms delivered by
-// Formspree, a WhatsApp link, hosting on Vercel, no cookies, no analytics.
-// If any of that changes, update this file. A Kenyan data-protection
-// practitioner should review the text.
+// Covers this website's two enquiry forms (delivered by Formspree), hosting on
+// Vercel, email on Google Workspace, WhatsApp, and the TereBra Botanicals
+// online shop (a separate site) with M-Pesa Express payments via Safaricom.
+// If any of that changes, update this file and the Word copy together.
 //
 // Each section body is a list of paragraphs (strings) and bullet lists
-// ({ list: [...] }).
+// ({ list: [...] }). A list item is either a string or
+// { lead, text, list }: `lead` is shown in bold before `text`, and `list`
+// is a nested bullet list.
 import { ADDRESS, COMPANY_NUMBER, EMAIL, LEGAL_NAME, PHONE } from './site.js'
 
-export const PRIVACY_UPDATED = '12 December 2026'
-export const PRIVACY_VERSION = '1.0'
+export const PRIVACY_UPDATED = '14 December 2026'
+export const PRIVACY_VERSION = '1.1'
 
 export const privacyIntro =
-  `This policy explains what ${LEGAL_NAME} collects through this website and when you contact us, why we collect it, who we share it with, how long we keep it and the rights you hold under Kenya’s Data Protection Act, 2019.`
+  `This policy explains what personal data ${LEGAL_NAME} collects through this website, its online shop and when you contact us, why we collect it, who we share it with, how long we keep it and the rights you hold under Kenya’s Data Protection Act, 2019 and the Data Protection (General) Regulations, 2021.`
 
 const addressLine = `${ADDRESS.street}, ${ADDRESS.locality} (${ADDRESS.postal}), Kenya`
 
@@ -22,73 +25,96 @@ export const privacySections = [
   {
     heading: 'Who we are',
     body: [
-      `${LEGAL_NAME} (company number ${COMPANY_NUMBER}), trading as TereBra, of ${addressLine}, is the data controller for the personal data described in this policy. TereBra works through three brands: TereBra AgriServices (land restoration, nurseries and consultancy), TereBra Botanicals (teas and herbal products) and Uzima Farm Shops.`,
+      `${LEGAL_NAME} (company number ${COMPANY_NUMBER}), trading as TereBra, of ${addressLine}, is the data controller for the personal data described in this policy. We have applied to the Office of the Data Protection Commissioner to register as a data controller and will publish our registration number here once it is issued.`,
+      'TereBra works through three brands: TereBra AgriServices (land restoration, nurseries and consultancy), TereBra Botanicals (teas and herbal products) and Uzima Farm Shops.',
       `For any question about this policy, or to exercise your rights, contact us at ${EMAIL} or on ${PHONE}.`,
     ],
   },
   {
     heading: 'What this policy covers',
     body: [
-      'This policy covers personal data we receive through this website and its forms, and when you contact us directly by email, phone or WhatsApp about a restoration project, partnership, consultancy, our products, research or media.',
+      'This policy covers personal data we receive:',
+      {
+        list: [
+          'through this website, its forms and its online shop;',
+          'when you pay for an order by M-Pesa;',
+          'when you contact us directly by email, phone or WhatsApp about a restoration project, partnership, consultancy, our products, research or media.',
+        ],
+      },
+      'Purchases made in person at an Uzima Farm Shop and our Knowledge Keepers work fall outside this policy (see “Indigenous knowledge” below).',
     ],
   },
   {
     heading: 'What we collect',
     body: [
-      'We only collect what you choose to give us. Depending on how you reach us, that is:',
+      'We collect only what you choose to give us and what we need to complete your order. Depending on how you reach us, that is:',
       {
         list: [
-          'Contact form: your name, email address, organisation (optional), phone or WhatsApp number (optional), the type of enquiry you select and your message.',
-          'Consultation form: your name, email address, phone or WhatsApp number (optional), the service you want to discuss, where your land is (optional) and anything else you tell us about it.',
-          'Your consent: a record that you ticked the consent box when you submitted a form.',
-          'Email, phone and WhatsApp: your contact details and whatever you share with us in the conversation.',
-          'Technical data: the standard request logs (such as IP address, browser type and the page requested) kept by our hosting provider for security and reliability.',
+          { lead: 'Contact form:', text: ' your name, email address, organisation (optional), phone or WhatsApp number (optional), the type of enquiry you select and your message.' },
+          { lead: 'Consultation form:', text: ' your name, email address, phone or WhatsApp number (optional), the service you want to discuss, where your land is (optional) and anything else you tell us about it.' },
+          { lead: 'Shop orders:', text: ' your name, the phone number you pay with, your email address, your delivery address or pick-up point, the items you order and the amount due.' },
+          { lead: 'M-Pesa payments:', text: ' the payment details M-Pesa returns to us, namely the M-Pesa receipt number, amount, date and time, the paying phone number and whether the payment succeeded. We never see or store your M-Pesa PIN; you enter it only on your own phone.' },
+          { lead: 'Waitlist:', text: ' your name and email address, if you ask to hear when TereBra Botanicals products become available.' },
+          { lead: 'Your consent:', text: ' a record of when you ticked a consent box on one of our forms.' },
+          { lead: 'Email, phone and WhatsApp:', text: ' your contact details and whatever you share with us in the conversation.' },
+          { lead: 'Technical data:', text: ' the standard request logs (such as IP address, browser type and the page requested) that our hosting provider keeps for security and reliability.' },
         ],
       },
-      'We do not buy personal data, and we do not ask for special categories of personal data (such as health, ethnic or religious information) through this website. Please do not send us such information unless we ask for it.',
+      'We do not buy personal data. We do not ask for sensitive personal data (such as health, ethnic or religious information) through this website, so please do not send it to us unless we ask for it.',
     ],
   },
   {
-    heading: 'How we use it, and why',
+    heading: 'How we use it, and our lawful basis',
     body: [
-      'We use your personal data to:',
+      'The Data Protection Act requires a lawful basis for each use of your data. We use it to:',
       {
         list: [
-          'reply to your enquiry and send it to the right team (restoration, partnerships, consultancy, products, research or media);',
-          'arrange a consultation or site visit when you have asked for one, and prepare for it;',
-          'add you to the TereBra Botanicals waitlist if you asked to join it, and tell you when the shop opens;',
-          'keep a record of our engagement with you and meet our legal, tax and accounting obligations;',
-          'keep this website secure and working.',
+          { lead: 'answer your enquiry', text: ' and pass it to the right team (restoration, partnerships, consultancy, products, research or media). Basis: your consent when you submit a form, and our legitimate interest in responding to people who contact us;' },
+          { lead: 'arrange a consultation or site visit', text: ' you have asked for and prepare for it. Basis: steps you ask us to take before entering into a contract;' },
+          { lead: 'process and deliver shop orders', text: ', send you the M-Pesa payment prompt, confirm payment, and handle returns and refunds. Basis: performance of our contract with you;' },
+          { lead: 'keep you on the TereBra Botanicals waitlist', text: ' and tell you when products become available. Basis: your consent, which you can withdraw at any time;' },
+          { lead: 'keep business, tax and accounting records', text: ', including tax invoices that the Kenya Revenue Authority requires. Basis: legal obligation;' },
+          { lead: 'keep this website and our payments secure', text: ', and detect fraud or misuse. Basis: our legitimate interest in protecting our customers and our business.' },
         ],
       },
-      'Our lawful basis is the consent you give when you submit a form, our legitimate interest in responding to and following up business enquiries, and, where you become a client, the steps needed to enter into and perform a contract with you. We do not use your data for automated decision-making or profiling, and we do not send you marketing you have not asked for.',
+      'We do not make decisions about you by automated means alone, and we do not profile you. We send marketing only to people who have asked for it, and every marketing message tells you how to opt out.',
     ],
   },
   {
     heading: 'Cookies and tracking',
     body: [
-      'This website sets no cookies and runs no analytics, advertising or tracking scripts. If that ever changes, we will update this policy first and ask for your consent where the law requires it.',
+      'This website runs no analytics, advertising or tracking scripts. Our shop may store the contents of your basket in your browser while you shop. That storage is strictly necessary for the shop to work, does not identify you and clears when your session ends. If we ever add analytics or other non-essential cookies, we will update this policy first and ask for your consent.',
     ],
   },
   {
     heading: 'Who we share it with',
     body: [
-      'We share personal data only with service providers that process it on our behalf and under our instructions:',
+      'We share personal data only where we need to, and only with:',
       {
         list: [
-          'Formspree, which delivers the forms you submit on this website to our inbox;',
-          'Vercel Inc., which hosts this website and keeps its request logs;',
-          'WhatsApp (Meta), only if you choose to chat with us on WhatsApp. Your messages are then also covered by WhatsApp’s own privacy policy.',
+          {
+            lead: 'Service providers that process data for us',
+            text: ', under written contracts that require them to keep it confidential and secure and to use it only on our instructions:',
+            list: [
+              'Formspree, which delivers the forms you submit on this website to our inbox;',
+              'Vercel Inc., which hosts this website and keeps its request logs;',
+              'Google LLC (Google Workspace), which hosts our email;',
+              'Safaricom PLC, through its M-Pesa Express (Daraja) service, which sends the M-Pesa payment prompt to your phone and confirms the result to us;',
+              'the courier or rider who delivers your order, who receives only your name, phone number and delivery address.',
+            ],
+          },
+          { lead: 'Organisations that act under their own privacy policies:', text: ' Safaricom PLC, for your own M-Pesa account; KCB Bank Kenya, which receives our payment settlements; and WhatsApp (Meta), if you choose to chat with us on WhatsApp.' },
+          { lead: 'Authorities and advisers:', text: ' the Kenya Revenue Authority, courts, regulators or law enforcement where the law requires it, and our professional advisers, who owe us a duty of confidentiality.' },
+          { lead: 'A buyer or successor:', text: ' if we reorganise, merge or sell part of our business, the new owner, who must protect your data as this policy describes.' },
         ],
       },
-      'Links to other websites, such as Google Maps for directions to our office, take you to services with their own privacy policies.',
-      'We do not sell personal data or share it with anyone for their marketing. We disclose it to others only where the law requires it, or where a professional adviser needs it to act for us under a duty of confidentiality.',
+      'Links to other websites, such as Google Maps for directions to our office, take you to services with their own privacy policies. We do not sell personal data or share it with anyone for their own marketing.',
     ],
   },
   {
     heading: 'Transfers outside Kenya',
     body: [
-      'Some of the providers named above store or process data outside Kenya. Where that happens, we rely on the safeguards set out in sections 48 to 50 of the Data Protection Act, 2019, including the provider’s own security and data-protection commitments.',
+      'Formspree, Vercel, Google and WhatsApp store or process data outside Kenya, including in the United States. We transfer data abroad only as sections 48 to 50 of the Data Protection Act and Part VI of the Data Protection (General) Regulations allow, and we rely on each provider’s data processing terms and security commitments as appropriate safeguards. You can ask us for details of these safeguards.',
     ],
   },
   {
@@ -96,17 +122,21 @@ export const privacySections = [
     body: [
       {
         list: [
-          'Enquiries that do not lead to an engagement are deleted 24 months after our last contact with you.',
-          'Waitlist details are kept until the TereBra Botanicals shop opens and we have told you, or until you ask to be removed, whichever is sooner.',
-          'Where an engagement follows, we keep the record for as long as the relationship lasts and afterwards for the period required by Kenyan tax and company law.',
+          { lead: 'Enquiries that do not lead to an engagement:', text: ' deleted 24 months after our last contact with you.' },
+          { lead: 'Waitlist details:', text: ' kept until we have told you that products are available, or until you ask to be removed, whichever comes first.' },
+          { lead: 'Shop orders and payment records:', text: ' kept for at least five years, as the Tax Procedures Act requires for tax records.' },
+          { lead: 'Client engagements:', text: ' kept for as long as the relationship lasts and for five years afterwards, to meet our tax and company-law obligations.' },
+          { lead: 'Consent records:', text: ' kept for as long as we hold the data the consent covers.' },
+          { lead: 'Website request logs:', text: ' kept for no more than 30 days.' },
         ],
       },
+      'When a retention period ends, we delete the data or anonymise it so that it no longer identifies you.',
     ],
   },
   {
     heading: 'How we protect it',
     body: [
-      'This website is served only over HTTPS and uses a strict content security policy. Our forms include spam protection, and only the TereBra staff who need your enquiry to answer it can see it. No system is perfectly secure, but if a breach affecting your data occurs we will notify the Data Protection Commissioner and, where required, you, as the Act requires.',
+      'This website runs only over HTTPS and uses a strict content security policy. Our forms include spam protection, and only TereBra staff who need your details to serve you can see them. Payments run through M-Pesa, so your PIN never reaches us. No system is perfectly secure. If a breach puts your data at risk, we will notify the Data Protection Commissioner within 72 hours of becoming aware of it and tell you without undue delay where the Act requires.',
     ],
   },
   {
@@ -115,34 +145,36 @@ export const privacySections = [
       'Under the Data Protection Act, 2019 you have the right to:',
       {
         list: [
-          'be told how your personal data is used, as this policy does;',
-          'ask for a copy of the personal data we hold about you;',
-          'ask us to correct data that is wrong or incomplete;',
-          'ask us to delete your data;',
-          'object to, or ask us to restrict, how we use it;',
-          'ask for your data in a portable form;',
-          'withdraw your consent at any time, without affecting what we did before you withdrew it.',
+          'be told how we use your personal data, as this policy does;',
+          'get a copy of the personal data we hold about you;',
+          'have data that is wrong or incomplete corrected;',
+          'have your data deleted;',
+          'object to, or restrict, how we use it;',
+          'receive your data in a portable form;',
+          'not be subject to a decision based only on automated processing;',
+          'withdraw your consent at any time. Withdrawal does not affect anything we did before you withdrew it.',
         ],
       },
-      `To use any of these rights, write to ${EMAIL} or call ${PHONE}. We may ask you to confirm your identity, and we will respond within the timelines the Act sets. If you are unhappy with how we have handled your data, you may complain to the Office of the Data Protection Commissioner, Kenya (www.odpc.go.ke).`,
+      `To use any of these rights, write to ${EMAIL} or call ${PHONE}. We may ask you to confirm your identity first. We respond free of charge and within the timelines in the Data Protection (General) Regulations, 2021: 7 days for a copy of your data, 14 days to correct, delete, restrict or stop using it, and 30 days for a portable copy. If we cannot meet a request, we will tell you why.`,
+      'If you are unhappy with how we have handled your data, you may complain to the Office of the Data Protection Commissioner, Kenya (www.odpc.go.ke).',
     ],
   },
   {
     heading: 'Children',
     body: [
-      'This website is meant for adults. We do not knowingly collect personal data from anyone under 18. If you believe a child has sent us their details, contact us and we will delete them.',
+      'This website and our shop are meant for adults. We do not knowingly collect personal data from anyone under 18. If you believe a child has sent us their details, contact us and we will delete them.',
     ],
   },
   {
     heading: 'Indigenous knowledge',
     body: [
-      'Knowledge that elders and communities share with our Knowledge Keepers work is gathered only with their free, prior and informed consent, under separate agreements. It is not collected through this website and is not covered by this policy.',
+      'Our Knowledge Keepers work gathers knowledge that elders and communities share with us only with their free, prior and informed consent, under separate agreements that set out how that knowledge is held and used. This website does not collect that knowledge, and this policy does not cover it.',
     ],
   },
   {
     heading: 'Changes to this policy',
     body: [
-      'If this policy changes, we will update the date at the top. Where the change is significant, we will also tell anyone whose data we hold.',
+      'When this policy changes, we will update the date at the top. Where a change is significant, we will also tell anyone whose data we hold before it takes effect.',
     ],
   },
   {

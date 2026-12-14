@@ -172,5 +172,5 @@ The full checklist is [`docs/sign-off.md`](docs/sign-off.md). The technical item
   (`src/data/pillarPhotos.js`, `src/data/sitePhotos.js`). To swap a hero image, export it at 1600×900 and 800×450 as WebP
   **under 300 KB each**, save as `public/hero/<slug>-1600.webp` and `-800.webp`, update
   `src/data/heroImages.js`, and re-check hero text contrast.
-- **Analytics**: none is installed, so the site sets no cookies and needs no consent
+- **Analytics**: none is installed, so this site sets no cookies and needs no consent
   banner. Adding analytics changes both, plus the privacy policy and the CSP.

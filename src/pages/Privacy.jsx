@@ -5,7 +5,27 @@ import SectionHeading from '../components/SectionHeading.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Prose from '../components/Prose.jsx'
 import { EMAIL, PHONE, PHONE_HREF, WHATSAPP_URL } from '../data/site.js'
-import { PRIVACY_UPDATED, privacyIntro, privacySections } from '../data/privacyPolicy.js'
+import { PRIVACY_UPDATED, PRIVACY_VERSION, privacyIntro, privacySections } from '../data/privacyPolicy.js'
+
+// A list item is a string or { lead, text, list }: a bold lead-in, the rest of
+// the sentence, and an optional nested list.
+function PolicyList({ items }) {
+  return (
+    <ul>
+      {items.map((item) =>
+        typeof item === 'string' ? (
+          <li key={item}>{item}</li>
+        ) : (
+          <li key={item.lead}>
+            <strong className="font-semibold text-ink">{item.lead}</strong>
+            {item.text}
+            {item.list && <PolicyList items={item.list} />}
+          </li>
+        ),
+      )}
+    </ul>
+  )
+}
 
 // The text lives in src/data/privacyPolicy.js, shared with the Word copy for
 // the team. It should still be reviewed by a Kenyan data-protection practitioner.
@@ -17,7 +37,9 @@ export default function Privacy() {
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,44rem)_minmax(0,1fr)] lg:gap-16">
         <Reveal>
           <Prose>
-            <p className="text-sm text-body">Last updated: {PRIVACY_UPDATED}</p>
+            <p className="text-sm text-body">
+              Version {PRIVACY_VERSION} · Last updated: {PRIVACY_UPDATED}
+            </p>
             {privacySections.map((section) => (
               <Fragment key={section.heading}>
                 <h2>{section.heading}</h2>
@@ -25,11 +47,7 @@ export default function Privacy() {
                   typeof block === 'string' ? (
                     <p key={i}>{block}</p>
                   ) : (
-                    <ul key={i}>
-                      {block.list.map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
+                    <PolicyList key={i} items={block.list} />
                   ),
                 )}
               </Fragment>
