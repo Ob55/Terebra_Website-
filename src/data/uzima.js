@@ -7,13 +7,14 @@
 // four teas with packs. The artwork itself prints the internal code (HT0x) and
 // the working name. We show it as designed, but the site's own text still uses
 // only the public name and descriptor.
-const pack = (slug, alt) => ({ base: `/packs/${slug}`, widths: [1200, 600], ratio: '3/4', alt })
+// `tint` is the pack's own background colour, used only to stage the artwork.
+const pack = (slug, tint, alt) => ({ base: `/packs/${slug}`, widths: [1200, 600], ratio: '3/4', tint, alt })
 
 export const uzimaTeas = [
-  { name: 'Imara', descriptor: 'Move', pack: pack('imara', 'Imara Move pack, Dr Githae’s Uzima Collection, in earth brown') },
-  { name: 'Mizani', descriptor: 'Balance', pack: pack('mizani', 'Mizani Balance pack, Dr Githae’s Uzima Collection, in olive green') },
-  { name: 'Moto', descriptor: 'Spark', pack: pack('moto', 'Moto Spark pack, Dr Githae’s Uzima Collection, in deep red') },
-  { name: 'Shujaa', descriptor: 'Men’s Tonic', pack: pack('shujaa', 'Shujaa Men’s Tonic pack, Dr Githae’s Uzima Collection, in midnight blue') },
+  { name: 'Imara', descriptor: 'Move', meaning: 'strong', pack: pack('imara', '#8B4F2A', 'Imara Move pack, Dr Githae’s Uzima Collection, in earth brown') },
+  { name: 'Mizani', descriptor: 'Balance', meaning: 'balance', pack: pack('mizani', '#4B5D35', 'Mizani Balance pack, Dr Githae’s Uzima Collection, in olive green') },
+  { name: 'Moto', descriptor: 'Spark', meaning: 'fire', pack: pack('moto', '#7A2421', 'Moto Spark pack, Dr Githae’s Uzima Collection, in deep red') },
+  { name: 'Shujaa', descriptor: 'Men’s Tonic', meaning: 'hero', pack: pack('shujaa', '#24304F', 'Shujaa Men’s Tonic pack, Dr Githae’s Uzima Collection, in midnight blue') },
   { name: 'Amani', descriptor: 'Calm' },
   { name: 'Pumzi', descriptor: 'Fresh' },
   { name: 'Safi', descriptor: 'Renew' },

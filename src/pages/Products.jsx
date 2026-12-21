@@ -75,10 +75,10 @@ export default function Products() {
       </Section>
 
       {/* Pack showcase */}
-      <Section>
+      <Section tone="muted">
         <SectionHeading
           eyebrow="First packs · Dr Githae’s Uzima Collection"
-          title="Four teas, ready for the shelf."
+          title={<>Four teas, <span className="italic text-soil">ready for the shelf.</span></>}
           intro="The first four Uzima teas in their finished packs, each blended to Dr Jack Githae’s formulas. They go on sale once the KEBS Standardisation Mark is granted."
         />
         <div className="mt-12">
