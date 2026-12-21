@@ -5,9 +5,8 @@ import { IconArrowRight } from './icons/Icons.jsx'
 /**
  * Pack-front gallery for the Uzima teas that have finished artwork.
  *
- * Each pack stands on its own "stage": a warm panel lit with a wash of the
- * pack's colour, with a soft floor shadow so it reads as an object rather
- * than a flat image. Clicking opens a native <dialog> (Escape, focus trap and
+ * The packs stand in a row on the section's own ivory, with no panel behind
+ * them: a layered shadow and a soft floor shadow make each read as a box. Clicking opens a native <dialog> (Escape, focus trap and
  * focus return come free) where the arrow keys step through the packs.
  */
 
@@ -77,42 +76,22 @@ export default function PackShowcase({ teas }) {
               className="group block w-full rounded-card text-left focus-visible:outline-none"
               style={{ '--tint': tea.pack.tint }}
             >
-              {/* Stage */}
-              <div
-                className="relative isolate aspect-[11/12] overflow-hidden rounded-card bg-surface ring-1 ring-line transition-shadow duration-ui ease-soft group-hover:shadow-lift group-focus-visible:ring-2 group-focus-visible:ring-brand-700"
-                style={{
-                  backgroundImage: `radial-gradient(120% 70% at 50% 30%, color-mix(in oklab, ${tea.pack.tint} 16%, transparent), transparent 70%), linear-gradient(to bottom, transparent 62%, color-mix(in oklab, ${tea.pack.tint} 7%, #F7F3EA))`,
-                }}
-              >
+              {/* Pack — no panel, just the box with its shadow */}
+              <div className="relative">
                 <span
-                  className="absolute left-5 top-4 font-display text-sm italic"
-                  style={{ color: tea.pack.tint }}
-                >
-                  {pad(i + 1)}
-                </span>
-
-                <div className="absolute left-1/2 top-[9%] w-[62%] -translate-x-1/2">
-                  {/* Floor shadow — tightens as the pack lifts */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-4 left-[4%] right-[4%] h-4 rounded-[50%] bg-ink/30 blur-md transition duration-ui ease-soft group-hover:scale-x-90 group-hover:opacity-50"
-                  />
-                  <PackImage
-                    pack={tea.pack}
-                    sizes="(min-width: 1024px) 18vw, (min-width: 640px) 34vw, 70vw"
-                    className="relative block w-full rounded-[5px] transition-transform duration-ui ease-soft group-hover:-translate-y-2 group-hover:-rotate-1 group-hover:scale-[1.02] motion-reduce:transform-none"
-                    style={{ boxShadow: packShadow(tea.pack.tint) }}
-                  />
-                </div>
-
-                <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-3 py-1.5 text-xs font-semibold text-ink shadow-card ring-1 ring-line backdrop-blur transition duration-ui ease-soft lg:translate-y-1 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-y-0 lg:group-focus-visible:opacity-100">
-                  View pack
-                  <IconArrowRight width={14} height={14} aria-hidden="true" />
-                </span>
+                  aria-hidden="true"
+                  className="absolute -bottom-4 left-[5%] right-[5%] h-5 rounded-[50%] bg-ink/25 blur-lg transition duration-ui ease-soft group-hover:scale-x-90 group-hover:opacity-50"
+                />
+                <PackImage
+                  pack={tea.pack}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  className="relative block w-full rounded-[6px] transition-transform duration-ui ease-soft group-hover:-translate-y-2 group-hover:scale-[1.015] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-brand-700 motion-reduce:transform-none"
+                  style={{ boxShadow: packShadow(tea.pack.tint) }}
+                />
               </div>
 
               {/* Caption */}
-              <div className="mt-5 flex items-start justify-between gap-4 border-t border-line pt-4">
+              <div className="mt-9 flex items-start justify-between gap-4 border-t border-line pt-4">
                 <div>
                   <p className="font-display text-2xl font-semibold leading-none text-ink">{tea.name}</p>
                   <p className="mt-2 text-sm text-body">
