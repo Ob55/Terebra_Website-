@@ -3,6 +3,7 @@ import SectionHeading from '../components/SectionHeading.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Button from '../components/Button.jsx'
 import HealthDisclaimer from '../components/HealthDisclaimer.jsx'
+import PackShowcase from '../components/PackShowcase.jsx'
 import { IconArrowRight, IconCheck } from '../components/icons/Icons.jsx'
 import { uzimaTeas } from '../data/uzima.js'
 import { BOTANICALS_URL } from '../data/site.js'
@@ -71,6 +72,18 @@ export default function Products() {
             </Reveal>
           ))}
         </ul>
+      </Section>
+
+      {/* Pack showcase */}
+      <Section>
+        <SectionHeading
+          eyebrow="First packs · Dr Githae’s Uzima Collection"
+          title="Four teas, ready for the shelf."
+          intro="The first four Uzima teas in their finished packs, each blended to Dr Jack Githae’s formulas. They go on sale once the KEBS Standardisation Mark is granted."
+        />
+        <div className="mt-12">
+          <PackShowcase teas={uzimaTeas} />
+        </div>
       </Section>
 
       {/* From our land to your cup */}
