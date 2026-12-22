@@ -47,10 +47,11 @@ it is read at build time, so changing it requires a new build, not just a restar
 
 - Every route loads on a hard refresh and serves its own prerendered HTML: `/`,
   `/about`, `/360-approach`, `/land-restoration`, `/consultancy`,
-  `/knowledge-keepers`, `/our-brands`, `/products`, `/impact`, `/contact`,
+  `/knowledge-keepers`, `/our-brands`, `/shop`, `/impact`, `/contact`,
   `/consultation`.
 - Old routes 301-redirect: `/platform` and `/services` → `/consultancy`,
-  `/where-we-work` → `/land-restoration`, `/scoping-call` → `/consultation`.
+  `/where-we-work` → `/land-restoration`, `/scoping-call` → `/consultation`,
+  `/products` → `/shop`.
 - Locally, test with `npm run preview` using a trailing slash (`/about/`). Vite's
   preview server serves the home page HTML for `/about`, which causes a harmless
   hydration mismatch that doesn't happen on Vercel.

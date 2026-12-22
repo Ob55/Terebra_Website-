@@ -160,7 +160,7 @@ const nextSteps = [
     who: 'Customers',
     note: 'Teas and herbal products from TereBra Botanicals',
     action: 'Discover our products',
-    to: '/products',
+    to: '/shop',
   },
   {
     who: 'Media and the public',

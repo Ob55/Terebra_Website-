@@ -15,7 +15,7 @@ const pillarLinks = {
   grow: { label: 'Nurseries and consultancy', to: '/consultancy' },
   preserve: { label: 'Knowledge Keepers', to: '/knowledge-keepers' },
   discover: { label: 'The Indigenous Knowledge Centre', to: '/knowledge-keepers#centre' },
-  nourish: { label: 'Our products', to: '/products' },
+  nourish: { label: 'Our products', to: '/shop' },
   empower: { label: 'Impact and partnerships', to: '/impact' },
   renew: { label: 'Our story', to: '/about' },
 }

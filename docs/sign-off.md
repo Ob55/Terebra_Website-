@@ -34,11 +34,11 @@ Where each item appears in the code is given in brackets.
 
 ## 3. Products and health wording (blocking)
 
-- [ ] A lawyer or regulatory adviser reviews all product and health wording (brief requirement). That covers `/products`, the Botanicals brand card and the health disclaimer (`src/components/HealthDisclaimer.jsx`).
+- [ ] A lawyer or regulatory adviser reviews all product and health wording (brief requirement). That covers `/shop`, the Botanicals brand card and the health disclaimer (`src/components/HealthDisclaimer.jsx`). It also covers the seven pack fronts shown on `/shop`: the artwork prints working names that could read as health claims, including "Heart & Circulation", "Easy Breathing" and "Detox".
 - [ ] **"Organic"** appears in v2's adopted wording: "Organic wholeness" (Uzima Farm Shops) and "an end-to-end organic and regenerative agricultural value chain" (homepage). v2 itself says not to claim organic certification without evidence, and the brand name *TereBra Botanicals* was chosen over *Terebra Organics* for exactly this reason. Confirm or reword (`src/data/brands.js`, `src/pages/Home.jsx`).
 - [ ] **"Prevention" / "preventive care"** appears in v2's homepage copy ("holistic preventive care", "nourishment, prevention and conscious living"). It is used about wellbeing in general, never next to a product, but the reviewer should confirm.
 - [ ] **Uzima Collection.** The site shows only the public names and descriptors (Imara Move, Mizani Balance, Moto Spark, Shujaa Men's Tonic, Amani Calm, Pumzi Fresh, Safi Renew). Internal codes and working names never appear (`src/data/uzima.js`). Confirm the descriptors match the Brand Book.
-- [ ] Stated standards on `/products`: "Teas on sale only once the KEBS Standardisation Mark is granted" and "Herbal medicines listed only after Pharmacy and Poisons Board registration". Confirm.
+- [ ] Stated standards on `/shop`: "Teas on sale only once the KEBS Standardisation Mark is granted" and "Herbal medicines listed only after Pharmacy and Poisons Board registration". Confirm.
 - [ ] **Children's nutrition** ("age-appropriate, nutrient-rich foods") is v2 copy and is phrased as work in progress. It needs an age-specific nutrition and safety review before any product claim, and no developmental outcomes are claimed.
 
 An automated check (see "Verification" in the README) confirms that the built pages contain none of: *cure, treat, treatment, HIV, malaria, cancer, diabetes,* or the internal codes HT01–HT07.

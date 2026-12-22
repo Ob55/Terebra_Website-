@@ -36,12 +36,12 @@ const standards = [
   'Ingredients and regulatory status shown on every product page',
 ]
 
-export default function Products() {
+export default function Shop() {
   return (
     <>
       <Section>
         <SectionHeading
-          eyebrow="Products · TereBra Botanicals"
+          eyebrow="Shop · TereBra Botanicals"
           as="h1"
           title="Rooted wisdom. Researched care."
           intro="Our teas and herbal products are made and sold by TereBra Botanicals, our consumer brand. They carry the plants we grow and the knowledge we protect into everyday rituals."
@@ -77,9 +77,9 @@ export default function Products() {
       {/* Pack showcase */}
       <Section tone="muted">
         <SectionHeading
-          eyebrow="First packs · Dr Githae’s Uzima Collection"
-          title={<>Four teas, <span className="italic text-soil">ready for the shelf.</span></>}
-          intro="The first four Uzima teas in their finished packs, each blended to Dr Jack Githae’s formulas. They go on sale once the KEBS Standardisation Mark is granted."
+          eyebrow="The packs · Dr Githae’s Uzima Collection"
+          title={<>Seven teas, <span className="italic text-soil">ready for the shelf.</span></>}
+          intro="All seven Uzima teas in their finished packs, each blended to Dr Jack Githae’s formulas. They go on sale once the KEBS Standardisation Mark is granted."
         />
         <div className="mt-12">
           <PackShowcase teas={uzimaTeas} />

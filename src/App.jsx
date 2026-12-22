@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Navigate, Routes, Route } from 'react-router-dom'
 import useSeo from './hooks/useSeo.js'
 import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
@@ -8,7 +8,7 @@ import LandRestoration from './pages/LandRestoration.jsx'
 import Consultancy from './pages/Consultancy.jsx'
 import KnowledgeKeepers from './pages/KnowledgeKeepers.jsx'
 import OurBrands from './pages/OurBrands.jsx'
-import Products from './pages/Products.jsx'
+import Shop from './pages/Shop.jsx'
 import Impact from './pages/Impact.jsx'
 import Contact from './pages/Contact.jsx'
 import Privacy from './pages/Privacy.jsx'
@@ -35,7 +35,8 @@ export default function App() {
         <Route path="/consultancy" element={<Consultancy />} />
         <Route path="/knowledge-keepers" element={<KnowledgeKeepers />} />
         <Route path="/our-brands" element={<OurBrands />} />
-        <Route path="/products" element={<Products />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/products" element={<Navigate to="/shop" replace />} />
         <Route path="/impact" element={<Impact />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/privacy" element={<Privacy />} />

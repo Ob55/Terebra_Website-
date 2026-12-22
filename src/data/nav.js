@@ -20,7 +20,7 @@ export const navItems = [
     ],
   },
   { label: 'Impact', to: '/impact' },
-  { label: 'Products', to: '/products' },
+  { label: 'Shop', to: '/shop' },
 ]
 
 export const footerCompanyLinks = [
@@ -34,7 +34,7 @@ export const footerBrandLinks = [
   { label: 'Our brands', to: '/our-brands' },
   { label: 'Land restoration', to: '/land-restoration' },
   { label: 'Consultancy services', to: '/consultancy' },
-  { label: 'Products', to: '/products' },
+  { label: 'Shop', to: '/shop' },
 ]
 
 export const footerContactLinks = [

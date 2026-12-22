@@ -132,7 +132,7 @@ visible and in place.
 | `/consultancy`       | Consultancy services, each with an enquiry button              |
 | `/knowledge-keepers` | Dr Jack Githae, timeline, Indigenous Knowledge Centre (**draft, needs consent**) |
 | `/our-brands`        | TereBra AgriServices, TereBra Botanicals, Uzima Farm Shops     |
-| `/products`          | Gateway to TereBra Botanicals (waitlist until `BOTANICALS_URL` is set) |
+| `/shop`              | Gateway to TereBra Botanicals (waitlist until `BOTANICALS_URL` is set) |
 | `/impact`            | Impact measures (figures pending verification), partnerships   |
 | `/contact`           | Routed enquiry form (`?type=consultancy` etc. preselects)      |
 | `/consultation`      | "Book a consultation" landing page (shared nav, short footer)  |
@@ -142,7 +142,7 @@ visible and in place.
 
 Old routes are permanently redirected (in `vercel.json` and `public/_redirects`):
 `/platform` and `/services` → `/consultancy`, `/where-we-work` → `/land-restoration`,
-`/scoping-call` → `/consultation`.
+`/scoping-call` → `/consultation`, `/products` → `/shop`.
 
 A WhatsApp click-to-chat button (`src/components/WhatsAppButton.jsx`) sits on every page.
 

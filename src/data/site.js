@@ -72,8 +72,8 @@ export const pageMeta = {
     description:
       'One enterprise, three brands, one purpose: TereBra AgriServices, TereBra Botanicals and Uzima Farm Shops, with a shared indigenous knowledge platform.',
   },
-  '/products': {
-    title: t('Products'),
+  '/shop': {
+    title: t('Shop'),
     description:
       'Our teas and herbal products are sold through TereBra Botanicals. Discover the Uzima Collection and join the waitlist for launch.',
   },

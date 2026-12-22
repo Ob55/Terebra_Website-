@@ -16,7 +16,7 @@ export const brands = [
     line: 'Rooted wisdom. Researched care.',
     body: 'The Dr Jack Githae partnership carried into plant knowledge, botanical formulations, herbal infusions and wellness products, subject to required approvals.',
     status: 'Launching',
-    cta: { label: 'Discover our products', to: '/products' },
+    cta: { label: 'Discover our products', to: '/shop' },
   },
   {
     id: 'uzima',

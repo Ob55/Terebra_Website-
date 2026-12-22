@@ -24,6 +24,11 @@
       "source": "/scoping-call",
       "destination": "/consultation",
       "permanent": true
+    },
+    {
+      "source": "/products",
+      "destination": "/shop",
+      "permanent": true
     }
   ],
   "rewrites": [
