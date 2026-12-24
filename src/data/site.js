@@ -23,6 +23,9 @@ export const ADDRESS = {
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sharp+Center+Wambui+Road+Muthaiga+Nairobi',
 }
 
+// Our own M-Pesa Paybill. The ERP keeps the same number in its settings.
+export const PAYBILL = '3293165'
+
 export const EMAIL = 'info@terebra.africa'
 export const PHONE = '+254 726 535 597'
 export const PHONE_HREF = 'tel:+254726535597'

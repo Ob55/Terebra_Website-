@@ -20,12 +20,18 @@ export const placeOrder = (order) => call('orders', order)
 export const getOrder = (key) => call(`orders/${encodeURIComponent(key)}`)
 export const retryPayment = (key) => call(`orders/${encodeURIComponent(key)}/pay`, {})
 
+export const sendCode = (key, code) => call(`orders/${encodeURIComponent(key)}/code`, { mpesa_code: code })
+
 const messages = {
   closed: 'The shop is closed at the moment. Your cart is still here.',
   unavailable: 'One of the teas in your cart is not on sale right now. Please check your cart.',
   too_large: 'M-Pesa allows at most KES 250,000 per payment. Please order fewer packs.',
   too_many_prompts: 'That number has had several payment prompts already. Please wait 10 minutes and try again.',
   prompt_failed: 'We could not send the M-Pesa prompt. Please try again in a moment.',
+  code_used: 'This M-Pesa code has already been used. Check the code in your M-Pesa message.',
+  bad_code: 'Enter the 10-character code from your M-Pesa message.',
+  too_many_codes: 'We have had several codes from this number today. Please message us and we will help.',
+  checking: 'We are still checking the first code you sent.',
   wait: 'A prompt was sent just now. Please wait a moment before trying again.',
 }
 

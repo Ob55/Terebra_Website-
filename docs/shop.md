@@ -32,6 +32,14 @@ checkout says the shop is closed.
 The cart is kept in `sessionStorage`, because the privacy policy says the basket clears when
 the session ends. Do not move it to `localStorage` without changing the policy.
 
+## Paying to the Paybill
+
+At checkout the customer can also pay to our Paybill (`PAYBILL` in `src/data/site.js`, and ERP → Settings) and
+type the M-Pesa code. **A typed code never marks an order paid.** The ERP confirms it at once if Safaricom has
+already sent it that payment. That needs the live Daraja keys, so until then staff check the code against the
+M-Pesa statement under ERP → Payments → **To confirm**. "Money received" marks the order paid and emails the
+receipt. "Not found" emails the customer, who can enter another code. A code can pay only one order.
+
 ## Testing a payment on the live site
 
 `/shop` shows a KES 1 "Payment test" item first, to every visitor. It takes a real KES 1. To hide it, remove

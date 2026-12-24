@@ -2,12 +2,15 @@ import { useEffect, useRef } from 'react'
 import Button from '../components/Button.jsx'
 import { IconCheck } from '../components/icons/Icons.jsx'
 import { kes } from './ShopContext.jsx'
+import CodeAgain from './CodeAgain.jsx'
 import { copy, helpUrl, reasons, slowText, usePayment } from './usePayment.js'
 
-const steps = ['Send the request to your phone', 'Enter your M-Pesa PIN', 'Payment confirmed']
+const promptSteps = ['Send the request to your phone', 'Enter your M-Pesa PIN', 'Payment confirmed']
+const codeSteps = ['Send us your M-Pesa code', 'We check the payment', 'Payment confirmed']
 
 /** `current` is the step in progress; everything before it is done. */
-function Steps({ current, stopped }) {
+function Steps({ current, stopped, code }) {
+  const steps = code ? codeSteps : promptSteps
   return (
     <ol className="mt-7 space-y-4 text-left">
       {steps.map((label, i) => {
@@ -51,17 +54,19 @@ function Panel({ eyebrow, title, intro, children }) {
 }
 
 function Live({ payment, phone, email, onClose }) {
-  const { order, view, slow, problem, busy, retry, canRetry } = usePayment(payment.key, payment.data)
+  const { order, view, slow, problem, busy, retry, enterCode, canRetry } = usePayment(payment.key, payment.data)
   const paid = view === 'paid'
   const sending = busy && canRetry
   const intro = sending ? 'Sending a new request to your phone.'
     : view === 'waiting' ? `We sent a request for ${kes(order.total)} to ${phone}. Enter your M-Pesa PIN on your phone to pay.`
+    : view === 'checking' ? `We are looking for your payment among our Paybill payments. You can close this: we email your receipt to ${email} as soon as it is confirmed.`
     : paid && email ? `We are sending your receipt to ${email}, and will contact you on ${phone} about pick-up or delivery.`
     : copy[view].intro
   return (
     <Panel eyebrow={order ? `Order ${order.orderNo}` : 'Your order'} title={sending ? 'One moment…' : copy[view].title} intro={intro}>
       {view === 'failed' && !sending && reasons[order?.reason] && <p className="mt-3 text-sm font-medium text-ink">{reasons[order.reason]}</p>}
-      <Steps current={paid ? 3 : sending || view === 'unpaid' ? 0 : 1} stopped={!sending && (canRetry || view === 'expired')} />
+      <Steps code={Boolean(payment.code)} current={paid ? 3 : sending || view === 'unpaid' ? 0 : 1} stopped={!sending && (canRetry || view === 'expired' || view === 'code_rejected')} />
+      {view === 'code_rejected' && <CodeAgain busy={busy} onCode={enterCode} />}
       {paid && order.receipt && (
         <p className="mt-6 rounded-card bg-badge-bg px-5 py-4 text-base text-ink">
           {kes(order.total)} paid. M-Pesa receipt <strong className="font-semibold tracking-wide">{order.receipt}</strong>
@@ -104,8 +109,8 @@ export default function PaymentDialog({ payment, phone, email, onClose }) {
       {payment.key ? (
         <Live key={payment.key} payment={payment} phone={phone} email={email} onClose={onClose} />
       ) : (
-        <Panel eyebrow="M-Pesa payment" title="One moment…" intro="We are placing your order and sending the request to your phone.">
-          <Steps current={0} />
+        <Panel eyebrow="M-Pesa payment" title="One moment…" intro={payment.code ? 'We are placing your order with your M-Pesa code.' : 'We are placing your order and sending the request to your phone.'}>
+          <Steps current={0} code={Boolean(payment.code)} />
         </Panel>
       )}
     </dialog>

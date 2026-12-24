@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { errorMessage, getOrder, retryPayment, shopConfigured } from './api.js'
+import { errorMessage, getOrder, retryPayment, sendCode, shopConfigured } from './api.js'
 import { WHATSAPP_URL } from '../data/site.js'
 
 export const reasons = {
@@ -14,6 +14,8 @@ export const copy = {
   offline: { title: 'We cannot reach the shop right now.', intro: 'We keep checking. If you have already paid, your payment is safe.' },
   waiting: { title: 'Check your phone.', intro: 'Enter your M-Pesa PIN on the prompt to pay. This page updates by itself, so keep it open.' },
   paid: { title: 'Thank you. Your order is paid.', intro: 'We will contact you on the phone number you gave us to arrange pick-up or delivery.' },
+  checking: { title: 'We are checking your payment.', intro: 'We are looking for your M-Pesa code among our Paybill payments. This page updates by itself. You can also close it: we email your receipt as soon as the payment is confirmed.' },
+  code_rejected: { title: 'We could not find that payment.', intro: 'Please check the code in your M-Pesa message and enter it again. If you have paid, your money is safe.' },
   cancelled: { title: 'The payment was cancelled.', intro: 'Nothing was charged. Your order is held for a short while if you want to try again.' },
   failed: { title: 'The payment did not go through.', intro: 'Nothing was charged. Your order is held for a short while if you want to try again.' },
   unpaid: { title: 'Your order is waiting for payment.', intro: 'The M-Pesa prompt has not been sent yet.' },
@@ -58,7 +60,7 @@ export function usePayment(key, initial = null) {
 
   // Follow the payment: every 1.5 seconds, easing off after two minutes.
   useEffect(() => {
-    if (view !== 'waiting' && view !== 'offline') return
+    if (!['waiting', 'checking', 'offline'].includes(view)) return
     const started = Date.now()
     let timer
     let live = true
@@ -67,7 +69,7 @@ export function usePayment(key, initial = null) {
       await load()
       if (!live) return
       setSlow(Date.now() - started > 60000)
-      timer = setTimeout(tick, Date.now() - started > 120000 ? 5000 : 1500)
+      timer = setTimeout(tick, view === 'checking' || Date.now() - started > 120000 ? 5000 : 1500)
     }
     timer = setTimeout(tick, 1500)
     return () => {
@@ -76,11 +78,14 @@ export function usePayment(key, initial = null) {
     }
   }, [view, load])
 
-  async function retry() {
+  const retry = () => send(() => retryPayment(key))
+  const enterCode = (code) => send(() => sendCode(key, code))
+
+  async function send(request) {
     setBusy(true)
     setProblem('')
     try {
-      const { ok, data } = await retryPayment(key)
+      const { ok, data } = await request()
       if (ok) {
         setOrder(data)
         setView(data.state)
@@ -92,5 +97,5 @@ export function usePayment(key, initial = null) {
     setBusy(false)
   }
 
-  return { order, view, slow: slow && view === 'waiting', problem, busy, retry, canRetry: ['cancelled', 'failed', 'unpaid'].includes(view) }
+  return { order, view, slow: slow && view === 'waiting', problem, busy, retry, enterCode, canRetry: ['cancelled', 'failed', 'unpaid'].includes(view) }
 }
