@@ -47,7 +47,7 @@ const standards = [
 ]
 
 export default function Shop() {
-  // teasOnSale is false while only the KES 1 test item is on offer: the teas still read "coming soon".
+  // teasOnSale is false while only the KES 1 test item is on sale: the teas still read "coming soon".
   const { isOpen, teas, teasOnSale } = useCatalogue()
 
   const names = (

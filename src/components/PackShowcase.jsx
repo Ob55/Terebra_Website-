@@ -40,8 +40,8 @@ const packShadow = (tint) =>
 
 // Seven packs in rows of four: every card spans two tracks, so a short last
 // row (three on desktop, one on tablet) can start part-way in and sit centred.
-const cardPlacement = (i) =>
-  `sm:col-span-2 ${i === 4 ? 'lg:col-start-2' : ''} ${i === 6 ? 'sm:col-start-2 lg:col-start-auto' : ''}`
+const cardPlacement = (i, total) =>
+  total % 4 === 0 ? 'sm:col-span-2' : `sm:col-span-2 ${i === 4 ? 'lg:col-start-2' : ''} ${i === 6 ? 'sm:col-start-2 lg:col-start-auto' : ''}`
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -80,7 +80,7 @@ export default function PackShowcase({ teas }) {
     <>
       <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-4 lg:grid-cols-8 lg:gap-x-8">
         {packs.map((tea, i) => (
-          <Reveal as="li" key={tea.name} delay={(i % 4) * 70} className={cardPlacement(i)}>
+          <Reveal as="li" key={tea.name} delay={(i % 4) * 70} className={cardPlacement(i, packs.length)}>
             <button
               type="button"
               onClick={() => open(i)}

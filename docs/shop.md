@@ -15,9 +15,8 @@ A tea is on sale only when **all** of these are true:
    and has its **KEBS permit number**.
 4. The live ERP uses production M-Pesa keys (`MPESA_ENV=production`).
 
-**Steps 2 and 4 on their own put nothing on public sale.** While the ERP is in M-Pesa test mode it sells
-only the KES 1 payment test item, which every visitor sees. But if step 2 is already done,
-a tea goes on sale the moment steps 3 and 4 are true, so finish the checklist below first.
+**The live ERP uses live M-Pesa and step 2 is already done, so a tea goes on public sale the moment steps 3
+and 4 are true.** Finish the checklist below first.
 
 Teas that miss step 3 keep saying "Coming soon". Teas with no stock say "Out of stock".
 Untick step 2 to close the shop at once; no redeploy is needed.
@@ -39,8 +38,8 @@ the session ends. Do not move it to `localStorage` without changing the policy.
 
 ## Testing a payment on the live site
 
-While M-Pesa is in test mode, `/shop` shows a KES 1 "Payment test" item first. To hide it, turn off "Online
-shop open" in the ERP. Once live M-Pesa keys are set, only the test link in ERP → Settings shows it. Pay with your own phone. The order, payment and receipt then appear in the live ERP like
+`/shop` shows a KES 1 "Payment test" item first, to every visitor. It takes a real KES 1. To hide it, untick
+"Cleared for sale" on the product TEST-KES-1 in the ERP. Pay with your own phone. The order, payment and receipt then appear in the live ERP like
 any other, so void the test payments afterwards if they should not count in reports.
 
 ## First deployment
