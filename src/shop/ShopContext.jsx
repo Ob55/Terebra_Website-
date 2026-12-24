@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { uzimaTeas } from '../data/uzima.js'
+import { testItem, uzimaTeas } from '../data/uzima.js'
 import { getCatalogue, shopConfigured } from './api.js'
 
 const ShopContext = createContext(null)
@@ -16,7 +16,7 @@ function readCart() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORE)) || {}
     return Object.fromEntries(
-      uzimaTeas
+      [...uzimaTeas, testItem]
         .map((t) => [t.slug, Math.min(MAX_QTY, Math.floor(Number(saved[t.slug])))])
         .filter(([, qty]) => qty >= 1),
     )
@@ -71,14 +71,15 @@ export function ShopProvider({ children }) {
   const clear = useCallback(() => setCart({}), [])
 
   const value = useMemo(() => {
-    const lines = uzimaTeas
+    const teas = items.test ? [...uzimaTeas, testItem] : uzimaTeas
+    const lines = teas
       .filter((t) => cart[t.slug])
       .map((tea) => {
         const item = items[tea.slug]
         return { tea, qty: cart[tea.slug], price: item?.price ?? null, available: Boolean(item?.inStock) }
       })
     return {
-      status, items, cart, lines, ready, refresh, setQty, add, clear,
+      status, items, teas, cart, lines, ready, refresh, setQty, add, clear,
       isOpen: status === 'open',
       count: lines.reduce((n, l) => n + l.qty, 0),
       total: lines.reduce((n, l) => n + l.qty * (l.price ?? 0), 0),

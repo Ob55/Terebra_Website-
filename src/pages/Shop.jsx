@@ -47,7 +47,7 @@ const standards = [
 ]
 
 export default function Shop() {
-  const { isOpen } = useCatalogue()
+  const { isOpen, teas } = useCatalogue()
 
   const names = (
     <Section key="names" tone="forest">
@@ -76,7 +76,7 @@ export default function Shop() {
         intro={`All seven Uzima teas in their finished packs, each blended to Dr Jack Githae’s formulas. ${isOpen ? 'Pay by M-Pesa, then pick up in Muthaiga or have them delivered.' : 'They go on sale once the KEBS Standardisation Mark is granted.'}`}
       />
       <div className="mt-12">
-        <PackShowcase teas={uzimaTeas} />
+        <PackShowcase teas={teas} />
       </div>
     </Section>
   )

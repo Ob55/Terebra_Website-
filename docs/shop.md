@@ -15,6 +15,10 @@ A tea is on sale only when **all** of these are true:
    and has its **KEBS permit number**.
 4. The live ERP uses production M-Pesa keys (`MPESA_ENV=production`).
 
+**Steps 2 and 4 on their own put nothing on public sale.** While the ERP is in M-Pesa test mode it sells
+only the KES 1 payment test item, and only to someone with the private link. But if step 2 is already done,
+a tea goes on sale the moment steps 3 and 4 are true, so finish the checklist below first.
+
 Teas that miss step 3 keep saying "Coming soon". Teas with no stock say "Out of stock".
 Untick step 2 to close the shop at once; no redeploy is needed.
 
@@ -32,6 +36,12 @@ Untick step 2 to close the shop at once; no redeploy is needed.
 
 The cart is kept in `sessionStorage`, because the privacy policy says the basket clears when
 the session ends. Do not move it to `localStorage` without changing the policy.
+
+## Testing a payment on the live site
+
+ERP → Settings → Online shop → **private test link**. It opens `/shop?test=…`, which adds a KES 1 item for
+that browser tab. Pay with your own phone. The order, payment and receipt then appear in the live ERP like
+any other, so void the test payments afterwards if they should not count in reports.
 
 ## First deployment
 

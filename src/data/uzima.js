@@ -22,7 +22,5 @@ export const uzimaTeas = [
   { slug: 'safi', name: 'Safi', descriptor: 'Renew', meaning: 'clean', pack: pack('safi', '#55702A', 'Safi Renew pack, Dr Githae’s Uzima Collection, in leaf green') },
 ]
 
-// Local payment testing only: a KES 1 item. DEV is false in every build, so it cannot reach the live site.
-if (import.meta.env?.DEV) {
-  uzimaTeas.push({ slug: 'test', name: 'Test item', descriptor: 'Payment test', meaning: 'not for sale', pack: pack('safi', '#55702A', 'Test item for trying a payment') })
-}
+// Shown only to someone who opened the private test link from the ERP's settings (docs/shop.md).
+export const testItem = { slug: 'test', name: 'Payment test', descriptor: 'KES 1', meaning: 'not for sale', pack: pack('safi', '#55702A', 'Payment test item, not a product') }

@@ -40,8 +40,9 @@ vercel alias ls        # show the production URLs
 vercel inspect <url>   # status of one deployment
 ```
 
-Set `VITE_FORM_ENDPOINT` in the Vercel project's environment variables and redeploy —
-it is read at build time, so changing it requires a new build, not just a restart.
+The contact and consultation forms go to the ERP, which emails info@terebra.africa and alerts staff
+(`ENQUIRIES_TO` in the ERP changes the address). To send them elsewhere, set `VITE_FORM_ENDPOINT` in the
+Vercel project and redeploy: it is read at build time.
 
 ## Verifying a deploy
 

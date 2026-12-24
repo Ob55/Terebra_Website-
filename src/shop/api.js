@@ -5,6 +5,19 @@ const LIVE = import.meta.env.PROD ? 'https://erp-system.terebra.africa' : ''
 const BASE = (import.meta.env.VITE_SHOP_API_URL ?? LIVE).replace(/\/$/, '')
 
 export const shopConfigured = Boolean(BASE)
+export const enquiriesUrl = BASE && `${BASE}/api/shop/enquiries`
+
+// The private test link (/shop?test=…) adds a KES 1 item for this browser tab's session.
+const TEST_KEY = 'terebra-shop-test'
+export function testCode() {
+  try {
+    const fromLink = new URLSearchParams(window.location.search).get('test')
+    if (fromLink) sessionStorage.setItem(TEST_KEY, fromLink)
+    return fromLink || sessionStorage.getItem(TEST_KEY) || ''
+  } catch {
+    return ''
+  }
+}
 
 /** Resolves to { ok, status, data }. Only a network failure or timeout throws. */
 async function call(path, body) {
@@ -16,8 +29,8 @@ async function call(path, body) {
   return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) }
 }
 
-export const getCatalogue = () => call('catalogue')
-export const placeOrder = (order) => call('orders', order)
+export const getCatalogue = () => call(testCode() ? `catalogue?test=${encodeURIComponent(testCode())}` : 'catalogue')
+export const placeOrder = (order) => call('orders', testCode() ? { ...order, test: testCode() } : order)
 export const getOrder = (key) => call(`orders/${encodeURIComponent(key)}`)
 export const retryPayment = (key) => call(`orders/${encodeURIComponent(key)}/pay`, {})
 

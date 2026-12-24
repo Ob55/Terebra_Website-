@@ -1,6 +1,8 @@
 import { useState } from 'react'
+import { enquiriesUrl } from '../shop/api.js'
 
-const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT
+// The ERP emails enquiries to the team. VITE_FORM_ENDPOINT can point the forms elsewhere.
+const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || enquiriesUrl
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -9,8 +11,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  *
  * - Validates required fields + email format client-side.
  * - Drops bot submissions silently via a honeypot field (`leave_empty`).
- * - POSTs JSON to VITE_FORM_ENDPOINT (Formspree/Getform-style). When the
- *   endpoint is not configured it returns a friendly "not configured" status
+ * - POSTs JSON to the ERP's enquiries endpoint. When no
+ *   endpoint is configured it returns a friendly "not configured" status
  *   instead of throwing, so the UI degrades gracefully in development.
  *
  * @param {object} opts
