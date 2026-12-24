@@ -1,6 +1,8 @@
 // Talks to the shop endpoints of the Terebra ERP, which owns prices, stock, orders and payments.
-// Without VITE_SHOP_API_URL the shop is simply closed.
-const BASE = (import.meta.env.VITE_SHOP_API_URL || '').replace(/\/$/, '')
+// Builds use the live ERP, which reports the shop closed until staff open it. VITE_SHOP_API_URL overrides
+// that; `npm run dev` without it, or an empty value, means closed.
+const LIVE = import.meta.env.PROD ? 'https://erp-system.terebra.africa' : ''
+const BASE = (import.meta.env.VITE_SHOP_API_URL ?? LIVE).replace(/\/$/, '')
 
 export const shopConfigured = Boolean(BASE)
 

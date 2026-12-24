@@ -4,7 +4,7 @@ export function Honeypot() {
     <div className="absolute left-[-9999px]" aria-hidden="true">
       <label>
         Do not fill this in
-        <input type="text" name="company_website" tabIndex={-1} autoComplete="off" />
+        <input type="text" name="leave_empty" tabIndex={-1} autoComplete="off" />
       </label>
     </div>
   )

@@ -21,3 +21,8 @@ export const uzimaTeas = [
   { slug: 'pumzi', name: 'Pumzi', descriptor: 'Fresh', meaning: 'breath', pack: pack('pumzi', '#2E5670', 'Pumzi Fresh pack, Dr Githae’s Uzima Collection, in slate blue') },
   { slug: 'safi', name: 'Safi', descriptor: 'Renew', meaning: 'clean', pack: pack('safi', '#55702A', 'Safi Renew pack, Dr Githae’s Uzima Collection, in leaf green') },
 ]
+
+// Local payment testing only: a KES 1 item. DEV is false in every build, so it cannot reach the live site.
+if (import.meta.env?.DEV) {
+  uzimaTeas.push({ slug: 'test', name: 'Test item', descriptor: 'Payment test', meaning: 'not for sale', pack: pack('safi', '#55702A', 'Test item for trying a payment') })
+}

@@ -6,8 +6,8 @@ import Button from '../components/Button.jsx'
 import Field from '../components/Field.jsx'
 import ConsentCheckbox from '../components/ConsentCheckbox.jsx'
 import HealthDisclaimer from '../components/HealthDisclaimer.jsx'
-import { Honeypot } from '../components/FormBits.jsx'
 import { ADDRESS } from '../data/site.js'
+import PaymentDialog from '../shop/PaymentDialog.jsx'
 import OrderSummary from '../shop/OrderSummary.jsx'
 import ShopNotice from '../shop/ShopNotice.jsx'
 import { errorMessage, placeOrder } from '../shop/api.js'
@@ -19,17 +19,20 @@ const options = [
 ]
 
 export default function Checkout() {
-  const { status, isOpen, ready, lines, total, canCheckout, clear, refresh } = useCatalogue()
+  const { status, isOpen, ready, lines: cartLines, total: cartTotal, canCheckout, clear, refresh } = useCatalogue()
   const navigate = useNavigate()
   const [fulfilment, setFulfilment] = useState('pickup')
   const [errors, setErrors] = useState({})
   const [problem, setProblem] = useState('')
-  const [sending, setSending] = useState(false)
+  // null, or { phone, lines, total } while the order is being placed, plus { key, data } once it is.
+  // It keeps its own copy of the lines because the cart empties as soon as the order exists.
+  const [payment, setPayment] = useState(null)
+  const { lines, total } = payment || { lines: cartLines, total: cartTotal }
   // Sending the same details again reuses the key, so a lost reply cannot create a second order.
   const attempt = useRef({ body: '', key: '' })
 
-  if (!isOpen || !ready) return <ShopNotice status={isOpen ? 'idle' : status} onRetry={refresh} />
-  if (!canCheckout && !sending) {
+  if (!payment && (!isOpen || !ready)) return <ShopNotice status={isOpen ? 'idle' : status} onRetry={refresh} />
+  if (!payment && !canCheckout) {
     return (
       <Section>
         <SectionHeading
@@ -46,12 +49,12 @@ export default function Checkout() {
 
   async function onSubmit(event) {
     event.preventDefault()
-    if (sending) return
+    if (payment) return
     const form = event.currentTarget
     const v = Object.fromEntries(new FormData(form).entries())
     const order = {
       name: v.name.trim(), phone: v.phone.trim(), email: v.email.trim(),
-      fulfilment, address: (v.address || '').trim(), consent: v.consent === 'yes', company_website: v.company_website,
+      fulfilment, address: (v.address || '').trim(), consent: v.consent === 'yes',
       items: lines.map((l) => ({ slug: l.tea.slug, qty: l.qty })),
     }
 
@@ -68,12 +71,15 @@ export default function Checkout() {
     if (attempt.current.body !== body) attempt.current = { body, key: crypto.randomUUID() }
     const { key } = attempt.current
 
-    setSending(true)
+    const started = { phone: order.phone, email: order.email, lines, total }
+    setPayment(started)
     try {
       const { ok, data } = await placeOrder({ key, ...order })
       if (ok) {
-        navigate(`/order?ref=${key}`, { replace: true })
+        // A reload now lands on the order's own page. The router is told only when the pop-up closes.
+        window.history.replaceState(window.history.state, '', `/order?ref=${key}`)
         clear()
+        setPayment({ ...started, key, data })
         return
       }
       if (data.fields) showErrors(form, data.fields)
@@ -82,7 +88,7 @@ export default function Checkout() {
     } catch {
       setProblem('We could not reach the shop. Check your connection and press Pay again. You will not be charged twice.')
     }
-    setSending(false)
+    setPayment(null)
   }
 
   function showErrors(form, next) {
@@ -97,11 +103,10 @@ export default function Checkout() {
       <SectionHeading eyebrow="Checkout" as="h1" title="Where should your tea go?" />
       <form onSubmit={onSubmit} onInput={(e) => setErrors((x) => (x[e.target.name] ? { ...x, [e.target.name]: undefined } : x))} noValidate className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
         <div className="flex max-w-2xl flex-col gap-6">
-          <Honeypot />
           <Field name="name" label="Full name" autoComplete="name" required maxLength={100} error={errors.name} />
           <div className="grid gap-6 sm:grid-cols-2">
             <Field type="tel" name="phone" label="M-Pesa phone number" placeholder="0712 345 678" autoComplete="tel" inputMode="tel" required error={errors.phone} />
-            <Field type="email" name="email" label="Email (optional)" placeholder="you@example.com" autoComplete="email" error={errors.email} />
+            <Field type="email" name="email" label="Email for your receipt (optional)" placeholder="you@example.com" autoComplete="email" error={errors.email} />
           </div>
 
           <fieldset>
@@ -160,8 +165,8 @@ export default function Checkout() {
             <div role="alert">
               {problem && <p className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">{problem}</p>}
             </div>
-            <Button type="submit" size="lg" disabled={sending} className="mt-5 w-full disabled:opacity-60">
-              {sending ? 'Sending the prompt…' : `Pay ${kes(total)} with M-Pesa`}
+            <Button type="submit" size="lg" disabled={Boolean(payment)} className="mt-5 w-full disabled:opacity-60">
+              {`Pay ${kes(total)} with M-Pesa`}
             </Button>
             <p className="mt-3 text-sm text-body">You will get a prompt on your phone. You enter your PIN there, never on this website.</p>
             <p className="mt-4 text-sm">
@@ -170,6 +175,9 @@ export default function Checkout() {
           </OrderSummary>
         </div>
       </form>
+      {payment && (
+        <PaymentDialog payment={payment} phone={payment.phone} email={payment.email} onClose={() => navigate(`/order?ref=${payment.key}`, { replace: true })} />
+      )}
     </Section>
   )
 }

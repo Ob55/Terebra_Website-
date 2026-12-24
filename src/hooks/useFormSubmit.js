@@ -8,7 +8,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  * Shared form submission logic for every form on the site.
  *
  * - Validates required fields + email format client-side.
- * - Drops bot submissions silently via a honeypot field (`company_website`).
+ * - Drops bot submissions silently via a honeypot field (`leave_empty`).
  * - POSTs JSON to VITE_FORM_ENDPOINT (Formspree/Getform-style). When the
  *   endpoint is not configured it returns a friendly "not configured" status
  *   instead of throwing, so the UI degrades gracefully in development.
@@ -41,7 +41,7 @@ export function useFormSubmit({ required = [], emailField = 'email' } = {}) {
     const values = Object.fromEntries(new FormData(form).entries())
 
     // Honeypot — real users never fill this hidden field.
-    if (values.company_website) {
+    if (values.leave_empty) {
       setStatus('success')
       form.reset()
       return
@@ -61,7 +61,7 @@ export function useFormSubmit({ required = [], emailField = 'email' } = {}) {
 
     setStatus('submitting')
     try {
-      delete values.company_website
+      delete values.leave_empty
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },

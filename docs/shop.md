@@ -8,7 +8,8 @@ invoices and M-Pesa, through its public `/api/shop/*` endpoints.
 
 A tea is on sale only when **all** of these are true:
 
-1. The website was built with `VITE_SHOP_API_URL` set to the ERP's address.
+1. The website can reach the ERP. Builds use `https://erp-system.terebra.africa`; `VITE_SHOP_API_URL`
+   overrides it.
 2. ERP → Settings → **Online shop open** is ticked.
 3. ERP → Products → the single 60 g pack is active, **Available online**, **Cleared for sale**
    and has its **KEBS permit number**.
@@ -21,9 +22,10 @@ Untick step 2 to close the shop at once; no redeploy is needed.
 
 1. Checkout sends the cart to the ERP, which checks stock, prices it, creates the sales order
    and invoice, holds the stock and sends the M-Pesa prompt.
-2. `/order?ref=…` follows the payment. The link is private to the customer and shows no
-   personal details.
-3. When it is paid, staff get an alert in the ERP. The order's notes say pick-up or delivery.
+2. A pop-up on the checkout page follows the payment. `/order?ref=…` shows the same thing, and the
+   thank-you page once it is paid. The link is private to the customer and shows no personal details.
+3. When it is paid, the ERP issues its receipt and emails it as a PDF to the address typed at
+   checkout, and staff get an alert. The payment is under Payments → Website payments. The order's notes say pick-up or delivery.
    **Staff agree any delivery fee with the customer separately.**
 4. Unpaid orders lose their hold after 2 hours: the next checkout, or the daily job, cancels
    them and frees the stock. A payment that arrives later lands in the unmatched queue.
@@ -35,7 +37,7 @@ the session ends. Do not move it to `localStorage` without changing the policy.
 
 1. Apply the ERP migration `20261224000100_web_shop.sql` **before** deploying the ERP code.
    Saving Settings fails without it.
-2. Deploy the ERP, then set `VITE_SHOP_API_URL` here and deploy the website.
+2. Deploy the ERP, then deploy the website.
 3. Add a rate limit for `/api/shop/` by IP address in the ERP's Vercel Firewall. The code limits
    prompts per phone number, not per visitor.
 
