@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import Reveal from './Reveal.jsx'
 import { IconArrowRight } from './icons/Icons.jsx'
+import AddToCart, { AddButton, Price } from '../shop/AddToCart.jsx'
+import { useShop } from '../shop/ShopContext.jsx'
 
 /**
  * Pack-front gallery for the Uzima teas that have finished artwork.
@@ -8,6 +10,9 @@ import { IconArrowRight } from './icons/Icons.jsx'
  * The packs stand in a row on the section's own ivory, with no panel behind
  * them: a layered shadow and a soft floor shadow make each read as a box. Clicking opens a native <dialog> (Escape, focus trap and
  * focus return come free) where the arrow keys step through the packs.
+ *
+ * Teas the shop has on sale show their price and "Add to cart"; the rest say
+ * "Coming soon".
  */
 
 function PackImage({ pack, sizes, eager = false, className = '', style }) {
@@ -53,6 +58,8 @@ function Arrow({ dir = 'right' }) {
 
 export default function PackShowcase({ teas }) {
   const dialogRef = useRef(null)
+  const { isOpen, items } = useShop()
+  const onSale = (tea) => isOpen && Boolean(items[tea.slug])
   const packs = teas.filter((t) => t.pack)
   const [index, setIndex] = useState(null)
   const active = index === null ? null : packs[index]
@@ -94,23 +101,30 @@ export default function PackShowcase({ teas }) {
                   style={{ boxShadow: packShadow(tea.pack.tint) }}
                 />
               </div>
+            </button>
 
-              {/* Caption */}
-              <div className="mt-9 flex items-start justify-between gap-4 border-t border-line pt-4">
-                <div>
+            {/* Caption, with the button beside it. Outside the pack's own button: buttons cannot nest. */}
+            <div className="mt-9 border-t border-line pt-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
                   <p className="font-display text-2xl font-semibold leading-none text-ink">{tea.name}</p>
                   <p className="mt-2 text-sm text-body">
                     <span className="font-medium text-soil">{tea.descriptor}</span>
                     <span className="mx-1.5 text-line">/</span>
                     <span className="font-display italic">{tea.name.toLowerCase()}, “{tea.meaning}”</span>
                   </p>
+                  {onSale(tea) && <Price price={items[tea.slug].price} className="mt-2" />}
                 </div>
-                <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-muted px-2.5 py-1 text-[11px] font-semibold text-body ring-1 ring-line">
-                  <span className="h-1.5 w-1.5 rounded-full bg-ochre" aria-hidden="true" />
-                  Coming soon
-                </span>
+                {onSale(tea) ? (
+                  <AddButton tea={tea} />
+                ) : (
+                  <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-muted px-2.5 py-1 text-[11px] font-semibold text-body ring-1 ring-line">
+                    <span className="h-1.5 w-1.5 rounded-full bg-ochre" aria-hidden="true" />
+                    Coming soon
+                  </span>
+                )}
               </div>
-            </button>
+            </div>
           </Reveal>
         ))}
       </ul>
@@ -172,10 +186,14 @@ export default function PackShowcase({ teas }) {
                 ))}
               </dl>
 
-              <p className="flex items-start gap-2 text-sm leading-relaxed text-body">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre" aria-hidden="true" />
-                Coming soon to TereBra Botanicals, once the KEBS Standardisation Mark is granted.
-              </p>
+              {onSale(active) ? (
+                <AddToCart key={active.slug} tea={active} />
+              ) : (
+                <p className="flex items-start gap-2 text-sm leading-relaxed text-body">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre" aria-hidden="true" />
+                  Coming soon to TereBra Botanicals, once the KEBS Standardisation Mark is granted.
+                </p>
+              )}
 
               <div className="mt-auto flex items-center justify-between gap-4 border-t border-line pt-5">
                 <span className="font-display text-sm italic text-body">

@@ -51,6 +51,7 @@ for (const route of routes) {
   html = setMeta(html, 'property', 'og:url', url)
   html = setMeta(html, 'name', 'twitter:title', meta.title)
   html = setMeta(html, 'name', 'twitter:description', meta.description)
+  if (meta.noindex) html = html.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n  </head>')
 
   // "/" stays dist/index.html; every other route becomes dist/<route>/index.html
   // so the host serves it as a directory index without extra rewrite rules.

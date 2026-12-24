@@ -107,6 +107,16 @@ export function IconArrowRight(props) {
   )
 }
 
+export function IconCart(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M3 4h2.4l2.3 11.2h10.2L20 7.5H6.2" />
+      <circle cx="9" cy="19.5" r="1.2" />
+      <circle cx="16.5" cy="19.5" r="1.2" />
+    </svg>
+  )
+}
+
 export function IconPin(props) {
   return (
     <svg {...base} {...props}>

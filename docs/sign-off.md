@@ -70,7 +70,7 @@ An automated check (see "Verification" in the README) confirms that the built pa
 - [ ] **TereBra Botanicals web address.** Set `BOTANICALS_URL` in `src/data/site.js`. While it is `null`, every "Shop at TereBra Botanicals" button becomes "Join the TereBra Botanicals waitlist" (a products enquiry), and the homepage hides its "Explore our products" button.
 - [ ] Is "TereBra Botanicals" registered as a business or trade name? (KIPI filing.)
 - [ ] Do both sites launch together, or the corporate site first?
-- [ ] The Botanicals shop itself (M-Pesa checkout, cart, stock, SMS or email confirmation, one page per tea) is a **separate site** and is **not** part of this repository.
+- [ ] **Shop location.** The brief puts the shop on a separate Botanicals site. On 24 December 2026 Brian chose to build it here, on `/shop`, switched off. Elijah to agree. Everything needed before it opens is listed in [`shop.md`](shop.md).
 
 ## 7. Data and technical
 

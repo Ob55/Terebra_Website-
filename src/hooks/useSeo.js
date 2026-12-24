@@ -37,8 +37,8 @@ export default function useSeo() {
     setMeta('meta[name="twitter:title"]', 'content', meta.title)
     setMeta('meta[name="twitter:description"]', 'content', meta.description)
 
-    // Unknown routes render the 404 page — keep them out of the index.
-    setMeta('meta[name="robots"]', 'content', known ? 'index, follow' : 'noindex, follow')
+    // Unknown routes render the 404 page, and cart pages are private — keep them out of the index.
+    setMeta('meta[name="robots"]', 'content', known && !meta.noindex ? 'index, follow' : 'noindex, follow')
 
     let link = document.head.querySelector('link[rel="canonical"]')
     if (!link) {

@@ -77,6 +77,10 @@ export const pageMeta = {
     description:
       'Our teas and herbal products are sold through TereBra Botanicals. Discover the Uzima Collection and join the waitlist for launch.',
   },
+  // Shop steps: private to the visitor, so kept out of search and the sitemap.
+  '/cart': { title: t('Your cart'), description: 'The teas in your cart.', noindex: true },
+  '/checkout': { title: t('Checkout'), description: 'Pay for your order by M-Pesa.', noindex: true },
+  '/order': { title: t('Your order'), description: 'The status of your order.', noindex: true },
   '/impact': {
     title: t('Impact and partnerships'),
     description:

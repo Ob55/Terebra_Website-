@@ -15,7 +15,8 @@ Reference v2* (both 8 Dec 2026). **Nothing goes live until the client signs off*
 
 ## Tech stack
 
-A deliberately light front-end stack — no backend, no framework runtime beyond React.
+A deliberately light front-end stack — no framework runtime beyond React. The shop's prices,
+stock, orders and M-Pesa payments live in the Terebra ERP, a separate project.
 
 | Concern   | Choice                          |
 | --------- | ------------------------------- |
@@ -43,6 +44,7 @@ Copy `.env.example` to `.env` and set:
 | Variable             | Purpose                                                                 |
 | -------------------- | ----------------------------------------------------------------------- |
 | `VITE_FORM_ENDPOINT` | Endpoint that receives form submissions (e.g. a Formspree/Getform URL). |
+| `VITE_SHOP_API_URL`  | Address of the Terebra ERP that runs the shop. Unset = shop closed. See [`docs/shop.md`](docs/shop.md). |
 
 If unset, forms validate and show a friendly "captured, delivery not wired up" notice
 instead of making a network request — handy in development. See
@@ -72,6 +74,7 @@ src/
     enquiryTypes.js   # contact-form routing types
     kenyaGeo.js       # real Kenya county geometry + lon/lat projection
     heroImages.js     # hero slideshow manifest and credits
+  shop/               # cart state, ERP calls and shop UI (docs/shop.md)
   pages/              # one file per route
 public/
   logo.png            # supplied wordmark (light backgrounds)
@@ -132,7 +135,8 @@ visible and in place.
 | `/consultancy`       | Consultancy services, each with an enquiry button              |
 | `/knowledge-keepers` | Dr Jack Githae, timeline, Indigenous Knowledge Centre (**draft, needs consent**) |
 | `/our-brands`        | TereBra AgriServices, TereBra Botanicals, Uzima Farm Shops     |
-| `/shop`              | Gateway to TereBra Botanicals (waitlist until `BOTANICALS_URL` is set) |
+| `/shop`              | The Uzima teas: prices and "Add to cart" when the shop is open, waitlist until then |
+| `/cart`, `/checkout`, `/order` | Cart, M-Pesa checkout and order status (not indexed; see `docs/shop.md`) |
 | `/impact`            | Impact measures (figures pending verification), partnerships   |
 | `/contact`           | Routed enquiry form (`?type=consultancy` etc. preselects)      |
 | `/consultation`      | "Book a consultation" landing page (shared nav, short footer)  |
@@ -150,6 +154,7 @@ A WhatsApp click-to-chat button (`src/components/WhatsAppButton.jsx`) sits on ev
 
 - [`docs/design-system.md`](docs/design-system.md) — colours, type, spacing, components.
 - [`docs/forms.md`](docs/forms.md) — how form submission works and how to wire a backend.
+- [`docs/shop.md`](docs/shop.md) — how the shop works, and how to open and close it.
 - [`docs/deployment.md`](docs/deployment.md) — deploying to a static host.
 - [`docs/sign-off.md`](docs/sign-off.md) — **launch gate**: every claim, figure and decision awaiting client confirmation.
 
