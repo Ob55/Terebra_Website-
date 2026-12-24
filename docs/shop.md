@@ -35,10 +35,13 @@ the session ends. Do not move it to `localStorage` without changing the policy.
 ## Paying to the Paybill
 
 At checkout the customer can also pay to our Paybill (`PAYBILL` in `src/data/site.js`, and ERP → Settings) and
-type the M-Pesa code. **A typed code never marks an order paid.** The ERP confirms it at once if Safaricom has
-already sent it that payment. That needs the live Daraja keys, so until then staff check the code against the
-M-Pesa statement under ERP → Payments → **To confirm**. "Money received" marks the order paid and emails the
-receipt. "Not found" emails the customer, who can enter another code. A code can pay only one order.
+type the M-Pesa code, their phone and their email. Their name comes from the payment. A code pays one order only,
+and **a typed code never marks an order paid by itself**: the ERP must have received that payment.
+
+- **Paybill connected** (ERP → Settings → M-Pesa → Connect Paybill, needs the live Daraja key and secret):
+  Safaricom reports every payment to the ERP, which confirms the code and emails the receipt by itself. After
+  40 seconds without the payment, the customer is asked to check the code.
+- **Not connected yet:** staff confirm each code against the M-Pesa statement, under ERP → Payments → To confirm.
 
 ## Testing a payment on the live site
 

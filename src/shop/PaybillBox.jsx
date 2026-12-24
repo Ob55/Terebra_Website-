@@ -21,11 +21,11 @@ export function CodeField({ name = 'mpesa_code', error }) {
 }
 
 /** How to pay to the Paybill, then the code. */
-export default function PaybillBox({ total, name, error }) {
+export default function PaybillBox({ total, error }) {
   const steps = [
     ['On your phone', 'M-Pesa, then Lipa na M-Pesa, then Pay Bill'],
     ['Business number', PAYBILL],
-    ['Account number', name.trim() || 'Your name'],
+    ['Account number', 'Your name'],
     ['Amount', kes(total)],
   ]
   return (

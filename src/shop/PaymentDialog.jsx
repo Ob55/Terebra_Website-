@@ -54,7 +54,7 @@ function Panel({ eyebrow, title, intro, children }) {
 }
 
 function Live({ payment, phone, email, onClose }) {
-  const { order, view, slow, problem, busy, retry, enterCode, canRetry } = usePayment(payment.key, payment.data)
+  const { order, view, slow, problem, busy, retry, enterCode, askCode, canRetry } = usePayment(payment.key, payment.data)
   const paid = view === 'paid'
   const sending = busy && canRetry
   const intro = sending ? 'Sending a new request to your phone.'
@@ -65,8 +65,8 @@ function Live({ payment, phone, email, onClose }) {
   return (
     <Panel eyebrow={order ? `Order ${order.orderNo}` : 'Your order'} title={sending ? 'One moment…' : copy[view].title} intro={intro}>
       {view === 'failed' && !sending && reasons[order?.reason] && <p className="mt-3 text-sm font-medium text-ink">{reasons[order.reason]}</p>}
-      <Steps code={Boolean(payment.code)} current={paid ? 3 : sending || view === 'unpaid' ? 0 : 1} stopped={!sending && (canRetry || view === 'expired' || view === 'code_rejected')} />
-      {view === 'code_rejected' && <CodeAgain busy={busy} onCode={enterCode} />}
+      <Steps code={Boolean(payment.code)} current={paid ? 3 : sending || view === 'unpaid' ? 0 : 1} stopped={!sending && (canRetry || view === 'expired' || askCode)} />
+      {askCode && <CodeAgain busy={busy} onCode={enterCode} />}
       {paid && order.receipt && (
         <p className="mt-6 rounded-card bg-badge-bg px-5 py-4 text-base text-ink">
           {kes(order.total)} paid. M-Pesa receipt <strong className="font-semibold tracking-wide">{order.receipt}</strong>

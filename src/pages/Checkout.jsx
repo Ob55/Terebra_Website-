@@ -60,7 +60,6 @@ export default function Checkout() {
   const navigate = useNavigate()
   const [fulfilment, setFulfilment] = useState('pickup')
   const [method, setMethod] = useState('prompt')
-  const [name, setName] = useState('')
   const [errors, setErrors] = useState({})
   const [problem, setProblem] = useState('')
   // null, or { phone, lines, total } while the order is being placed, plus { key, data } once it is.
@@ -87,7 +86,7 @@ export default function Checkout() {
     const form = event.currentTarget
     const v = Object.fromEntries(new FormData(form).entries())
     const order = {
-      name: v.name.trim(), phone: v.phone.trim(), email: v.email.trim(),
+      name: (v.name || '').trim(), phone: v.phone.trim(), email: v.email.trim(),
       fulfilment, address: (v.address || '').trim(), consent: v.consent === 'yes',
       items: lines.map((l) => ({ slug: l.tea.slug, qty: l.qty })),
       ...(paybill && { mpesa_code: (v.mpesa_code || '').replace(/\s/g, '').toUpperCase() }),
@@ -95,7 +94,7 @@ export default function Checkout() {
 
     const next = {}
     if (paybill && !/^[A-Z0-9]{10}$/.test(order.mpesa_code)) next.mpesa_code = 'Enter the 10-character code from your M-Pesa message.'
-    if (order.name.length < 2) next.name = 'Enter your name.'
+    if (!paybill && order.name.length < 2) next.name = 'Enter your name.'
     if (!/^(?:254|0)?[17]\d{8}$/.test(order.phone.replace(/\D/g, ''))) next.phone = 'Enter a Kenyan M-Pesa number, e.g. 0712 345 678.'
     if (order.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(order.email)) next.email = 'Enter a valid email address.'
     if (paybill && !order.email) next.email = 'Enter your email so we can send your receipt.'
@@ -141,8 +140,9 @@ export default function Checkout() {
       <form onSubmit={onSubmit} onInput={(e) => setErrors((x) => (x[e.target.name] ? { ...x, [e.target.name]: undefined } : x))} noValidate className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
         <div className="flex max-w-2xl flex-col gap-6">
           <Choice legend="How would you like to pay?" name="method" options={methods} value={method} onChange={setMethod} />
-          {paybill && <PaybillBox total={total} name={name} error={errors.mpesa_code} />}
-          <Field name="name" label="Full name" autoComplete="name" required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} error={errors.name} />
+          {paybill && <PaybillBox total={total} error={errors.mpesa_code} />}
+          {/* With Paybill the name comes from the M-Pesa payment. */}
+          {!paybill && <Field name="name" label="Full name" autoComplete="name" required maxLength={100} error={errors.name} />}
           <div className="grid gap-6 sm:grid-cols-2">
             <Field type="tel" name="phone" label="M-Pesa phone number" placeholder="0712 345 678" autoComplete="tel" inputMode="tel" required error={errors.phone} />
             <Field type="email" name="email" label={paybill ? 'Email for your receipt' : 'Email for your receipt (optional)'} required={paybill} placeholder="you@example.com" autoComplete="email" error={errors.email} />
