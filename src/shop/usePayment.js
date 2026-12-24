@@ -20,6 +20,8 @@ export const copy = {
   expired: { title: 'This order has expired.', intro: 'It was not paid in time, so we released the packs. You are welcome to order again.' },
 }
 
+export const slowText = 'M-Pesa has not confirmed this payment yet. If you entered your PIN, do not pay again: this page updates as soon as M-Pesa answers. If no request reached your phone, message us and we will help.'
+
 export const helpUrl = (order) =>
   `${WHATSAPP_URL}?text=${encodeURIComponent(order ? `Hello TereBra, I need help with order ${order.orderNo}.` : 'Hello TereBra, I need help with my order.')}`
 
@@ -32,6 +34,7 @@ export function usePayment(key, initial = null) {
   const [view, setView] = useState(initial?.state || 'loading')
   const [problem, setProblem] = useState(initial?.error ? errorMessage(initial) : '')
   const [busy, setBusy] = useState(false)
+  const [slow, setSlow] = useState(false) // no answer from M-Pesa after a minute
 
   const load = useCallback(async () => {
     try {
@@ -53,17 +56,20 @@ export function usePayment(key, initial = null) {
     else setView('missing')
   }, [key, load, initial])
 
-  // Follow the payment: every 3 seconds, easing off after two minutes.
+  // Follow the payment: every 1.5 seconds, easing off after two minutes.
   useEffect(() => {
     if (view !== 'waiting' && view !== 'offline') return
     const started = Date.now()
     let timer
     let live = true
+    setSlow(false)
     const tick = async () => {
       await load()
-      if (live) timer = setTimeout(tick, Date.now() - started > 120000 ? 10000 : 3000)
+      if (!live) return
+      setSlow(Date.now() - started > 60000)
+      timer = setTimeout(tick, Date.now() - started > 120000 ? 5000 : 1500)
     }
-    timer = setTimeout(tick, 3000)
+    timer = setTimeout(tick, 1500)
     return () => {
       live = false
       clearTimeout(timer)
@@ -86,5 +92,5 @@ export function usePayment(key, initial = null) {
     setBusy(false)
   }
 
-  return { order, view, problem, busy, retry, canRetry: ['cancelled', 'failed', 'unpaid'].includes(view) }
+  return { order, view, slow: slow && view === 'waiting', problem, busy, retry, canRetry: ['cancelled', 'failed', 'unpaid'].includes(view) }
 }

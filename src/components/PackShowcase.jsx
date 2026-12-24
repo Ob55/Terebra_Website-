@@ -82,7 +82,7 @@ export default function PackShowcase({ teas }) {
               type="button"
               onClick={() => open(i)}
               aria-label={`${tea.name}, ${tea.descriptor}. View the pack larger`}
-              className="group block w-full rounded-card text-left focus-visible:outline-none"
+              className="group mx-auto block w-[62%] rounded-card text-left sm:w-[70%] focus-visible:outline-none"
               style={{ '--tint': tea.pack.tint }}
             >
               {/* Pack — no panel, just the box with its shadow */}
@@ -93,7 +93,7 @@ export default function PackShowcase({ teas }) {
                 />
                 <PackImage
                   pack={tea.pack}
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 18vw, (min-width: 640px) 35vw, 62vw"
                   className="relative block w-full rounded-[6px] transition-transform duration-ui ease-soft group-hover:-translate-y-2 group-hover:scale-[1.015] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-brand-700 motion-reduce:transform-none"
                   style={{ boxShadow: packShadow(tea.pack.tint) }}
                 />

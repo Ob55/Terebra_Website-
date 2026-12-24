@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import Button from '../components/Button.jsx'
 import { IconCheck } from '../components/icons/Icons.jsx'
 import { kes } from './ShopContext.jsx'
-import { copy, helpUrl, reasons, usePayment } from './usePayment.js'
+import { copy, helpUrl, reasons, slowText, usePayment } from './usePayment.js'
 
 const steps = ['Send the request to your phone', 'Enter your M-Pesa PIN', 'Payment confirmed']
 
@@ -51,7 +51,7 @@ function Panel({ eyebrow, title, intro, children }) {
 }
 
 function Live({ payment, phone, email, onClose }) {
-  const { order, view, problem, busy, retry, canRetry } = usePayment(payment.key, payment.data)
+  const { order, view, slow, problem, busy, retry, canRetry } = usePayment(payment.key, payment.data)
   const paid = view === 'paid'
   const sending = busy && canRetry
   const intro = sending ? 'Sending a new request to your phone.'
@@ -67,6 +67,7 @@ function Live({ payment, phone, email, onClose }) {
           {kes(order.total)} paid. M-Pesa receipt <strong className="font-semibold tracking-wide">{order.receipt}</strong>
         </p>
       )}
+      <div role="status">{slow && <p className="mt-5 rounded-lg bg-gold/10 px-4 py-3 text-sm leading-relaxed text-ink ring-1 ring-gold/40">{slowText}</p>}</div>
       <div role="alert">{problem && <p className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">{problem}</p>}</div>
       <div className="mt-7 flex flex-wrap gap-3">
         {canRetry && (
