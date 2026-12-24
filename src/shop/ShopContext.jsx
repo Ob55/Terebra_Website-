@@ -71,7 +71,7 @@ export function ShopProvider({ children }) {
   const clear = useCallback(() => setCart({}), [])
 
   const value = useMemo(() => {
-    const teas = items.test ? [...uzimaTeas, testItem] : uzimaTeas
+    const teas = items.test ? [testItem, ...uzimaTeas] : uzimaTeas
     const lines = teas
       .filter((t) => cart[t.slug])
       .map((tea) => {
@@ -81,6 +81,7 @@ export function ShopProvider({ children }) {
     return {
       status, items, teas, cart, lines, ready, refresh, setQty, add, clear,
       isOpen: status === 'open',
+      teasOnSale: status === 'open' && uzimaTeas.some((t) => items[t.slug]),
       count: lines.reduce((n, l) => n + l.qty, 0),
       total: lines.reduce((n, l) => n + l.qty * (l.price ?? 0), 0),
       canCheckout: lines.length > 0 && lines.every((l) => l.available),

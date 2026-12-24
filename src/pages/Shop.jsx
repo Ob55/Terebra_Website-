@@ -47,7 +47,8 @@ const standards = [
 ]
 
 export default function Shop() {
-  const { isOpen, teas } = useCatalogue()
+  // teasOnSale is false while only the KES 1 test item is on offer: the teas still read "coming soon".
+  const { isOpen, teas, teasOnSale } = useCatalogue()
 
   const names = (
     <Section key="names" tone="forest">
@@ -55,7 +56,7 @@ export default function Shop() {
         tone="light"
         eyebrow="The Uzima Collection"
         title="Seven teas. Seven moments of the day."
-        intro={`A collection of herbal teas from African indigenous plants, each with its own Swahili name, colour and brewing ritual.${isOpen ? '' : ' Full details for each tea will be on TereBra Botanicals.'}`}
+        intro={`A collection of herbal teas from African indigenous plants, each with its own Swahili name, colour and brewing ritual.${teasOnSale ? '' : ' Full details for each tea will be on TereBra Botanicals.'}`}
       />
       <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-card bg-white/10 sm:grid-cols-4 lg:grid-cols-7">
         {uzimaTeas.map((tea, i) => (
@@ -73,7 +74,7 @@ export default function Shop() {
       <SectionHeading
         eyebrow="The packs · Dr Githae’s Uzima Collection"
         title={<>Seven teas, <span className="italic text-soil">ready for the shelf.</span></>}
-        intro={`All seven Uzima teas in their finished packs, each blended to Dr Jack Githae’s formulas. ${isOpen ? 'Pay by M-Pesa, then pick up in Muthaiga or have them delivered.' : 'They go on sale once the KEBS Standardisation Mark is granted.'}`}
+        intro={`All seven Uzima teas in their finished packs, each blended to Dr Jack Githae’s formulas. ${teasOnSale ? 'Pay by M-Pesa, then pick up in Muthaiga or have them delivered.' : 'They go on sale once the KEBS Standardisation Mark is granted.'}`}
       />
       <div className="mt-12">
         <PackShowcase teas={teas} />
@@ -91,7 +92,7 @@ export default function Shop() {
           intro="Our teas and herbal products are made and sold by TereBra Botanicals, our consumer brand. They carry the plants we grow and the knowledge we protect into everyday rituals."
           aside={<ShopButton isOpen={isOpen} />}
         />
-        {!BOTANICALS_URL && !isOpen && (
+        {!BOTANICALS_URL && !teasOnSale && (
           <Reveal className="mt-8 max-w-2xl rounded-card border border-gold/40 bg-gold/10 px-5 py-4 text-sm leading-relaxed text-ink">
             <strong className="font-semibold">TereBra Botanicals is on its way.</strong> The shop
             opens as each product receives its approvals. Join the waitlist and we will tell you

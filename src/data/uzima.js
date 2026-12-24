@@ -22,5 +22,5 @@ export const uzimaTeas = [
   { slug: 'safi', name: 'Safi', descriptor: 'Renew', meaning: 'clean', pack: pack('safi', '#55702A', 'Safi Renew pack, Dr Githae’s Uzima Collection, in leaf green') },
 ]
 
-// Shown only to someone who opened the private test link from the ERP's settings (docs/shop.md).
+// Shown when the ERP offers it: to everyone while M-Pesa is in test mode, later only with the test link (docs/shop.md).
 export const testItem = { slug: 'test', name: 'Payment test', descriptor: 'KES 1', meaning: 'not for sale', pack: pack('safi', '#55702A', 'Payment test item, not a product') }
