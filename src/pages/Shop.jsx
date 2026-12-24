@@ -5,35 +5,19 @@ import Button from '../components/Button.jsx'
 import HealthDisclaimer from '../components/HealthDisclaimer.jsx'
 import PackShowcase from '../components/PackShowcase.jsx'
 import { IconArrowRight, IconCheck } from '../components/icons/Icons.jsx'
-import { useCatalogue } from '../shop/ShopContext.jsx'
-import { uzimaTeas } from '../data/uzima.js'
+import { shopItems, uzimaTeas } from '../data/uzima.js'
 import { BOTANICALS_URL } from '../data/site.js'
 
-// Two faces: until the shop opens (or if the ERP cannot be reached) this is the
-// overview and waitlist page. Once the ERP says it is open, the packs come first,
-// with prices and "Add to cart". See docs/shop.md.
+// Products and prices come from data/uzima.js. See docs/shop.md.
 
 const arrow = (
   <IconArrowRight width={18} height={18} className="transition-transform duration-micro ease-soft group-hover:translate-x-1 motion-reduce:transform-none" />
 )
 
-function ShopButton({ isOpen, className = '' }) {
-  if (isOpen) {
-    return (
-      <Button to="/cart" size="lg" className={className}>
-        View your cart
-        {arrow}
-      </Button>
-    )
-  }
-  return BOTANICALS_URL ? (
-    <Button href={BOTANICALS_URL} size="lg" className={className}>
-      Shop at TereBra Botanicals
-      {arrow}
-    </Button>
-  ) : (
-    <Button to="/contact?type=products" size="lg" className={className}>
-      Join the TereBra Botanicals waitlist
+function ShopButton() {
+  return (
+    <Button to="/cart" size="lg">
+      View your cart
       {arrow}
     </Button>
   )
@@ -47,8 +31,7 @@ const standards = [
 ]
 
 export default function Shop() {
-  // teasOnSale is false while only the KES 1 test item is on sale: the teas still read "coming soon".
-  const { isOpen, teas, teasOnSale } = useCatalogue()
+  const teasOnSale = uzimaTeas.some((t) => t.onSale)
 
   const names = (
     <Section key="names" tone="forest">
@@ -77,7 +60,7 @@ export default function Shop() {
         intro={`All seven Uzima teas in their finished packs, each blended to Dr Jack Githae’s formulas. ${teasOnSale ? 'Pay by M-Pesa, then pick up in Muthaiga or have them delivered.' : 'They go on sale once the KEBS Standardisation Mark is granted.'}`}
       />
       <div className="mt-12">
-        <PackShowcase teas={teas} />
+        <PackShowcase teas={shopItems} />
       </div>
     </Section>
   )
@@ -90,7 +73,7 @@ export default function Shop() {
           as="h1"
           title="Rooted wisdom. Researched care."
           intro="Our teas and herbal products are made and sold by TereBra Botanicals, our consumer brand. They carry the plants we grow and the knowledge we protect into everyday rituals."
-          aside={<ShopButton isOpen={isOpen} />}
+          aside={<ShopButton />}
         />
         {!BOTANICALS_URL && !teasOnSale && (
           <Reveal className="mt-8 max-w-2xl rounded-card border border-gold/40 bg-gold/10 px-5 py-4 text-sm leading-relaxed text-ink">
@@ -101,8 +84,8 @@ export default function Shop() {
         )}
       </Section>
 
-      {isOpen ? packs : names}
-      {isOpen ? names : packs}
+      {packs}
+      {names}
 
       {/* From our land to your cup */}
       <Section>
@@ -135,7 +118,7 @@ export default function Shop() {
       <Section tone="muted">
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-16">
           <HealthDisclaimer className="bg-surface" />
-          <ShopButton isOpen={isOpen} />
+          <ShopButton />
         </div>
       </Section>
     </>

@@ -1,25 +1,21 @@
 # The shop
 
-`/shop`, `/cart`, `/checkout` and `/order` sell the Uzima teas. The website only draws the
-pages and remembers the cart. The **Terebra ERP** (`terebrERP`) owns prices, stock, orders,
-invoices and M-Pesa, through its public `/api/shop/*` endpoints.
+`/shop`, `/cart`, `/checkout` and `/order` sell the Uzima teas. The shop runs on the website alone:
+products and prices are in `src/data/uzima.js` and the cart is in the browser. The **Terebra ERP**
+(`terebrERP`) is contacted only when a customer pays. It takes the M-Pesa payment and keeps the order,
+invoice, payment and receipt.
 
-## Opening and closing it
+## Putting a tea on sale
 
-A tea is on sale only when **all** of these are true:
+1. ERP → Products → the single 60 g pack: active, **Available online**, **Cleared for sale**, with its
+   **KEBS permit number** and stock. The ERP refuses orders for anything else.
+2. `src/data/uzima.js`: add `onSale: true` to the tea, then publish the website.
 
-1. The website can reach the ERP. Builds use `https://erp-system.terebra.africa`; `VITE_SHOP_API_URL`
-   overrides it.
-2. ERP → Settings → **Online shop open** is ticked.
-3. ERP → Products → the single 60 g pack is active, **Available online**, **Cleared for sale**
-   and has its **KEBS permit number**.
-4. The live ERP uses production M-Pesa keys (`MPESA_ENV=production`).
+Until then "Add to cart" on that tea answers "Low stock". The price is in both places. The ERP charges
+**its** price, so change both together.
 
-**The live ERP uses live M-Pesa and step 2 is already done, so a tea goes on public sale the moment steps 3
-and 4 are true.** Finish the checklist below first.
-
-Teas that miss step 3 keep saying "Coming soon". Teas with no stock say "Out of stock".
-Untick step 2 to close the shop at once; no redeploy is needed.
+To stop all orders at once, untick **Online shop open** in ERP → Settings. The shop pages stay up and
+checkout says the shop is closed.
 
 ## What happens to an order
 
@@ -38,9 +34,8 @@ the session ends. Do not move it to `localStorage` without changing the policy.
 
 ## Testing a payment on the live site
 
-`/shop` shows a KES 1 "Payment test" item first, to every visitor. It takes a real KES 1. To hide it, untick
-"Cleared for sale" on the product TEST-KES-1 in the ERP. The page shows it at once, before the ERP
-answers (`START` in `src/shop/ShopContext.jsx`), so remove it there too when testing is over. Pay with your own phone. The order, payment and receipt then appear in the live ERP like
+`/shop` shows a KES 1 "Payment test" item first, to every visitor. It takes a real KES 1. To hide it, remove
+`testItem` from `shopItems` in `src/data/uzima.js` and publish. Pay with your own phone. The order, payment and receipt then appear in the live ERP like
 any other, so void the test payments afterwards if they should not count in reports.
 
 ## First deployment

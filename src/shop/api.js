@@ -1,6 +1,5 @@
-// Talks to the shop endpoints of the Terebra ERP, which owns prices, stock, orders and payments.
-// Builds use the live ERP, which reports the shop closed until staff open it. VITE_SHOP_API_URL overrides
-// that; `npm run dev` without it, or an empty value, means closed.
+// Sends orders to the Terebra ERP, which takes the M-Pesa payment and keeps the history. Nothing here
+// runs until a customer pays. Builds use the live ERP; VITE_SHOP_API_URL overrides it.
 const LIVE = import.meta.env.PROD ? 'https://erp-system.terebra.africa' : ''
 const BASE = (import.meta.env.VITE_SHOP_API_URL ?? LIVE).replace(/\/$/, '')
 
@@ -17,7 +16,6 @@ async function call(path, body) {
   return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) }
 }
 
-export const getCatalogue = () => call('catalogue')
 export const placeOrder = (order) => call('orders', order)
 export const getOrder = (key) => call(`orders/${encodeURIComponent(key)}`)
 export const retryPayment = (key) => call(`orders/${encodeURIComponent(key)}/pay`, {})

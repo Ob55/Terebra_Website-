@@ -9,9 +9,8 @@ import HealthDisclaimer from '../components/HealthDisclaimer.jsx'
 import { ADDRESS } from '../data/site.js'
 import PaymentDialog from '../shop/PaymentDialog.jsx'
 import OrderSummary from '../shop/OrderSummary.jsx'
-import ShopNotice from '../shop/ShopNotice.jsx'
 import { errorMessage, placeOrder } from '../shop/api.js'
-import { kes, useCatalogue } from '../shop/ShopContext.jsx'
+import { kes, useShop } from '../shop/ShopContext.jsx'
 
 const options = [
   { value: 'pickup', title: 'Pick up', note: `${ADDRESS.street}, ${ADDRESS.locality}` },
@@ -19,7 +18,7 @@ const options = [
 ]
 
 export default function Checkout() {
-  const { status, isOpen, ready, lines: cartLines, total: cartTotal, canCheckout, clear, refresh } = useCatalogue()
+  const { ready, lines: cartLines, total: cartTotal, clear } = useShop()
   const navigate = useNavigate()
   const [fulfilment, setFulfilment] = useState('pickup')
   const [errors, setErrors] = useState({})
@@ -31,18 +30,11 @@ export default function Checkout() {
   // Sending the same details again reuses the key, so a lost reply cannot create a second order.
   const attempt = useRef({ body: '', key: '' })
 
-  if (!payment && (!isOpen || !ready)) return <ShopNotice status={isOpen ? 'idle' : status} onRetry={refresh} />
-  if (!payment && !canCheckout) {
+  if (!payment && !lines.length) {
     return (
       <Section>
-        <SectionHeading
-          eyebrow="Checkout"
-          as="h1"
-          title={lines.length ? 'Something in your cart has sold out.' : 'Your cart is empty.'}
-        />
-        <Button to={lines.length ? '/cart' : '/shop'} size="lg" className="mt-8">
-          {lines.length ? 'Review your cart' : 'See the teas'}
-        </Button>
+        <SectionHeading eyebrow="Checkout" as="h1" title={ready ? 'Your cart is empty.' : 'One moment…'} />
+        {ready && <Button to="/shop" size="lg" className="mt-8">See the teas</Button>}
       </Section>
     )
   }
@@ -84,7 +76,6 @@ export default function Checkout() {
       }
       if (data.fields) showErrors(form, data.fields)
       else setProblem(errorMessage(data))
-      if (['out_of_stock', 'unavailable', 'closed'].includes(data.error)) refresh()
     } catch {
       setProblem('We could not reach the shop. Check your connection and press Pay again. You will not be charged twice.')
     }

@@ -5,12 +5,10 @@ import Button from '../components/Button.jsx'
 import HealthDisclaimer from '../components/HealthDisclaimer.jsx'
 import OrderSummary from '../shop/OrderSummary.jsx'
 import QtyPicker from '../shop/QtyPicker.jsx'
-import ShopNotice from '../shop/ShopNotice.jsx'
-import { kes, useCatalogue } from '../shop/ShopContext.jsx'
+import { kes, useShop } from '../shop/ShopContext.jsx'
 
 export default function Cart() {
-  const { status, isOpen, lines, total, setQty, canCheckout, refresh } = useCatalogue()
-  if (!isOpen) return <ShopNotice status={status} onRetry={refresh} />
+  const { lines, total, setQty } = useShop()
 
   if (!lines.length) {
     return (
@@ -26,7 +24,7 @@ export default function Cart() {
       <SectionHeading eyebrow="Your cart" as="h1" title="Ready when you are." />
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
         <ul className="divide-y divide-line border-y border-line">
-          {lines.map(({ tea, qty, price, available }) => (
+          {lines.map(({ tea, qty, price }) => (
             <li key={tea.slug} className="flex gap-4 py-6 sm:gap-6">
               <img src={`${tea.pack.base}-600.webp`} alt="" width="600" height="800" className="h-28 w-[84px] shrink-0 rounded-[4px] object-cover shadow-lift sm:h-32 sm:w-24" />
               <div className="flex min-w-0 flex-1 flex-col gap-3">
@@ -34,15 +32,11 @@ export default function Cart() {
                   <h2 className="text-xl leading-tight">
                     {tea.name} <span className="font-sans text-sm font-medium text-soil">{tea.descriptor}</span>
                   </h2>
-                  {available && <p className="font-semibold tabular-nums text-ink">{kes(price * qty)}</p>}
+                  <p className="font-semibold tabular-nums text-ink">{kes(price * qty)}</p>
                 </div>
-                {available ? (
-                  <p className="text-sm text-body">{kes(price)} per 60 g pack</p>
-                ) : (
-                  <p className="text-sm font-medium text-red-600">Not available right now. Remove it to continue.</p>
-                )}
+                <p className="text-sm text-body">{kes(price)} per 60 g pack</p>
                 <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
-                  {available && <QtyPicker qty={qty} onChange={(n) => setQty(tea.slug, n)} label={tea.name} />}
+                  <QtyPicker qty={qty} onChange={(n) => setQty(tea.slug, n)} label={tea.name} />
                   <button
                     type="button"
                     onClick={() => setQty(tea.slug, 0)}
@@ -59,15 +53,11 @@ export default function Cart() {
 
         <div className="lg:sticky lg:top-28">
           <OrderSummary
-            lines={lines.filter((l) => l.available).map((l) => ({ name: `${l.tea.name} ${l.tea.descriptor}`, qty: l.qty, total: l.price * l.qty }))}
+            lines={lines.map((l) => ({ name: `${l.tea.name} ${l.tea.descriptor}`, qty: l.qty, total: l.price * l.qty }))}
             total={total}
             totalLabel="Subtotal"
           >
-            {canCheckout ? (
-              <Button to="/checkout" size="lg" className="mt-6 w-full">Check out</Button>
-            ) : (
-              <Button type="button" size="lg" disabled className="mt-6 w-full opacity-45">Check out</Button>
-            )}
+            <Button to="/checkout" size="lg" className="mt-6 w-full">Check out</Button>
             <p className="mt-4 text-center text-sm">
               <Link to="/shop" className="font-medium text-brand-800 underline underline-offset-2">Keep shopping</Link>
             </p>

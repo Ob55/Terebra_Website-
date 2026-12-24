@@ -2,7 +2,6 @@ import { useRef, useState } from 'react'
 import Reveal from './Reveal.jsx'
 import { IconArrowRight } from './icons/Icons.jsx'
 import AddToCart, { AddButton, Price } from '../shop/AddToCart.jsx'
-import { useShop } from '../shop/ShopContext.jsx'
 
 /**
  * Pack-front gallery for the Uzima teas that have finished artwork.
@@ -58,8 +57,6 @@ function Arrow({ dir = 'right' }) {
 
 export default function PackShowcase({ teas }) {
   const dialogRef = useRef(null)
-  const { isOpen, items } = useShop()
-  const onSale = (tea) => isOpen && Boolean(items[tea.slug])
   const packs = teas.filter((t) => t.pack)
   const [index, setIndex] = useState(null)
   const active = index === null ? null : packs[index]
@@ -113,16 +110,9 @@ export default function PackShowcase({ teas }) {
                     <span className="mx-1.5 text-line">/</span>
                     <span className="font-display italic">{tea.name.toLowerCase()}, “{tea.meaning}”</span>
                   </p>
-                  {onSale(tea) && <Price price={items[tea.slug].price} className="mt-2" />}
+                  <Price price={tea.price} className="mt-2" />
                 </div>
-                {onSale(tea) ? (
-                  <AddButton tea={tea} />
-                ) : (
-                  <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-muted px-2.5 py-1 text-[11px] font-semibold text-body ring-1 ring-line">
-                    <span className="h-1.5 w-1.5 rounded-full bg-ochre" aria-hidden="true" />
-                    Coming soon
-                  </span>
-                )}
+                <AddButton tea={tea} />
               </div>
             </div>
           </Reveal>
@@ -186,14 +176,7 @@ export default function PackShowcase({ teas }) {
                 ))}
               </dl>
 
-              {onSale(active) ? (
-                <AddToCart key={active.slug} tea={active} />
-              ) : (
-                <p className="flex items-start gap-2 text-sm leading-relaxed text-body">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ochre" aria-hidden="true" />
-                  Coming soon to TereBra Botanicals, once the KEBS Standardisation Mark is granted.
-                </p>
-              )}
+              <AddToCart key={active.slug} tea={active} />
 
               <div className="mt-auto flex items-center justify-between gap-4 border-t border-line pt-5">
                 <span className="font-display text-sm italic text-body">

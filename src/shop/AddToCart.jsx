@@ -14,18 +14,20 @@ export function Price({ price, className = '' }) {
 
 /** Adds to the cart and remembers for a few seconds that it did. */
 function useAdd(tea) {
-  const { items, cart, add } = useShop()
+  const { cart, add } = useShop()
   const [added, setAdded] = useState(0)
+  const [low, setLow] = useState(false)
   useEffect(() => {
     if (!added) return
     const t = setTimeout(() => setAdded(0), 4000)
     return () => clearTimeout(t)
   }, [added])
   return {
-    item: items[tea.slug],
+    low,
     full: (cart[tea.slug] || 0) >= MAX_QTY,
     added: added > 0,
     addToCart: (qty) => {
+      if (!tea.onSale) return setLow(true)
       add(tea.slug, qty)
       setAdded(Date.now())
     },
@@ -34,8 +36,7 @@ function useAdd(tea) {
 
 /** Compact button: beside a tea's name and price, or beside the quantity in the pop-up. */
 export function AddButton({ tea, qty = 1, onAdd, wide = false }) {
-  const { item, full, added, addToCart } = useAdd(tea)
-  if (!item.inStock) return <span className="shrink-0 text-sm font-medium text-body">Out of stock</span>
+  const { low, full, added, addToCart } = useAdd(tea)
   return (
     <div className="flex shrink-0 flex-col items-center">
       <button
@@ -52,6 +53,7 @@ export function AddButton({ tea, qty = 1, onAdd, wide = false }) {
         {full ? `Max ${MAX_QTY}` : added ? 'Added' : <span>Add<span className={wide ? '' : 'lg:hidden xl:inline'}> to cart</span></span>}
       </button>
       <span role="status" className="h-5 pt-1 text-xs">
+        {low && <span className="font-semibold text-red-600">Low stock</span>}
         {added && (
           <Link to="/cart" className="font-semibold text-brand-800 underline underline-offset-2">
             View cart
@@ -64,14 +66,12 @@ export function AddButton({ tea, qty = 1, onAdd, wide = false }) {
 
 /** Price, then quantity with the button beside it, for the pack pop-up. */
 export default function AddToCart({ tea }) {
-  const { items } = useShop()
   const [qty, setQty] = useState(1)
-  const item = items[tea.slug]
   return (
     <div>
-      <Price price={item.price} />
+      <Price price={tea.price} />
       <div className="mt-3 flex items-start justify-between gap-2">
-        {item.inStock && <QtyPicker qty={qty} onChange={setQty} label={tea.name} />}
+        {tea.onSale && <QtyPicker qty={qty} onChange={setQty} label={tea.name} />}
         <AddButton tea={tea} qty={qty} onAdd={() => setQty(1)} wide />
       </div>
     </div>

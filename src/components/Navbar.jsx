@@ -117,7 +117,7 @@ export default function Navbar() {
   const progressRef = useRef(null)
   const navRef = useRef(null)
   const { pathname } = useLocation()
-  const { isOpen, status, count } = useShop()
+  const { count } = useShop()
 
   // Close everything on navigation.
   useEffect(() => {
@@ -207,20 +207,18 @@ export default function Navbar() {
         </nav>
 
         <div className="col-start-3 flex items-center justify-end gap-3">
-          {(isOpen || (count > 0 && status !== 'closed')) && (
-            <Link
-              to="/cart"
-              aria-label={`Cart, ${count} ${count === 1 ? 'pack' : 'packs'}`}
-              className="relative grid h-10 w-10 place-items-center rounded-full border border-line bg-muted text-ink transition-colors duration-micro hover:bg-line"
-            >
-              <IconCart width={20} height={20} />
-              {count > 0 && (
-                <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-[11px] font-semibold tabular-nums text-forest" aria-hidden="true">
-                  {count}
-                </span>
-              )}
-            </Link>
-          )}
+          <Link
+            to="/cart"
+            aria-label={`Cart, ${count} ${count === 1 ? 'pack' : 'packs'}`}
+            className="relative grid h-10 w-10 place-items-center rounded-full border border-line bg-muted text-ink transition-colors duration-micro hover:bg-line"
+          >
+            <IconCart width={20} height={20} />
+            {count > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-[11px] font-semibold tabular-nums text-forest" aria-hidden="true">
+                {count}
+              </span>
+            )}
+          </Link>
           <Button to="/contact" variant="primary" className="hidden sm:inline-flex">
             Contact us
           </Button>
