@@ -25,11 +25,15 @@ function readCart() {
   }
 }
 
+// What is on sale before the ERP answers, so the shop never waits for it (or goes blank if it is
+// unreachable). The ERP's answer replaces this, and it always sets the price and checks stock on the order.
+const START = shopConfigured ? { test: { slug: 'test', price: 1, inStock: true } } : {}
+
 export function ShopProvider({ children }) {
-  // 'idle' | 'open' | 'closed' | 'error'. The first render is always 'idle' with an
-  // empty cart, so it matches the prerendered HTML.
-  const [status, setStatus] = useState('idle')
-  const [items, setItems] = useState({}) // slug -> { price, inStock }
+  // 'idle' | 'open' | 'closed' | 'error'. The first render always has an empty cart,
+  // so it matches the prerendered HTML.
+  const [status, setStatus] = useState(shopConfigured ? 'open' : 'idle')
+  const [items, setItems] = useState(START) // slug -> { price, inStock }
   const [cart, setCart] = useState({}) // slug -> qty
   const [ready, setReady] = useState(false)
 

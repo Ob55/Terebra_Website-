@@ -39,7 +39,8 @@ the session ends. Do not move it to `localStorage` without changing the policy.
 ## Testing a payment on the live site
 
 `/shop` shows a KES 1 "Payment test" item first, to every visitor. It takes a real KES 1. To hide it, untick
-"Cleared for sale" on the product TEST-KES-1 in the ERP. Pay with your own phone. The order, payment and receipt then appear in the live ERP like
+"Cleared for sale" on the product TEST-KES-1 in the ERP. The page shows it at once, before the ERP
+answers (`START` in `src/shop/ShopContext.jsx`), so remove it there too when testing is over. Pay with your own phone. The order, payment and receipt then appear in the live ERP like
 any other, so void the test payments afterwards if they should not count in reports.
 
 ## First deployment
