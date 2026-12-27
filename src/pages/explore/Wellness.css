@@ -1,0 +1,328 @@
+/* Wellness Hero */
+.well-hero {
+  position: relative;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.well-hero-bg {
+  position: absolute;
+  inset: 0;
+}
+.well-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.well-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(31, 61, 43, 0.88) 0%, rgba(31, 61, 43, 0.5) 55%, transparent 100%);
+}
+.well-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+.well-hero-content h1 {
+  color: var(--white);
+  margin: 12px 0 16px;
+}
+.well-hero-content p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.well-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--white);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.well-btn-outline:hover {
+  background: var(--white);
+  color: var(--forest);
+  transform: translateY(-2px);
+}
+
+/* Four Pillars */
+.well-pillars {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.well-pillar {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.well-pillar-reverse {
+  direction: rtl;
+}
+.well-pillar-reverse > * {
+  direction: ltr;
+}
+
+.well-pillar-imgs {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.well-pillar-main {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.well-pillar-thumbs {
+  display: flex;
+  gap: 12px;
+}
+.well-pillar-thumb {
+  flex: 1;
+  height: 100px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  opacity: 0.85;
+  transition: opacity 0.3s;
+}
+.well-pillar-thumb:hover {
+  opacity: 1;
+}
+
+.well-pillar-body h3 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+.well-pillar-body p {
+  color: var(--grey);
+  line-height: 1.65;
+}
+
+/* Stats */
+.well-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+.well-stat strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  color: var(--green);
+}
+.well-stat span {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Filters */
+.well-filters {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.well-select {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--grey-line);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  background: var(--white);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.well-select:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+.well-empty {
+  color: var(--grey);
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* Activity Grid */
+.well-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.well-activity-card {
+  background: var(--white);
+  border: 1px solid var(--grey-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.well-activity-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(31, 61, 43, 0.1);
+}
+
+.well-activity-img {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+}
+.well-activity-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+.well-activity-card:hover .well-activity-img img {
+  transform: scale(1.05);
+}
+.well-activity-type {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 14px;
+  background: var(--forest);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+
+.well-activity-body {
+  padding: 20px;
+}
+.well-activity-body h3 {
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+.well-activity-meta {
+  font-size: 0.82rem;
+  color: var(--grey);
+  margin: 2px 0;
+}
+
+.well-activity-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--grey-line);
+}
+.well-activity-level {
+  font-size: 0.78rem;
+  padding: 3px 12px;
+  background: var(--green-light);
+  color: var(--forest);
+  border-radius: 999px;
+  font-weight: 500;
+}
+.well-activity-price {
+  color: var(--forest);
+  font-size: 1rem;
+}
+
+.well-activity-expanded {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--grey-line);
+}
+.well-activity-expanded p {
+  color: var(--grey);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.well-activity-capacity {
+  font-size: 0.82rem;
+  margin-top: 8px;
+}
+
+/* Mosaic */
+.well-mosaic {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 12px;
+  margin-top: 24px;
+}
+.well-mosaic img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+.well-mosaic-lg {
+  grid-row: 1 / 3;
+  height: 100%;
+  min-height: 360px;
+}
+.well-mosaic-sm {
+  height: 170px;
+}
+
+/* CTA */
+.well-cta-section {
+  background: var(--grey-light);
+  padding: 80px 0;
+  margin-top: 40px;
+}
+.well-cta {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.well-cta-body h2 { margin-bottom: 16px; }
+.well-cta-body p { color: var(--grey); font-size: 1.05rem; line-height: 1.65; }
+
+.well-cta-side img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .well-pillar,
+  .well-pillar-reverse {
+    grid-template-columns: 1fr;
+    direction: ltr;
+  }
+  .well-activity-grid { grid-template-columns: repeat(2, 1fr); }
+  .well-stats { grid-template-columns: repeat(2, 1fr); }
+  .well-cta { grid-template-columns: 1fr; }
+  .well-mosaic { grid-template-columns: 1fr 1fr; }
+  .well-mosaic-lg { grid-row: auto; min-height: 240px; }
+}
+
+@media (max-width: 600px) {
+  .well-activity-grid { grid-template-columns: 1fr; }
+  .well-hero { min-height: 420px; }
+  .well-pillar-main { height: 240px; }
+  .well-pillar-thumb { height: 80px; }
+  .well-mosaic { grid-template-columns: 1fr; }
+  .well-mosaic-lg { min-height: 200px; }
+  .well-mosaic-sm { height: 150px; }
+}
