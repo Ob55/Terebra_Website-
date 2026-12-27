@@ -14,7 +14,7 @@ export const SITE_NAME = 'TereBra AgriServices'
 export const LEGAL_NAME = 'Terebra Agri Services Ltd'
 export const COMPANY_NUMBER = 'PVT-OD16985J'
 
-export const TAGLINE = 'Restore the land. Renew life.'
+export const TAGLINE = 'Quantum wellness from nature to soul.'
 
 export const ADDRESS = {
   street: 'Sharp Center, off Wambui Road',
@@ -37,23 +37,23 @@ export const WHATSAPP_URL = 'https://wa.me/254726535597'
 // homepage hides its "Explore our products" call to action.
 export const BOTANICALS_URL = null
 
-const t = (title) => `${title} — TereBra`
+const t = (title) => `${title} | TereBra`
 
 export const pageMeta = {
   '/': {
-    title: 'TereBra | Restore the land. Renew life.',
+    title: 'TereBra | Wellness from the land up, in Kenya',
     description:
-      'TereBra restores African land with indigenous trees and shrubs, safeguards the indigenous knowledge that comes with them, and carries that wisdom into food, feed and botanical wellness.',
+      'TereBra is a Kenyan wellness enterprise offering land restoration and farm advice, food from Kenyan growers, Dr Jack Githae’s herbal teas, hikes, yoga and courses.',
   },
   '/about': {
     title: t('Our story'),
     description:
-      'Rooted in Africa. Committed to life. Why TereBra exists, what we believe and the legacy we want to leave: for the land, for life, for generations.',
+      'Rooted in Africa. Committed to life. Why TereBra exists, what we believe and the legacy we want to leave for the land, for life and for generations.',
   },
   '/360-approach': {
     title: t('The 360° approach'),
     description:
-      'Seven pillars, one continuous cycle of life: restore, grow, preserve, discover, nourish, empower and renew. How each stage of TereBra’s work feeds the next.',
+      'Seven pillars in one cycle of life, carried by five workstreams. Restore, grow, nourish, preserve, renew, discover and empower.',
   },
   '/land-restoration': {
     title: t('Land restoration'),
@@ -63,32 +63,52 @@ export const pageMeta = {
   '/consultancy': {
     title: t('Consultancy services'),
     description:
-      'Advisory work for farms and organisations: land restoration, regenerative farming, food and feed value chains, livestock and bees, nurseries and agribusiness.',
+      'Advisory work for farms and organisations. Land restoration, regenerative farming, food and feed value chains, livestock and bees, nurseries and agribusiness.',
   },
   '/knowledge-keepers': {
     title: t('Knowledge Keepers'),
     description:
-      'From a grandmother’s wisdom to a continent’s future: Dr Jack Githae’s life’s work in African indigenous plant knowledge, and how TereBra carries it forward with consent.',
+      'From a grandmother’s wisdom to a continent’s future. Dr Jack Githae’s life’s work in African indigenous plant knowledge, and how TereBra carries it forward with consent.',
   },
   '/our-brands': {
     title: t('Our brands'),
     description:
-      'One enterprise, three brands, one purpose: TereBra AgriServices, TereBra Botanicals and Uzima Farm Shops, with a shared indigenous knowledge platform.',
+      'One enterprise, three brands, one purpose. TereBra AgriServices, Uzima Farm Shops and TereBra Botanicals, with a shared indigenous knowledge platform.',
+  },
+  '/agriservices': {
+    title: t('AgriServices, land restoration and farm advisory in Kenya'),
+    description:
+      'Land restoration, regenerative farming, indigenous tree nurseries, livestock and bees, and agribusiness advisory for landowners and organisations in Kenya.',
+  },
+  '/botanicals': {
+    title: t('Botanicals, Dr Jack Githae’s herbal teas'),
+    description:
+      'Seven Kenyan herbal teas blended to Dr Jack Githae’s formulas. The Uzima Collection from TereBra Botanicals.',
+  },
+  '/uzima': {
+    title: t('Uzima Farm Shops'),
+    description:
+      'Planned farm shops linking rural Kenyan growers with city families. Tell us where you would shop, or supply us.',
+  },
+  '/shule': {
+    title: t('Shule, farming and indigenous plant courses in Kenya'),
+    description:
+      'TereBra Shule is our learning home, with courses on land, farming and African indigenous plants, and an assistant to put your questions to.',
+  },
+  '/wellness': {
+    title: t('Wellness, hikes, yoga and workshops in Kenya'),
+    description:
+      'Join hikes, yoga and workshops with TereBra Wellness, find a wellness centre and request an appointment or booking.',
   },
   '/shop': {
     title: t('Shop'),
     description:
-      'Our teas and herbal products are sold through TereBra Botanicals. Discover the Uzima Collection and join the waitlist for launch.',
+      'Indigenous tree seedlings and farm advice, farm foods, Dr Githae’s herbal teas, wellness bookings and courses from TereBra in Kenya.',
   },
   // Shop steps: private to the visitor, so kept out of search and the sitemap.
   '/cart': { title: t('Your cart'), description: 'The teas in your cart.', noindex: true },
   '/checkout': { title: t('Checkout'), description: 'Pay for your order by M-Pesa.', noindex: true },
   '/order': { title: t('Your order'), description: 'The status of your order.', noindex: true },
-  '/impact': {
-    title: t('Impact and partnerships'),
-    description:
-      'How TereBra measures restoration, sourcing and livelihoods, and how funders, partners and institutions can work with us.',
-  },
   '/contact': {
     title: t('Contact us'),
     description:

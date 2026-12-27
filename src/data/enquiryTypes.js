@@ -6,6 +6,8 @@ export const enquiryTypes = [
   { value: 'partnership', label: 'A partnership or funding' },
   { value: 'consultancy', label: 'Consultancy services' },
   { value: 'products', label: 'Products, or the TereBra Botanicals waitlist' },
+  { value: 'courses', label: 'TereBra Shule courses' },
+  { value: 'wellness', label: 'TereBra Wellness activities and centres' },
   { value: 'research', label: 'Research collaboration' },
   { value: 'media', label: 'Media' },
   { value: 'other', label: 'Something else' },

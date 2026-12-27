@@ -29,11 +29,16 @@
       "source": "/products",
       "destination": "/shop",
       "permanent": true
+    },
+    {
+      "source": "/impact",
+      "destination": "/about",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ],
@@ -87,6 +92,15 @@
     },
     {
       "source": "/pillars/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/products/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

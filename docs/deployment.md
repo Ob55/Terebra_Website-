@@ -48,7 +48,7 @@ Vercel project and redeploy: it is read at build time.
 
 - Every route loads on a hard refresh and serves its own prerendered HTML: `/`,
   `/about`, `/360-approach`, `/land-restoration`, `/consultancy`,
-  `/knowledge-keepers`, `/our-brands`, `/shop`, `/impact`, `/contact`,
+  `/knowledge-keepers`, `/our-brands`, `/shop`, `/agriservices`, `/botanicals`, `/uzima`, `/shule`, `/wellness`, `/contact`,
   `/consultation`.
 - Old routes 301-redirect: `/platform` and `/services` → `/consultancy`,
   `/where-we-work` → `/land-restoration`, `/scoping-call` → `/consultation`,

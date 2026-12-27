@@ -2,7 +2,7 @@
 export const consultationFaqs = [
   {
     q: 'Who do you work with?',
-    a: 'Landowners and farmers, NGOs and conservancies, county governments, CSR teams, funders and institutions: anyone with land to restore or an agricultural enterprise to strengthen.',
+    a: 'Landowners and farmers, NGOs and conservancies, county governments, CSR teams, funders and institutions. Anyone with land to restore or an agricultural enterprise to strengthen is welcome.',
   },
   {
     q: 'What can a consultation cover?',

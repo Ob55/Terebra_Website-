@@ -14,8 +14,8 @@ export const copy = {
   offline: { title: 'We cannot reach the shop right now.', intro: 'We keep checking. If you have already paid, your payment is safe.' },
   waiting: { title: 'Check your phone.', intro: 'Enter your M-Pesa PIN on the prompt to pay. This page updates by itself, so keep it open.' },
   paid: { title: 'Thank you. Your order is paid.', intro: 'We will contact you on the phone number you gave us to arrange pick-up or delivery.' },
-  checking: { title: 'We are checking your payment.', intro: 'We are looking for your M-Pesa code among our Paybill payments. This page updates by itself. You can also close it: we email your receipt as soon as the payment is confirmed.' },
-  code_not_found: { title: 'Please check your code.', intro: 'We have not received a payment with this code. Compare it with your M-Pesa message and enter it again. If it is correct, keep this page open: we are still looking.' },
+  checking: { title: 'We are checking your payment.', intro: 'We are looking for your M-Pesa code among our Paybill payments. This page updates by itself. You can also close it, and we will email your receipt as soon as the payment is confirmed.' },
+  code_not_found: { title: 'Please check your code.', intro: 'We have not received a payment with this code. Compare it with your M-Pesa message and enter it again. If it is correct, keep this page open because we are still looking.' },
   code_rejected: { title: 'We could not find that payment.', intro: 'Please check the code in your M-Pesa message and enter it again. If you have paid, your money is safe.' },
   cancelled: { title: 'The payment was cancelled.', intro: 'Nothing was charged. Your order is held for a short while if you want to try again.' },
   failed: { title: 'The payment did not go through.', intro: 'Nothing was charged. Your order is held for a short while if you want to try again.' },
@@ -23,7 +23,7 @@ export const copy = {
   expired: { title: 'This order has expired.', intro: 'It was not paid in time, so we released the packs. You are welcome to order again.' },
 }
 
-export const slowText = 'M-Pesa has not confirmed this payment yet. If you entered your PIN, do not pay again: this page updates as soon as M-Pesa answers. If no request reached your phone, message us and we will help.'
+export const slowText = 'M-Pesa has not confirmed this payment yet. If you entered your PIN, do not pay again. This page updates as soon as M-Pesa answers. If no request reached your phone, message us and we will help.'
 
 export const helpUrl = (order) =>
   `${WHATSAPP_URL}?text=${encodeURIComponent(order ? `Hello TereBra, I need help with order ${order.orderNo}.` : 'Hello TereBra, I need help with my order.')}`

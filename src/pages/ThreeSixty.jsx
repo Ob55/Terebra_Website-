@@ -6,20 +6,11 @@ import Reveal from '../components/Reveal.jsx'
 import PillarLoop from '../components/PillarLoop.jsx'
 import CTABand from '../components/CTABand.jsx'
 import Photo from '../components/Photo.jsx'
+import { doors } from '../data/doors.js'
 import { pillars } from '../data/pillars.js'
 import { pillarPhotos } from '../data/pillarPhotos.js'
 
-// Where each pillar leads next on this site.
-const pillarLinks = {
-  restore: { label: 'Land restoration', to: '/land-restoration' },
-  grow: { label: 'Nurseries and consultancy', to: '/consultancy' },
-  preserve: { label: 'Knowledge Keepers', to: '/knowledge-keepers' },
-  discover: { label: 'The Indigenous Knowledge Centre', to: '/knowledge-keepers#centre' },
-  nourish: { label: 'Our products', to: '/shop' },
-  empower: { label: 'Impact and partnerships', to: '/impact' },
-  renew: { label: 'Our story', to: '/about' },
-}
-
+const doorOf = (p) => doors.find((d) => d.to === p.door)
 
 export default function ThreeSixty() {
   return (
@@ -29,7 +20,7 @@ export default function ThreeSixty() {
           eyebrow="The 360° approach"
           as="h1"
           title="Seven pillars. One continuous cycle of life."
-          intro="Our seven pillars form one closed loop, and each stage feeds the next. Seven is deliberate: it stands for completeness. The loop began with restoring land and now reaches food, feed, knowledge and wellness."
+          intro="Seven pillars form one closed loop, and our five workstreams carry them. AgriServices restores and grows. Uzima Farm Shops nourishes. Botanicals preserves. TereBra Wellness renews. TereBra Shule discovers and empowers."
         />
         <PillarLoop className="mt-14" />
       </Section>
@@ -54,15 +45,15 @@ export default function ThreeSixty() {
           <Container>
             <div className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-20 ${i % 2 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
               <Reveal variant={i % 2 ? 'right' : 'left'}>
-                <span className="font-display text-sm italic text-brand-800">Pillar {p.n} of 7</span>
+                <span className="font-display text-sm italic text-brand-800">Pillar {p.n} of 7, carried by {doorOf(p).name}</span>
                 <h2 className="mt-2 text-4xl sm:text-5xl">{p.name}</h2>
                 <p className="mt-4 font-display text-xl leading-snug text-ink">{p.line}</p>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-body">{p.detail}</p>
                 <Link
-                  to={pillarLinks[p.id].to}
+                  to={p.door}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline"
                 >
-                  {pillarLinks[p.id].label} →
+                  Go to {doorOf(p).name} →
                 </Link>
                 <p className="mt-8 text-xs text-body">
                   {i < pillars.length - 1 ? (

@@ -67,8 +67,7 @@ any other, so void the test payments afterwards if they should not count in repo
 - [ ] SMS or email sending switched on in the ERP, so receipts go out.
 - [ ] Privacy policy names the ERP's database host (Supabase) and the SMS provider.
 - [ ] Terms of use cover sales, delivery, returns and refunds.
-- [ ] Ingredients, directions and warnings for each tea. `/shop` promises "Ingredients and
-      regulatory status shown on every product page", and there are no product pages yet.
+- [ ] Ingredients, directions and warnings for each tea, on the pack and for customers who ask.
 - [ ] Health wording reviewed, including the working names printed on the pack artwork.
 
 ## Trying it locally

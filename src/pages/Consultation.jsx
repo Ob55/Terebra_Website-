@@ -18,7 +18,7 @@ const promises = ['No obligation to proceed', 'Indigenous species matched to you
 
 const steps = [
   { n: '01', title: 'Talk', body: 'A conversation about your land or enterprise and what you hope it will do.' },
-  { n: '02', title: 'Visit', body: 'We walk the site: soil, water, rainfall and what already grows there.' },
+  { n: '02', title: 'Visit', body: 'We walk the site and look at soil, water, rainfall and what already grows there.' },
   { n: '03', title: 'Recommend', body: 'A written plan with species, steps and what it takes to deliver.' },
 ]
 

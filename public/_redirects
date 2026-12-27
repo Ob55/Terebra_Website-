@@ -4,6 +4,8 @@
 /where-we-work   /land-restoration   301
 /scoping-call    /consultation       301
 /products        /shop               301
+# Impact page is off for now, so this one is temporary.
+/impact          /about              302
 
 # SPA fallback — serve index.html for client-side routes.
 # Without this, deep links like /consultancy return 404 on a static host.

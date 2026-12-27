@@ -18,8 +18,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  * @param {object} opts
  * @param {string[]} opts.required  names of required fields
  * @param {string}   [opts.emailField='email'] field to validate as an email
+ * @param {(values: object) => object} [opts.prepare] reshapes the values just before sending
  */
-export function useFormSubmit({ required = [], emailField = 'email' } = {}) {
+export function useFormSubmit({ required = [], emailField = 'email', prepare } = {}) {
   const [status, setStatus] = useState('idle') // idle | submitting | success | error | unconfigured
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState('')
@@ -67,7 +68,7 @@ export function useFormSubmit({ required = [], emailField = 'email' } = {}) {
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify(prepare ? prepare(values) : values),
       })
       if (!res.ok) throw new Error(`Request failed with ${res.status}`)
       setStatus('success')

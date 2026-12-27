@@ -13,11 +13,11 @@ export function Honeypot() {
 const messages = {
   success: {
     tone: 'good',
-    text: 'Thanks — your message is on its way. We’ll get back to you within two working days.',
+    text: 'Thank you. Your message is on its way. We’ll get back to you within two working days.',
   },
   unconfigured: {
     tone: 'good',
-    text: 'Thanks — your details were captured. (Delivery isn’t wired up in this environment yet.)',
+    text: 'Thank you. Your details were captured. (Delivery isn’t wired up in this environment yet.)',
   },
   error: {
     tone: 'bad',

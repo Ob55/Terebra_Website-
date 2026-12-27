@@ -1,6 +1,6 @@
 # Terebra Website
 
-Corporate website for **TereBra**: *Restore the land. Renew life.* TereBra restores
+Corporate website for **TereBra**: *Quantum wellness from nature to soul.* TereBra restores
 African land with indigenous trees and shrubs, safeguards the indigenous knowledge that
 comes with them, and carries that wisdom into food, feed and botanical wellness. It does
 this through three brands: TereBra AgriServices, TereBra Botanicals and Uzima Farm Shops.
@@ -135,9 +135,12 @@ visible and in place.
 | `/consultancy`       | Consultancy services, each with an enquiry button              |
 | `/knowledge-keepers` | Dr Jack Githae, timeline, Indigenous Knowledge Centre (**draft, needs consent**) |
 | `/our-brands`        | TereBra AgriServices, TereBra Botanicals, Uzima Farm Shops     |
+| `/agriservices`, `/botanicals`, `/uzima` | One landing page per brand, linked from the hero |
+| `/shule`             | Courses and the AI assistant (see `docs/shule-wellness.md`)   |
+| `/wellness`          | Activities, centres and booking requests                      |
 | `/shop`              | The Uzima teas: prices and "Add to cart" when the shop is open, waitlist until then |
 | `/cart`, `/checkout`, `/order` | Cart, M-Pesa checkout and order status (not indexed; see `docs/shop.md`) |
-| `/impact`            | Impact measures (figures pending verification), partnerships   |
+| `/impact`            | Off for now: redirects to `/about` until figures are verified  |
 | `/contact`           | Routed enquiry form (`?type=consultancy` etc. preselects)      |
 | `/consultation`      | "Book a consultation" landing page (shared nav, short footer)  |
 | `/privacy`           | Privacy policy (text in `src/data/privacyPolicy.js`)         |

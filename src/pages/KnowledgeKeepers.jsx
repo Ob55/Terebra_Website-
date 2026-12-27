@@ -86,7 +86,7 @@ export default function KnowledgeKeepers() {
             <span className="eyebrow text-brand">Our partnership</span>
             <h2 className="mt-3 text-3xl text-white sm:text-4xl">This is where TereBra enters the story.</h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/75">
-              Together, we seek to carry this living knowledge forward — from indigenous forests to
+              Together, we seek to carry this living knowledge forward from indigenous forests to
               nurseries, from farms to laboratories, from discovery to responsible nutritional and
               botanical innovation. We seek to preserve the wisdom without losing its roots, advance
               its application without compromising its integrity, and create economic value without
@@ -107,7 +107,7 @@ export default function KnowledgeKeepers() {
         <SectionHeading
           eyebrow="Consent and benefit-sharing"
           title="How we work with knowledge holders."
-          intro="Dr Githae is the source of the knowledge behind our work: an elder and originator, not a product endorser. Knowledge is shared with us on his terms, and its value is shared back."
+          intro="Dr Githae is the source of the knowledge behind our work. He is an elder and originator and does not endorse products. Knowledge is shared with us on his terms, and its value is shared back."
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {knowledgeCommitments.map((c, i) => (
@@ -165,7 +165,7 @@ export default function KnowledgeKeepers() {
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-body">
               Kenyan researchers, including at the Kenya Medical Research Institute (KEMRI), have long
               studied traditional and herbal medicine, and many rural Kenyans rely on traditional
-              medicine. We welcome that research. Mentioning it is context only: it does not mean any
+              medicine. We welcome that research. Mentioning it is context only. It does not mean any
               institution has tested, approved or endorsed TereBra or its products.
             </p>
             <Button to="/contact?type=research" variant="outline" className="mt-7">

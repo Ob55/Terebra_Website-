@@ -12,7 +12,7 @@ export default function Logo({ tone = 'dark', className = '', imgClassName = '' 
     <Link
       to="/"
       className={`group inline-flex items-center ${className}`}
-      aria-label="TereBra — home"
+      aria-label="TereBra home"
     >
       <img
         src={src}

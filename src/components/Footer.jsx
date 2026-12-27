@@ -35,13 +35,13 @@ export default function Footer() {
             <Logo tone="light" imgClassName="h-10 w-auto" />
             <p className="mt-5 font-display text-xl text-white">{TAGLINE}</p>
             <p className="mt-3 text-sm leading-relaxed text-white/70">
-              Restoring African land with its own indigenous trees and shrubs, and carrying the
-              wisdom of those plants into everyday life.
+              Wellness from the land up. Healthy soil, good food, herbal teas, and time to move, rest
+              and learn.
             </p>
           </Reveal>
 
           <LinkColumn title="TereBra" items={footerCompanyLinks} delay={60} />
-          <LinkColumn title="What we do" items={footerBrandLinks} delay={120} />
+          <LinkColumn title="Explore" items={footerBrandLinks} delay={120} />
 
           <Reveal delay={180}>
             <h2 className="font-sans text-sm font-semibold text-white">Get in touch</h2>
