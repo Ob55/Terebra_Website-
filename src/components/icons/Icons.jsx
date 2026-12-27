@@ -182,6 +182,17 @@ export function IconChat(props) {
   )
 }
 
+export function IconWellness(props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="12" cy="5" r="2" />
+      <path d="M12 9v5" />
+      <path d="M12 10c-2 2.5-4 4-7 4.5M12 10c2 2.5 4 4 7 4.5" />
+      <path d="M12 14c-3 .5-6 2-7.5 5.5h15C18 16 15 14.5 12 14Z" />
+    </svg>
+  )
+}
+
 // Map data icon keys to components so pages stay declarative.
 export const serviceIcons = {
   restore: IconTree,
@@ -195,4 +206,5 @@ export const serviceIcons = {
   compliance: IconCompliance,
   drop: IconDrop,
   book: IconBook,
+  wellness: IconWellness,
 }

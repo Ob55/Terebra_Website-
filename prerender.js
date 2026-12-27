@@ -11,7 +11,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { render } from './dist-ssr/entry-server.js'
+import { pageFiles, preloadAll, render } from './dist-ssr/entry-server.js'
 import { SITE_URL, pageMeta } from './src/data/site.js'
 
 const root = path.dirname(fileURLToPath(import.meta.url))
@@ -31,14 +31,38 @@ function setMeta(html, attr, name, value) {
   return pattern.test(html) ? html.replace(pattern, replacement) : html
 }
 
-const routes = Object.keys(pageMeta)
+// Tells the browser to fetch the page's own code and the two main fonts right away.
+const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite/manifest.json'), 'utf8'))
+fs.rmSync(path.join(dist, '.vite'), { recursive: true })
+const fonts = fs.readdirSync(path.join(dist, 'assets')).filter((f) => /^(fraunces-latin-600-normal|work-sans-latin-400-normal)-.*\.woff2$/.test(f))
+
+function chunks(key, seen = new Set()) {
+  if (seen.has(key)) return seen
+  seen.add(key)
+  manifest[key].imports?.forEach((k) => chunks(k, seen))
+  return seen
+}
+
+function preloads(route) {
+  const entry = chunks('index.html') // already loaded by the template
+  const files = [...chunks(`src/pages/${pageFiles[route]}.jsx`)].filter((k) => !entry.has(k)).map((k) => manifest[k].file)
+  return [
+    ...fonts.map((f) => `<link rel="preload" href="/assets/${f}" as="font" type="font/woff2" crossorigin />`),
+    ...files.map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`),
+  ].map((l) => `  ${l}\n`).join('')
+}
+
+await preloadAll()
+
+const notFound = { title: 'Page not found | TereBra', description: pageMeta['/'].description, noindex: true }
+const routes = [...Object.keys(pageMeta), '*']
 const written = []
 
 for (const route of routes) {
-  const meta = pageMeta[route]
+  const meta = pageMeta[route] || notFound
   const url = SITE_URL + (route === '/' ? '/' : route)
 
-  const appHtml = render(route)
+  const appHtml = render(route === '*' ? '/404' : route)
 
   let html = template
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
@@ -53,11 +77,17 @@ for (const route of routes) {
   html = setMeta(html, 'name', 'twitter:description', meta.description)
   if (meta.noindex) html = html.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n  </head>')
 
+  html = html.replace('</head>', `${preloads(route)}  </head>`)
+  if (route === '*') html = html.replace(/\s*<link rel="canonical"[^>]*>/, '')
+
+  // The host serves 404.html, with a 404 status, for any address that is not a page.
   // "/" stays dist/index.html; every other route becomes dist/<route>/index.html
   // so the host serves it as a directory index without extra rewrite rules.
   const outFile =
     route === '/'
       ? path.join(dist, 'index.html')
+      : route === '*'
+      ? path.join(dist, '404.html')
       : path.join(dist, route.replace(/^\//, ''), 'index.html')
 
   fs.mkdirSync(path.dirname(outFile), { recursive: true })

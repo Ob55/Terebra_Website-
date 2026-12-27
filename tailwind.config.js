@@ -24,6 +24,7 @@ export default {
           700: '#2E5239',
         },
         gold: '#C8A24A', // Savannah gold — accents on Forest (4.9:1)
+        'gold-light': '#D8B768', // small gold text on the lighter Forest shades
         soil: '#8B4A2B', // Soil — warm accent text on ivory (6.1:1)
         ochre: '#C98B2E',
         ink: '#2B2B2B', // Charcoal — headings

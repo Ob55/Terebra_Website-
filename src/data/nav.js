@@ -1,3 +1,5 @@
+import { doors } from './doors.js'
+
 // Primary navigation (Navbar). Items with `children` render as dropdowns;
 // `end` makes Home active only on "/".
 export const navItems = [
@@ -8,18 +10,18 @@ export const navItems = [
       { label: 'Our story', to: '/about', note: 'Why TereBra exists and what we believe' },
       { label: '360° approach', to: '/360-approach', note: 'Seven pillars, one cycle of life' },
       { label: 'Knowledge Keepers', to: '/knowledge-keepers', note: 'Dr Jack Githae and indigenous knowledge' },
-      { label: 'Our brands', to: '/our-brands', note: 'AgriServices, Botanicals, Uzima Farm Shops' },
+      { label: 'Our brands', to: '/our-brands', note: 'AgriServices, Uzima Farm Shops, Botanicals' },
     ],
   },
+  { label: 'Explore', children: doors.map(({ name, to, line }) => ({ label: name, to, note: line })) },
   {
-    label: 'What we do',
+    label: 'Services',
     children: [
       { label: 'Land restoration', to: '/land-restoration', note: 'Indigenous trees, nurseries and project sites' },
       { label: 'Consultancy', to: '/consultancy', note: 'Advice for farms and organisations' },
       { label: 'Book a consultation', to: '/consultation', note: 'Talk to us about your land' },
     ],
   },
-  { label: 'Impact', to: '/impact' },
   { label: 'Shop', to: '/shop' },
 ]
 
@@ -27,13 +29,10 @@ export const footerCompanyLinks = [
   { label: 'Our story', to: '/about' },
   { label: 'The 360° approach', to: '/360-approach' },
   { label: 'Knowledge Keepers', to: '/knowledge-keepers' },
-  { label: 'Impact and partnerships', to: '/impact' },
 ]
 
 export const footerBrandLinks = [
-  { label: 'Our brands', to: '/our-brands' },
-  { label: 'Land restoration', to: '/land-restoration' },
-  { label: 'Consultancy services', to: '/consultancy' },
+  ...doors.map(({ name, to }) => ({ label: name, to })),
   { label: 'Shop', to: '/shop' },
 ]
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { pillars } from '../data/pillars.js'
+import { pillars, workstreams } from '../data/pillars.js'
 
 // Geometry — one ring, seven equal segments, a small gap between each.
 const C = 200
@@ -24,6 +24,14 @@ function segmentPath(i) {
   return `M${f(x0)} ${f(y0)} A${R_OUT} ${R_OUT} 0 0 1 ${f(x1)} ${f(y1)} L${f(x2)} ${f(y2)} A${R_IN} ${R_IN} 0 0 0 ${f(x3)} ${f(y3)} Z`
 }
 
+/** Thin inner arc that ties together the pillars one workstream carries. */
+function workstreamArc({ pillars: own }) {
+  const r = R_IN - 6
+  const [x0, y0] = pt(r, (own[0].n - 1) * STEP + GAP)
+  const [x1, y1] = pt(r, own[own.length - 1].n * STEP - GAP)
+  return `M${f(x0)} ${f(y0)} A${r} ${r} 0 0 1 ${f(x1)} ${f(y1)}`
+}
+
 /** Small arrowhead in each gap, pointing clockwise — the loop's direction. */
 function gapArrow(i) {
   const a = (i + 1) * STEP
@@ -41,6 +49,7 @@ export default function PillarLoop({ className = '' }) {
   const [active, setActive] = useState(null)
   const navigate = useNavigate()
   const current = pillars.find((p) => p.id === active)
+  const carrier = current && workstreams.find((w) => w.to === current.door)
   const href = (p) => `/360-approach#${p.id}`
 
   const go = (event, p) => {
@@ -61,7 +70,7 @@ export default function PillarLoop({ className = '' }) {
               <a
                 key={p.id}
                 href={href(p)}
-                aria-label={`${p.n}. ${p.name}: ${p.line}`}
+                aria-label={`${p.n}. ${p.name}. ${p.line}`}
                 onClick={(e) => go(e, p)}
                 onMouseEnter={() => setActive(p.id)}
                 onMouseLeave={() => setActive(null)}
@@ -99,6 +108,10 @@ export default function PillarLoop({ className = '' }) {
             )
           })}
 
+          {workstreams.map((w) => (
+            <path key={w.to} d={workstreamArc(w)} fill="none" stroke={w.tint} strokeWidth="6" aria-hidden="true" />
+          ))}
+
           {pillars.map((p, i) => {
             const { x, y, rotate } = gapArrow(i)
             return (
@@ -116,14 +129,14 @@ export default function PillarLoop({ className = '' }) {
 
           {/* Centre — Uzima by default, the focused stage on hover/focus */}
           <g aria-hidden="true">
-            <circle cx={C} cy={C} r={R_IN - 12} className="fill-muted" />
+            <circle cx={C} cy={C} r={R_IN - 16} className="fill-muted" />
             {current ? (
               <>
                 <text x={C} y={C - 4} textAnchor="middle" className="fill-ink font-display text-[22px] font-semibold">
                   {current.name}
                 </text>
                 <text x={C} y={C + 20} textAnchor="middle" className="fill-body font-sans text-[11px]">
-                  Stage {current.n} of 7
+                  {carrier.name}
                 </text>
               </>
             ) : (
@@ -143,27 +156,31 @@ export default function PillarLoop({ className = '' }) {
         </svg>
       </nav>
 
-      {/* Text equivalent — the same seven stages, in order */}
-      <ol className="grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-1" aria-label="The seven pillars, in order">
-        {pillars.map((p) => (
-          <li key={p.id}>
-            <Link
-              to={href(p)}
-              tabIndex={-1}
-              onMouseEnter={() => setActive(p.id)}
-              onMouseLeave={() => setActive(null)}
-              className={`flex gap-3 rounded-lg px-3 py-2.5 transition-colors duration-micro ${
-                active === p.id ? 'bg-muted' : ''
-              }`}
-            >
-              <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-forest text-[11px] font-semibold text-brand">
-                {p.n}
-              </span>
-              <span>
-                <span className="block font-display text-lg font-semibold text-ink">{p.name}</span>
-                <span className="block text-sm leading-relaxed text-body">{p.line}</span>
-              </span>
+      {/* Text equivalent: the same seven stages in order, grouped by the workstream that carries them */}
+      <ol className="grid gap-x-10 gap-y-6 sm:grid-cols-2" aria-label="The seven pillars and the workstreams that carry them">
+        {workstreams.map((w) => (
+          <li key={w.to}>
+            <Link to={w.to} className="flex items-center gap-2.5 px-3 text-sm font-semibold text-brand-800 hover:underline">
+              <span className="h-1.5 w-6 rounded-full" style={{ background: w.tint }} aria-hidden="true" />
+              {w.name}
             </Link>
+            <ul className="mt-1">
+              {w.pillars.map((p) => (
+                <li key={p.id}>
+                  <Link
+                    to={href(p)}
+                    onMouseEnter={() => setActive(p.id)}
+                    onMouseLeave={() => setActive(null)}
+                    className={`block rounded-lg px-3 py-2 transition-colors duration-micro ${active === p.id ? 'bg-muted' : ''}`}
+                  >
+                    <span className="block font-display text-lg font-semibold text-ink">
+                      {p.n}. {p.name}
+                    </span>
+                    <span className="block text-sm leading-relaxed text-body">{p.line}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </li>
         ))}
       </ol>

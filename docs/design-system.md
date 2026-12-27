@@ -56,7 +56,7 @@ and the full `brand` only on the forest-green bands, where it reaches 9.8:1.
 
 ## Typography
 
-- **Headings:** Fraunces (400/600, plus italic for emphasis such as *Renew life.*),
+- **Headings:** Fraunces (400/600, plus italic for emphasis),
   `font-display`, semibold, tight leading. Sentence case for taglines.
 - **Body:** Work Sans (400/500/600), `font-sans`.
 - Both self-hosted via `@fontsource/fraunces` and `@fontsource/work-sans`, so the CSP's
@@ -117,7 +117,7 @@ Reusable primitives in `src/components/`:
 - `HealthDisclaimer`: required on product and Knowledge Keepers pages.
 - `WhatsAppButton`: fixed click-to-chat, mounted in `Layout` and on `/consultation`.
 - `ContactForm` (routed by `enquiry_type`), `ConsultationForm`, `ConsentCheckbox`.
-- `Logo` — renders `public/logo.png`; `tone="light"` swaps in `logo-light.png` for dark
+- `Logo` — renders `public/logo.webp`; `tone="light"` swaps in `logo-light.webp` for dark
   bands.
 - `Reveal` — the scroll-entrance primitive. `HeroSlideshow` — the hero's photo stack.
 - `KenyaMap` — real county geometry with sites plotted from coordinates.

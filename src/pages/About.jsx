@@ -54,7 +54,7 @@ export default function About() {
             <span className="eyebrow">Our purpose</span>
             <h2 className="mt-3 text-3xl">Mission</h2>
             <p className="mt-3 text-base leading-relaxed text-body">
-              To restore the land and create harmony between nature and people: regenerating
+              To restore the land and create harmony between nature and people by regenerating
               degraded landscapes with African indigenous plants, safeguarding the knowledge that
               comes with them, and carrying that wisdom into everyday life.
             </p>
@@ -150,7 +150,7 @@ export default function About() {
       </Section>
 
       <Section className="!pt-0">
-        <CTABand title="Restore the land. Renew life." intro="Partner with us, fund the work or simply follow the journey." />
+        <CTABand title="Quantum wellness from nature to soul." intro="Partner with us, fund the work or simply follow the journey." />
       </Section>
     </>
   )

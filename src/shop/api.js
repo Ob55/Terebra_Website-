@@ -8,6 +8,7 @@ export const enquiriesUrl = BASE && `${BASE}/api/shop/enquiries`
 
 /** Resolves to { ok, status, data }. Only a network failure or timeout throws. */
 async function call(path, body) {
+  if (!BASE) return { ok: false, status: 503, data: { error: 'not_connected' } }
   const res = await fetch(`${BASE}/api/shop/${path}`, {
     method: body ? 'POST' : 'GET',
     ...(body && { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }),
@@ -23,6 +24,7 @@ export const retryPayment = (key) => call(`orders/${encodeURIComponent(key)}/pay
 export const sendCode = (key, code) => call(`orders/${encodeURIComponent(key)}/code`, { mpesa_code: code })
 
 const messages = {
+  not_connected: 'This is a test copy of the website. It is not connected to the shop, so nothing was ordered or charged.',
   closed: 'The shop is closed at the moment. Your cart is still here.',
   unavailable: 'One of the teas in your cart is not on sale right now. Please check your cart.',
   too_large: 'M-Pesa allows at most KES 250,000 per payment. Please order fewer packs.',

@@ -257,9 +257,9 @@ export default function Navbar() {
         }`}
       >
         <nav className="min-h-0" aria-label="Primary mobile">
-          <Container className="grid gap-x-8 gap-y-5 py-5 sm:grid-cols-3">
+          <Container className="grid gap-x-8 gap-y-5 py-5 sm:grid-cols-2">
             {[
-              { label: 'Explore', children: navItems.filter((i) => !i.children) },
+              { label: 'Menu', children: navItems.filter((i) => !i.children) },
               ...navItems.filter((i) => i.children),
             ].map((group) => (
               <div key={group.label}>

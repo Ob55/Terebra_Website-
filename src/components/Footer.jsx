@@ -35,13 +35,13 @@ export default function Footer() {
             <Logo tone="light" imgClassName="h-10 w-auto" />
             <p className="mt-5 font-display text-xl text-white">{TAGLINE}</p>
             <p className="mt-3 text-sm leading-relaxed text-white/70">
-              Restoring African land with its own indigenous trees and shrubs, and carrying the
-              wisdom of those plants into everyday life.
+              Wellness from the land up. Healthy soil, good food, herbal teas, and time to move, rest
+              and learn.
             </p>
           </Reveal>
 
           <LinkColumn title="TereBra" items={footerCompanyLinks} delay={60} />
-          <LinkColumn title="What we do" items={footerBrandLinks} delay={120} />
+          <LinkColumn title="Explore" items={footerBrandLinks} delay={120} />
 
           <Reveal delay={180}>
             <h2 className="font-sans text-sm font-semibold text-white">Get in touch</h2>
@@ -83,7 +83,7 @@ export default function Footer() {
           For the land. For life. For generations.
         </p>
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {LEGAL_NAME}. All rights reserved.
           </p>

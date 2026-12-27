@@ -59,7 +59,7 @@ function Live({ payment, phone, email, onClose }) {
   const sending = busy && canRetry
   const intro = sending ? 'Sending a new request to your phone.'
     : view === 'waiting' ? `We sent a request for ${kes(order.total)} to ${phone}. Enter your M-Pesa PIN on your phone to pay.`
-    : view === 'checking' ? `We are looking for your payment among our Paybill payments. You can close this: we email your receipt to ${email} as soon as it is confirmed.`
+    : view === 'checking' ? `We are looking for your payment among our Paybill payments. You can close this and we will email your receipt to ${email} as soon as it is confirmed.`
     : paid && email ? `We are sending your receipt to ${email}, and will contact you on ${phone} about pick-up or delivery.`
     : copy[view].intro
   return (

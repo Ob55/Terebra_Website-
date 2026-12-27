@@ -1,126 +1,81 @@
+import { Link } from 'react-router-dom'
 import Section from '../components/Section.jsx'
+import Container from '../components/Container.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
-import Reveal from '../components/Reveal.jsx'
 import Button from '../components/Button.jsx'
 import HealthDisclaimer from '../components/HealthDisclaimer.jsx'
+import LinkCards from '../components/LinkCards.jsx'
 import PackShowcase from '../components/PackShowcase.jsx'
-import { IconArrowRight, IconCheck } from '../components/icons/Icons.jsx'
+import { productPhotos } from '../data/productPhotos.js'
+import Photo from '../components/Photo.jsx'
+import { shopSections } from '../data/shopSections.js'
 import { shopItems, uzimaTeas } from '../data/uzima.js'
-import { BOTANICALS_URL } from '../data/site.js'
 
-// Products and prices come from data/uzima.js. See docs/shop.md.
+// Five sections, one per part of TereBra: data/shopSections.js. Only the teas use the cart (docs/shop.md).
 
-const arrow = (
-  <IconArrowRight width={18} height={18} className="transition-transform duration-micro ease-soft group-hover:translate-x-1 motion-reduce:transform-none" />
-)
-
-function ShopButton() {
+function Teas() {
+  const onSale = uzimaTeas.some((t) => t.onSale)
   return (
-    <Button to="/cart" size="lg">
-      View your cart
-      {arrow}
-    </Button>
-  )
-}
-
-const standards = [
-  'Plants grown in our own nurseries and on restored land, or sourced from growers we know',
-  'Teas on sale only once the KEBS Standardisation Mark is granted',
-  'Herbal medicines listed only after Pharmacy and Poisons Board registration',
-  'Ingredients and regulatory status shown on every product page',
-]
-
-export default function Shop() {
-  const teasOnSale = uzimaTeas.some((t) => t.onSale)
-
-  const names = (
-    <Section key="names" tone="forest">
-      <SectionHeading
-        tone="light"
-        eyebrow="The Uzima Collection"
-        title="Seven teas. Seven moments of the day."
-        intro={`A collection of herbal teas from African indigenous plants, each with its own Swahili name, colour and brewing ritual.${teasOnSale ? '' : ' Full details for each tea will be on TereBra Botanicals.'}`}
-      />
-      <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-card bg-white/10 sm:grid-cols-4 lg:grid-cols-7">
-        {uzimaTeas.map((tea, i) => (
-          <Reveal as="li" key={tea.name} delay={i * 50} className="flex flex-col gap-1 bg-forest p-6">
-            <span className="font-display text-2xl font-semibold text-white">{tea.name}</span>
-            <span className="text-sm text-gold">{tea.descriptor}</span>
-          </Reveal>
-        ))}
-      </ul>
-    </Section>
-  )
-
-  const packs = (
-    <Section key="packs" tone="muted">
-      <SectionHeading
-        eyebrow="The packs · Dr Githae’s Uzima Collection"
-        title={<>Seven teas, <span className="italic text-soil">ready for the shelf.</span></>}
-        intro={`All seven Uzima teas in their finished packs, each blended to Dr Jack Githae’s formulas. ${teasOnSale ? 'Pay by M-Pesa, then pick up in Muthaiga or have them delivered.' : 'They go on sale once the KEBS Standardisation Mark is granted.'}`}
-      />
+    <>
+      <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+        <Photo photo={productPhotos.close} />
+        <p className="text-xl leading-relaxed text-ink">
+        {onSale ? (
+          'Pay by M-Pesa, then pick up in Muthaiga or have them delivered.'
+        ) : (
+          <>
+            <strong className="font-semibold">On sale soon.</strong>{' '}
+            <Link to="/contact?type=products" className="font-semibold text-brand-800 underline underline-offset-2">
+              Join the waitlist
+            </Link>{' '}
+            and we will tell you when.
+          </>
+        )}
+        </p>
+      </div>
       <div className="mt-12">
         <PackShowcase teas={shopItems} />
       </div>
-    </Section>
+      <HealthDisclaimer className="mt-14 max-w-3xl" />
+    </>
   )
+}
 
+export default function Shop() {
   return (
     <>
-      <Section>
+      <Section className="!pb-10">
         <SectionHeading
-          eyebrow="Shop · TereBra Botanicals"
+          eyebrow="Shop"
           as="h1"
-          title="Rooted wisdom. Researched care."
-          intro="Our teas and herbal products are made and sold by TereBra Botanicals, our consumer brand. They carry the plants we grow and the knowledge we protect into everyday rituals."
-          aside={<ShopButton />}
+          title="Everything here is for living well."
+          intro="Trees and advice for your land, food from Kenyan growers, herbal teas, activities to book, and courses."
+          aside={<Button to="/cart" variant="outline">View your cart</Button>}
         />
-        {!BOTANICALS_URL && !teasOnSale && (
-          <Reveal className="mt-8 max-w-2xl rounded-card border border-gold/40 bg-gold/10 px-5 py-4 text-sm leading-relaxed text-ink">
-            <strong className="font-semibold">TereBra Botanicals is on its way.</strong> The shop
-            opens as each product receives its approvals. Join the waitlist and we will tell you
-            the moment it does.
-          </Reveal>
-        )}
       </Section>
 
-      {packs}
-      {names}
+      <nav aria-label="Shop sections" className="border-y border-line bg-surface">
+        <Container>
+          <ul className="flex flex-wrap gap-2 py-3">
+            {shopSections.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="inline-block rounded-full bg-muted px-4 py-2 text-sm font-semibold text-ink transition-colors duration-micro hover:bg-forest hover:text-white">
+                  {s.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </nav>
 
-      {/* From our land to your cup */}
-      <Section>
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
-          <Reveal variant="left">
-            <SectionHeading layout="stack" eyebrow="From our land to your cup" title="Every cup closes the loop." />
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-body">
-              The plants in TereBra Botanicals products come from the same loop as our restoration
-              work: grown and propagated on restored land, informed by indigenous knowledge shared
-              with consent, and studied with researchers. When you choose them, part of the value
-              flows back into planting more.
-            </p>
-          </Reveal>
-          <Reveal variant="right" delay={80}>
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-800">Our standards</h2>
-            <ul className="mt-5 space-y-4">
-              {standards.map((s) => (
-                <li key={s} className="flex items-start gap-3">
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-badge-bg text-brand-700">
-                    <IconCheck width={14} height={14} />
-                  </span>
-                  <span className="text-base text-ink">{s}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+      {shopSections.map((s, i) => (
+        <div key={s.id} id={s.id} className="scroll-mt-16">
+          <Section tone={i % 2 ? 'muted' : 'default'}>
+            <SectionHeading eyebrow={s.name} title={s.title} intro={s.intro} />
+            {s.items ? <LinkCards items={s.items} className="mt-10" /> : <Teas />}
+          </Section>
         </div>
-      </Section>
-
-      <Section tone="muted">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-16">
-          <HealthDisclaimer className="bg-surface" />
-          <ShopButton />
-        </div>
-      </Section>
+      ))}
     </>
   )
 }

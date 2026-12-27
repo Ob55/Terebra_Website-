@@ -28,7 +28,7 @@ export const sitePhotos = {
     widths: [1200, 800],
     ratio: '16/10',
     alt: 'A steep riverbank of bare soil, cut away by erosion, above muddy water',
-    caption: 'Degraded: soil washed away along an eroded riverbank, Migori, Kenya.',
+    caption: 'Degraded land. Soil washed away along an eroded riverbank, Migori, Kenya.',
     credit: { title: 'Ragana river .jpg', artist: 'Duncan wankio wankuru', ...BYSA4, source: commons('Ragana_river_.jpg') },
   },
   restored: {
@@ -36,7 +36,7 @@ export const sitePhotos = {
     widths: [1200, 800],
     ratio: '16/10',
     alt: 'A hillside covered in dense regrown shrubs and trees under a cloudy sky',
-    caption: 'Restored: woodland regrowing on a hillside protected as an exclosure, Tigray, Ethiopia.',
+    caption: 'Restored land. Woodland regrowing on a hillside protected as an exclosure, Tigray, Ethiopia.',
     credit: { title: 'Lafa exclosure 3.jpg', artist: 'Jan Nyssen', ...BYSA4, source: commons('Lafa_exclosure_3.jpg') },
   },
   // Knowledge Keepers — opening (stands in for Dr Githae's portrait)

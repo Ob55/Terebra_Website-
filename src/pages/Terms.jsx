@@ -20,7 +20,7 @@ export default function Terms() {
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,44rem)_minmax(0,1fr)] lg:gap-16">
         <Reveal>
           <Prose>
-          <p className="text-sm text-body">Last updated: 9 December 2026</p>
+          <p className="text-sm text-body">Last updated 9 December 2026</p>
 
           <h2>Who publishes this site</h2>
           <p>
@@ -39,7 +39,7 @@ export default function Terms() {
 
           <h2>Enquiries and forms</h2>
           <p>
-            Submitting a form starts a conversation; it does not create an engagement. We aim to
+            Submitting a form starts a conversation. It does not create an engagement. We aim to
             respond within two working days. Please submit accurate information, and do not use our
             forms for unlawful, misleading or automated bulk submissions.
           </p>
@@ -66,7 +66,7 @@ export default function Terms() {
 
           <h2>Contact</h2>
           <p>
-            Questions about these terms:{' '}
+            Send questions about these terms to{' '}
             <a href="mailto:info@terebra.africa">info@terebra.africa</a>.
           </p>
           </Prose>

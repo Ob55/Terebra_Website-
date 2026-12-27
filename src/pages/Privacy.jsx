@@ -38,7 +38,7 @@ export default function Privacy() {
         <Reveal>
           <Prose>
             <p className="text-sm text-body">
-              Version {PRIVACY_VERSION} · Last updated: {PRIVACY_UPDATED}
+              Version {PRIVACY_VERSION} · Last updated {PRIVACY_UPDATED}
             </p>
             {privacySections.map((section) => (
               <Fragment key={section.heading}>
@@ -59,7 +59,7 @@ export default function Privacy() {
           <div className="rounded-card border border-line bg-muted p-6">
             <h2 className="text-base font-semibold text-ink">Exercising your rights</h2>
             <p className="mt-3 text-sm leading-relaxed text-body">
-              To ask for a copy of your data, to correct it, or to have it deleted, contact us:
+              To ask for a copy of your data, to correct it, or to have it deleted, contact us.
             </p>
             <ul className="mt-4 space-y-2 text-sm">
               <li>

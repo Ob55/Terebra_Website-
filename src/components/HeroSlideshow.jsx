@@ -37,7 +37,7 @@ export default function HeroSlideshow({ index = 0, className = '' }) {
     <div className={`absolute inset-0 overflow-hidden bg-forest ${className}`} aria-hidden="true">
       {heroImages.map((image, i) => {
         if (!ready.has(i)) return null
-        const { src, srcSet, sizes } = heroSrcSet(image.slug)
+        const { src, srcSet, sizes } = heroSrcSet(image)
         const isActive = i === index
         return (
           <img

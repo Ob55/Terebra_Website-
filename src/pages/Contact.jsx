@@ -26,7 +26,7 @@ export default function Contact() {
         eyebrow="Contact us"
         as="h1"
         title="Let’s restore the land together."
-        intro="Restoration projects, partnerships, consultancy, products, research or media: choose what your enquiry is about and it reaches the right person. We reply within two working days."
+        intro="Restoration projects, partnerships, consultancy, products, research or media. Choose what your enquiry is about and it reaches the right person. We reply within two working days."
       />
 
       <div className="mt-12 grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">

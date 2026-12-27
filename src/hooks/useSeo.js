@@ -23,7 +23,7 @@ export default function useSeo() {
 
   useEffect(() => {
     const meta = pageMeta[pathname] || {
-      title: `Page not found — ${SITE_NAME}`,
+      title: `Page not found | ${SITE_NAME}`,
       description: pageMeta['/'].description,
     }
     const known = Boolean(pageMeta[pathname])

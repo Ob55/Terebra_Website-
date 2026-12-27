@@ -120,7 +120,7 @@ export default function Checkout() {
       }
       if (data.fields) showErrors(form, data.fields)
       else if (data.error === 'code_used') showErrors(form, { mpesa_code: errorMessage(data) })
-      else setProblem(`${errorMessage(data)}${paybill ? ' If you have already paid, your money is safe: message us with your M-Pesa code.' : ''}`)
+      else setProblem(`${errorMessage(data)}${paybill ? ' If you have already paid, your money is safe. Message us with your M-Pesa code.' : ''}`)
     } catch {
       setProblem('We could not reach the shop. Check your connection and press Pay again. You will not be charged twice.')
     }
