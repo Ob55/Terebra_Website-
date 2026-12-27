@@ -92,6 +92,13 @@
     transform: none;
   }
 
+  /* The top of a page is already on screen: show it without waiting for JavaScript. */
+  main > :first-child .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   /* ---- Hero beats ----------------------------------------------------
      Above the fold, so these run on mount rather than on intersection. */
   .beat {
@@ -122,12 +129,11 @@
 }
 
 @keyframes beat-rise {
+  /* Movement only: fading in would hide the headline while the page loads. */
   from {
-    opacity: 0;
     transform: translate3d(0, 22px, 0);
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }

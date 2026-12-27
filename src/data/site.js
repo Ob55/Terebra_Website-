@@ -43,7 +43,7 @@ export const pageMeta = {
   '/': {
     title: 'TereBra | Wellness from the land up, in Kenya',
     description:
-      'TereBra is a Kenyan wellness enterprise offering land restoration and farm advice, food from Kenyan growers, Dr Jack Githae’s herbal teas, hikes, yoga and courses.',
+      'TereBra is a Kenyan wellness enterprise. Land restoration and farm advice, food from Kenyan growers, Dr Jack Githae’s herbal teas, hikes, yoga and courses.',
   },
   '/about': {
     title: t('Our story'),
@@ -58,7 +58,7 @@ export const pageMeta = {
   '/land-restoration': {
     title: t('Land restoration'),
     description:
-      'TereBra AgriServices regenerates degraded land with African indigenous trees and shrubs, runs indigenous plant nurseries and partners with landowners, conservancies and counties.',
+      'TereBra AgriServices restores degraded land with African indigenous trees and shrubs, runs nurseries and works with landowners, conservancies and counties.',
   },
   '/consultancy': {
     title: t('Consultancy services'),
@@ -68,7 +68,7 @@ export const pageMeta = {
   '/knowledge-keepers': {
     title: t('Knowledge Keepers'),
     description:
-      'From a grandmother’s wisdom to a continent’s future. Dr Jack Githae’s life’s work in African indigenous plant knowledge, and how TereBra carries it forward with consent.',
+      'Dr Jack Githae’s life’s work in African indigenous plant knowledge, from his grandmother’s wisdom to today, and how TereBra carries it forward with consent.',
   },
   '/our-brands': {
     title: t('Our brands'),
@@ -76,7 +76,7 @@ export const pageMeta = {
       'One enterprise, three brands, one purpose. TereBra AgriServices, Uzima Farm Shops and TereBra Botanicals, with a shared indigenous knowledge platform.',
   },
   '/agriservices': {
-    title: t('AgriServices, land restoration and farm advisory in Kenya'),
+    title: t('AgriServices, land and farm advice in Kenya'),
     description:
       'Land restoration, regenerative farming, indigenous tree nurseries, livestock and bees, and agribusiness advisory for landowners and organisations in Kenya.',
   },
@@ -91,7 +91,7 @@ export const pageMeta = {
       'Planned farm shops linking rural Kenyan growers with city families. Tell us where you would shop, or supply us.',
   },
   '/shule': {
-    title: t('Shule, farming and indigenous plant courses in Kenya'),
+    title: t('Shule, farming and plant courses in Kenya'),
     description:
       'TereBra Shule is our learning home, with courses on land, farming and African indigenous plants, and an assistant to put your questions to.',
   },
@@ -122,7 +122,7 @@ export const pageMeta = {
   '/privacy': {
     title: t('Privacy policy'),
     description:
-      'How Terebra Agri Services Ltd collects, uses, shares and protects personal data from this website and enquiries, and your rights under Kenya’s Data Protection Act, 2019.',
+      'How Terebra Agri Services Ltd collects, uses and protects your personal data, and your rights under Kenya’s Data Protection Act, 2019.',
   },
   '/terms': {
     title: t('Terms of use'),

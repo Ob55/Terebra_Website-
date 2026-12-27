@@ -1,7 +1,8 @@
 # Deployment
 
-The site is a static SPA (`npm run build` → `dist/`). It can be hosted on any static
-host. Two things every host needs: an **SPA fallback** and **security headers**.
+The site is static (`npm run build` → `dist/`): one HTML file per page, plus `404.html`, which the host
+serves with a 404 status for any other address. Every host also needs the **security headers**. New pages
+go in `src/routes.jsx` and in `pageMeta` (`src/data/site.js`), or they will not be built.
 
 ## Build
 
@@ -15,8 +16,8 @@ Set `VITE_FORM_ENDPOINT` in the host's environment (build-time) before building 
 
 ## Netlify / Cloudflare Pages
 
-Works out of the box — [`public/_redirects`](../public/_redirects) provides the SPA
-fallback and [`public/_headers`](../public/_headers) provides the security headers. Both
+Works out of the box — [`public/_redirects`](../public/_redirects) provides the old
+redirects and [`public/_headers`](../public/_headers) provides the security headers. Both
 are copied into `dist/` by Vite.
 
 - Build command: `npm run build`
@@ -30,7 +31,7 @@ The site is deployed on Vercel (project `terebra`, scope `ob1`):
 - Also aliased at <https://www.terebra.africa>
 
 Vercel ignores `_headers`/`_redirects`, so [`vercel.json`](../vercel.json) carries the
-SPA rewrite, the same security headers as `public/_headers` (including the CSP), and
+redirects, the same security headers as `public/_headers` (including the CSP), and
 cache policy: hashed `/assets/*` immutable for a year, `/hero/*` for a day with
 stale-while-revalidate so replacing a photograph takes effect quickly.
 
@@ -46,6 +47,7 @@ Vercel project and redeploy: it is read at build time.
 
 ## Verifying a deploy
 
+- An address that does not exist, such as `/nope`, shows the 404 page with a 404 status.
 - Every route loads on a hard refresh and serves its own prerendered HTML: `/`,
   `/about`, `/360-approach`, `/land-restoration`, `/consultancy`,
   `/knowledge-keepers`, `/our-brands`, `/shop`, `/agriservices`, `/botanicals`, `/uzima`, `/shule`, `/wellness`, `/contact`,

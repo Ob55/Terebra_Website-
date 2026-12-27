@@ -95,7 +95,7 @@ export default function Consultation() {
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               {steps.map((step, i) => (
                 <Reveal key={step.n} delay={i * 110} className="rounded-card border border-white/10 bg-forest-800 p-6">
-                  <span className="font-display text-sm italic text-gold">{step.n}</span>
+                  <span className="font-display text-sm italic text-gold-light">{step.n}</span>
                   <h3 className="mt-3 text-xl text-white">{step.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/70">{step.body}</p>
                 </Reveal>

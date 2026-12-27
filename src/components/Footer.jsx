@@ -83,7 +83,7 @@ export default function Footer() {
           For the land. For life. For generations.
         </p>
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {LEGAL_NAME}. All rights reserved.
           </p>
