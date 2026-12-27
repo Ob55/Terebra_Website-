@@ -1,0 +1,42 @@
+export const doors = [
+  {
+    key: 'agriservices',
+    name: 'AgriServices',
+    label: 'Land & Agriculture',
+    description: 'Institutional-grade land restoration, farm advisory and sustainable agriculture across Kenya.',
+    path: '/explore/agriservices',
+    color: '#7AC943',
+  },
+  {
+    key: 'uzima',
+    name: 'Uzima Farm Shops',
+    label: 'Farm-to-Table Food',
+    description: 'Fresh, traceable produce direct from TereBra farms to your table.',
+    path: '/explore/uzima',
+    color: '#C8A24A',
+  },
+  {
+    key: 'botanicals',
+    name: 'Botanicals',
+    label: 'Herbal Wellness',
+    description: 'Seven herbal teas rooted in indigenous knowledge and 56 years of botanical research.',
+    path: '/explore/botanicals',
+    color: '#8B4A2B',
+  },
+  {
+    key: 'wellness',
+    name: 'TereBra Wellness',
+    label: 'Mind & Body',
+    description: 'Forest hikes, yoga, mindfulness workshops and wellness retreats in nature.',
+    path: '/explore/wellness',
+    color: '#1F3D2B',
+  },
+  {
+    key: 'shule',
+    name: 'TereBra Shule',
+    label: 'Learn & Grow',
+    description: 'Courses on regenerative agriculture, herbal science, nutrition and sustainable living.',
+    path: '/explore/shule',
+    color: '#2B2B2B',
+  },
+]

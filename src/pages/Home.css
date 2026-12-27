@@ -1,0 +1,200 @@
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+}
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(31, 61, 43, 0.75), rgba(31, 61, 43, 0.4));
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.hero-card {
+  max-width: 580px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 40px;
+}
+.hero-card h1 { color: var(--white); margin: 16px 0; }
+.hero-card p { color: rgba(255, 255, 255, 0.9); font-size: 1.05rem; line-height: 1.6; }
+.hero-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.hero-card .btn-outline { border-color: var(--white); color: var(--white); }
+.hero-card .btn-outline:hover { background: var(--white); color: var(--forest); }
+
+.doors-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.door-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--grey-line);
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.door-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--door-color);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+.door-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(31, 61, 43, 0.1);
+  border-color: var(--door-color);
+}
+.door-card:hover::before { transform: scaleX(1); }
+
+.door-num {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--door-color);
+  opacity: 0.3;
+  line-height: 1;
+}
+.door-card h3 { color: var(--forest); margin: 12px 0 4px; font-size: 1.1rem; }
+.door-label { font-size: 0.8rem; color: var(--grey); font-weight: 500; margin-bottom: 12px; }
+.door-card > p:last-of-type { font-size: 0.88rem; color: var(--charcoal); flex: 1; }
+.door-arrow {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 1.2rem;
+  color: var(--door-color);
+  transition: transform 0.2s;
+}
+.door-card:hover .door-arrow { transform: translateX(6px); }
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.one-health-card {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: var(--green-light);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--green);
+}
+.one-health-card strong { color: var(--forest); }
+.one-health-card p { margin-top: 4px; font-size: 0.9rem; color: var(--grey); }
+
+.pillars-wheel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 48px;
+}
+.pillar-item { text-align: center; width: 120px; }
+.pillar-icon-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid var(--pillar-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  transition: background 0.3s;
+}
+.pillar-item:hover .pillar-icon-ring { background: var(--pillar-color); }
+.pillar-item:hover .pillar-initial { color: var(--white); }
+.pillar-initial {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--pillar-color);
+  transition: color 0.3s;
+}
+.pillar-item h4 { font-size: 0.95rem; margin-bottom: 4px; }
+.pillar-tagline { font-size: 0.8rem; color: var(--grey); }
+
+.commitment-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--grey-line);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.commitment-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(31, 61, 43, 0.08);
+}
+.commitment-card img { width: 100%; height: 220px; object-fit: cover; }
+.commitment-body { padding: 24px; }
+.commitment-body h3 { margin-bottom: 8px; }
+
+.kk-teaser {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.kk-image img { border-radius: var(--radius); width: 100%; }
+.kk-body h2 { margin: 8px 0 16px; }
+.kk-stats {
+  display: flex;
+  gap: 32px;
+  margin: 28px 0;
+}
+.kk-stats div { text-align: center; }
+.kk-stats strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--green);
+}
+.kk-stats span { font-size: 0.8rem; color: var(--grey); }
+
+@media (max-width: 900px) {
+  .doors-grid { grid-template-columns: repeat(2, 1fr); }
+  .philosophy-grid { grid-template-columns: 1fr; gap: 32px; }
+  .kk-teaser { grid-template-columns: 1fr; }
+  .kk-image { order: -1; }
+  .commitment-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hero { min-height: 80vh; }
+  .hero-card { padding: 28px 24px; }
+  .doors-grid { grid-template-columns: 1fr; }
+  .kk-stats { flex-direction: column; gap: 16px; }
+}
