@@ -27,7 +27,7 @@ export default function UzimaFarmShops() {
       {/* Hero */}
       <section className="uzima-hero">
         <div className="uzima-hero-bg">
-          <img src="/photos/market-800.webp" alt="Fresh produce at market" loading="eager" />
+          <img src="/farmshop/farmshop-1.avif" alt="Uzima Farm Shop produce" loading="eager" />
           <div className="uzima-hero-overlay" />
         </div>
         <div className="uzima-hero-content wrap">
@@ -122,7 +122,7 @@ export default function UzimaFarmShops() {
         <ScrollReveal>
           <div className="uzima-impact-split">
             <div className="uzima-impact-img">
-              <img src="/photos/species-800.webp" alt="Regenerative farming at TereBra" loading="lazy" />
+              <img src="/farmshop/farmshop-2.jpg" alt="Fresh produce from TereBra farms" loading="lazy" />
             </div>
             <div className="uzima-impact-body">
               <p className="section-label">Beyond retail</p>
