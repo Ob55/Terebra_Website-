@@ -11,30 +11,28 @@ const pillars = [
     title: 'Forest Hikes',
     desc: 'Guided walks through restored indigenous forest. Learn about native trees, medicinal plants and ecosystem recovery while immersing yourself in nature.',
     img: '/wellness/hike-1.jpeg',
-    gallery: ['/wellness/hike-2.jpg', '/wellness/hike-3.jpeg', '/wellness/hike-4.jpeg'],
   },
   {
     key: 'yoga',
     title: 'Yoga & Movement',
     desc: 'Sunrise sessions surrounded by ancient trees. From gentle beginner flows to forest bathing with breathwork, find your practice in nature.',
     img: '/wellness/yoga-1.webp',
-    gallery: ['/wellness/yoga-2.jpg', '/wellness/yoga-3.avif'],
   },
   {
     key: 'breathwork',
-    title: 'Breathwork',
-    desc: 'Guided breathing practices in the forest canopy. Calm the nervous system, sharpen focus and reconnect with your body through intentional breath.',
+    title: 'Forest Breathwork',
+    desc: 'Guided breathing practices under the forest canopy. Calm the nervous system, sharpen focus and reconnect with your body through intentional breath.',
     img: '/wellness/breath-1.webp',
-    gallery: ['/wellness/breath-2.webp', '/wellness/breath-3.jpg'],
   },
   {
     key: 'workshop',
     title: 'Workshops & Retreats',
     desc: 'Herbal tea blending masterclasses, mindfulness intensives and multi-day wellness retreats combining movement, nature and farm-to-table meals.',
     img: '/wellness/workshop-1.jpg',
-    gallery: ['/wellness/workshop-2.webp', '/wellness/workshop-3.jpeg'],
   },
 ]
+
+const whatsappUrl = `https://wa.me/${(import.meta.env.VITE_WHATSAPP || '+254726535597').replace(/[^0-9]/g, '')}`
 
 export default function Wellness() {
   const [typeFilter, setTypeFilter] = useState('')
@@ -48,7 +46,7 @@ export default function Wellness() {
 
   return (
     <>
-      <SEO title="TereBra Wellness" path="/explore/wellness" description="Forest hikes, yoga, breathwork, workshops and wellness retreats in regenerated landscapes across Kenya." />
+      <SEO title="TereBra Wellness" path="/explore/wellness" description="Forest hikes, yoga, breathwork, workshops and wellness retreats in regenerated landscapes across Kenya. Coming soon." />
 
       {/* Hero */}
       <section className="well-hero">
@@ -61,9 +59,13 @@ export default function Wellness() {
             <span className="tag" style={{ background: 'rgba(255,255,255,0.15)', color: 'var(--white)', backdropFilter: 'blur(4px)' }}>Door 4</span>
             <h1>TereBra Wellness</h1>
             <p>Reconnect with nature through forest hikes, yoga, breathwork, workshops and immersive retreats in regenerated landscapes.</p>
-            <div style={{ display: 'flex', gap: '12px', marginTop: '28px', flexWrap: 'wrap' }}>
-              <a href="#activities" className="btn btn-green">View upcoming activities</a>
-              <a href={`https://wa.me/${(import.meta.env.VITE_WHATSAPP || '+254726535597').replace(/[^0-9]/g, '')}?text=I'm%20interested%20in%20TereBra%20Wellness`} className="btn well-btn-outline" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+            <div className="well-hero-badge">
+              <span className="well-badge-dot" />
+              <span>Coming soon</span>
+            </div>
+            <div style={{ display: 'flex', gap: '12px', marginTop: '20px', flexWrap: 'wrap' }}>
+              <a href={`${whatsappUrl}?text=I'm%20interested%20in%20TereBra%20Wellness%20activities`} className="btn btn-green" target="_blank" rel="noopener noreferrer">Register interest</a>
+              <a href="#activities" className="btn well-btn-outline">View activities</a>
             </div>
           </ScrollReveal>
         </div>
@@ -83,16 +85,20 @@ export default function Wellness() {
               <div className={`well-pillar ${i % 2 === 1 ? 'well-pillar-reverse' : ''}`}>
                 <div className="well-pillar-imgs">
                   <img src={pillar.img} alt={pillar.title} className="well-pillar-main" loading="lazy" />
-                  <div className="well-pillar-thumbs">
-                    {pillar.gallery.map((g) => (
-                      <img key={g} src={g} alt="" className="well-pillar-thumb" loading="lazy" />
-                    ))}
-                  </div>
                 </div>
                 <div className="well-pillar-body">
+                  <span className="tag tag-green" style={{ marginBottom: '12px' }}>Coming soon</span>
                   <h3>{pillar.title}</h3>
                   <p>{pillar.desc}</p>
-                  <a href="#activities" className="btn btn-outline btn-sm" style={{ marginTop: '16px' }}>See activities</a>
+                  <a
+                    href={`${whatsappUrl}?text=I'm%20interested%20in%20${encodeURIComponent(pillar.title)}`}
+                    className="btn btn-green btn-sm"
+                    style={{ marginTop: '20px' }}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Register interest
+                  </a>
                 </div>
               </div>
             </ScrollReveal>
@@ -106,8 +112,8 @@ export default function Wellness() {
           <div className="dark-band">
             <div className="well-stats">
               {[
-                { num: '4', label: 'activity types' },
-                { num: '6+', label: 'upcoming events' },
+                { num: '5', label: 'activity types' },
+                { num: '6', label: 'planned experiences' },
                 { num: '2', label: 'locations' },
                 { num: '100%', label: 'in nature' },
               ].map((s) => (
@@ -121,11 +127,11 @@ export default function Wellness() {
         </ScrollReveal>
       </section>
 
-      {/* Activities Calendar */}
+      {/* Activities */}
       <section className="wrap" id="activities">
         <ScrollReveal>
-          <p className="section-label">What is coming up</p>
-          <h2>Upcoming activities</h2>
+          <p className="section-label">Planned experiences</p>
+          <h2>Activities</h2>
           <div className="well-filters">
             <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} className="well-select">
               <option value="">All types</option>
@@ -151,29 +157,17 @@ export default function Wellness() {
         )}
       </section>
 
-      {/* Image Mosaic */}
-      <section className="wrap">
-        <ScrollReveal>
-          <div className="well-mosaic">
-            <img src="/wellness/yoga-2.jpg" alt="Yoga in nature" className="well-mosaic-lg" loading="lazy" />
-            <img src="/wellness/breath-2.webp" alt="Breathwork session" className="well-mosaic-sm" loading="lazy" />
-            <img src="/wellness/workshop-2.webp" alt="Wellness workshop" className="well-mosaic-sm" loading="lazy" />
-            <img src="/wellness/hike-3.jpeg" alt="Forest trail" className="well-mosaic-sm" loading="lazy" />
-          </div>
-        </ScrollReveal>
-      </section>
-
       {/* CTA */}
       <section className="well-cta-section">
         <div className="wrap">
           <ScrollReveal>
             <div className="well-cta">
               <div className="well-cta-body">
-                <h2>Join the wellness community</h2>
-                <p>Get early access to events, special rates and seasonal retreats. Connect with a community rooted in nature, movement and restoration.</p>
+                <h2>Be the first to experience it</h2>
+                <p>TereBra Wellness is coming. Register your interest to get early access, priority booking and community rates when we launch.</p>
                 <div style={{ display: 'flex', gap: '12px', marginTop: '24px', flexWrap: 'wrap' }}>
-                  <a href={`https://wa.me/${(import.meta.env.VITE_WHATSAPP || '+254726535597').replace(/[^0-9]/g, '')}?text=I'd%20like%20to%20join%20the%20TereBra%20Wellness%20community`} className="btn btn-green" target="_blank" rel="noopener noreferrer">
-                    Join via WhatsApp
+                  <a href={`${whatsappUrl}?text=I'd%20like%20to%20register%20my%20interest%20in%20TereBra%20Wellness`} className="btn btn-green" target="_blank" rel="noopener noreferrer">
+                    Register interest
                   </a>
                   <Link to="/contact" className="btn btn-outline">Get in touch</Link>
                 </div>
@@ -190,45 +184,29 @@ export default function Wellness() {
 }
 
 function ActivityCard({ activity }) {
-  const [expanded, setExpanded] = useState(false)
-  const dateStr = new Date(activity.date).toLocaleDateString('en-KE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
-
-  const typeImages = {
-    Hike: '/wellness/hike-4.jpeg',
-    Yoga: '/wellness/yoga-3.avif',
-    Workshop: '/wellness/workshop-3.jpeg',
-    Retreat: '/wellness/breath-3.jpg',
-  }
-
   return (
-    <div className="well-activity-card" onClick={() => setExpanded(!expanded)}>
+    <div className="well-activity-card">
       <div className="well-activity-img">
-        <img src={typeImages[activity.type] || typeImages.Hike} alt={activity.title} loading="lazy" />
+        <img src={activity.img} alt={activity.title} loading="lazy" />
         <span className="well-activity-type">{activity.type}</span>
+        <span className="well-activity-soon">Coming soon</span>
       </div>
       <div className="well-activity-body">
         <h3>{activity.title}</h3>
-        <p className="well-activity-meta">{dateStr}</p>
         <p className="well-activity-meta">{activity.time} &middot; {activity.location}</p>
+        <p className="well-activity-desc">{activity.description}</p>
         <div className="well-activity-footer">
           <span className="well-activity-level">{activity.level}</span>
-          <strong className="well-activity-price">KES {activity.price.toLocaleString()}</strong>
+          <span className="well-activity-price">TBD</span>
         </div>
-        {expanded && (
-          <div className="well-activity-expanded">
-            <p>{activity.description}</p>
-            <p className="well-activity-capacity">Capacity: {activity.capacity} people</p>
-            <a
-              href={`https://wa.me/${(import.meta.env.VITE_WHATSAPP || '+254726535597').replace(/[^0-9]/g, '')}?text=I'd%20like%20to%20register%20for%20${encodeURIComponent(activity.title)}%20on%20${activity.date}`}
-              className="btn btn-green btn-sm"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
-            >
-              Register via WhatsApp
-            </a>
-          </div>
-        )}
+        <a
+          href={`${whatsappUrl}?text=I'd%20like%20to%20register%20my%20interest%20in%20${encodeURIComponent(activity.title)}`}
+          className="btn btn-green btn-sm well-activity-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Register interest
+        </a>
       </div>
     </div>
   )

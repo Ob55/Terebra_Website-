@@ -58,6 +58,33 @@
   transform: translateY(-2px);
 }
 
+/* Hero Coming Soon Badge */
+.well-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(200, 162, 74, 0.4);
+  border-radius: 999px;
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.well-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: well-pulse 2s ease-in-out infinite;
+}
+@keyframes well-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.3); }
+}
+
 /* Four Pillars */
 .well-pillars {
   margin-top: 48px;
@@ -90,22 +117,6 @@
   object-fit: cover;
   border-radius: var(--radius);
 }
-.well-pillar-thumbs {
-  display: flex;
-  gap: 12px;
-}
-.well-pillar-thumb {
-  flex: 1;
-  height: 100px;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  opacity: 0.85;
-  transition: opacity 0.3s;
-}
-.well-pillar-thumb:hover {
-  opacity: 1;
-}
-
 .well-pillar-body h3 {
   font-size: 1.5rem;
   margin-bottom: 12px;
@@ -209,6 +220,19 @@
   text-transform: uppercase;
   border-radius: 999px;
 }
+.well-activity-soon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 12px;
+  background: rgba(200, 162, 74, 0.9);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
 
 .well-activity-body {
   padding: 20px;
@@ -240,45 +264,23 @@
   font-weight: 500;
 }
 .well-activity-price {
-  color: var(--forest);
-  font-size: 1rem;
-}
-
-.well-activity-expanded {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--grey-line);
-}
-.well-activity-expanded p {
   color: var(--grey);
   font-size: 0.9rem;
-  line-height: 1.6;
+  font-weight: 600;
+  font-style: italic;
 }
-.well-activity-capacity {
-  font-size: 0.82rem;
+
+.well-activity-desc {
+  font-size: 0.85rem;
+  color: var(--grey);
+  line-height: 1.55;
   margin-top: 8px;
 }
 
-/* Mosaic */
-.well-mosaic {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  grid-template-rows: auto auto;
-  gap: 12px;
-  margin-top: 24px;
-}
-.well-mosaic img {
+.well-activity-cta {
+  margin-top: 16px;
   width: 100%;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-}
-.well-mosaic-lg {
-  grid-row: 1 / 3;
-  height: 100%;
-  min-height: 360px;
-}
-.well-mosaic-sm {
-  height: 170px;
+  justify-content: center;
 }
 
 /* CTA */
@@ -313,16 +315,10 @@
   .well-activity-grid { grid-template-columns: repeat(2, 1fr); }
   .well-stats { grid-template-columns: repeat(2, 1fr); }
   .well-cta { grid-template-columns: 1fr; }
-  .well-mosaic { grid-template-columns: 1fr 1fr; }
-  .well-mosaic-lg { grid-row: auto; min-height: 240px; }
 }
 
 @media (max-width: 600px) {
   .well-activity-grid { grid-template-columns: 1fr; }
   .well-hero { min-height: 420px; }
   .well-pillar-main { height: 240px; }
-  .well-pillar-thumb { height: 80px; }
-  .well-mosaic { grid-template-columns: 1fr; }
-  .well-mosaic-lg { min-height: 200px; }
-  .well-mosaic-sm { height: 150px; }
 }
