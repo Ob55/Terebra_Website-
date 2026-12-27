@@ -153,33 +153,24 @@ export default function Shop() {
               </div>
               <Link to="/explore/botanicals" className="btn btn-outline btn-sm">Learn more</Link>
             </div>
-            {loading ? (
-              <p className="shop-loading">Loading catalogue...</p>
-            ) : !shopOpen ? (
-              <div className="dark-band text-center">
-                <h2>Shop opening soon</h2>
-                <p className="shop-soon-text">Our herbal teas are being prepared for sale. Check back soon or WhatsApp us for updates.</p>
-              </div>
-            ) : (
-              <div className="grid g3">
-                {teas.map((tea) => (
-                  <div key={tea.slug} className="card shop-product">
-                    <img src={tea.image} alt={tea.name} loading="lazy" />
-                    <h3>{tea.name}</h3>
-                    <p className="tea-meaning">{tea.meaning}</p>
-                    <p className="tea-desc">{tea.description}</p>
-                    <div className="product-footer">
-                      <strong>KES {(getPrice(tea.slug) ?? tea.price).toLocaleString()}</strong>
-                      {inStock(tea.slug) ? (
-                        <button className="btn btn-green btn-sm" onClick={() => addItem(tea.slug)}>Add to cart</button>
-                      ) : (
-                        <span className="tag tag-grey">Out of stock</span>
-                      )}
-                    </div>
+            <div className="grid g3">
+              {teas.map((tea) => (
+                <div key={tea.slug} className="card shop-product">
+                  <img src={tea.image} alt={tea.name} loading="lazy" />
+                  <h3>{tea.name}</h3>
+                  <p className="tea-meaning">{tea.meaning}</p>
+                  <p className="tea-desc">{tea.description}</p>
+                  <div className="product-footer">
+                    <strong>KES {(getPrice(tea.slug) ?? tea.price).toLocaleString()}</strong>
+                    {shopOpen && inStock(tea.slug) ? (
+                      <button className="btn btn-green btn-sm" onClick={() => addItem(tea.slug)}>Add to cart</button>
+                    ) : (
+                      <button className="btn btn-outline btn-sm" onClick={() => addItem(tea.slug)}>Add to cart</button>
+                    )}
                   </div>
+                </div>
                 ))}
-              </div>
-            )}
+            </div>
             <div className="health-notice shop-health-notice">
               <strong>Health notice:</strong> These herbal teas are traditional wellness products. They are not intended to diagnose, treat, cure or prevent any disease.
             </div>
