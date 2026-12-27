@@ -6,7 +6,7 @@ export const teas = [
     weight: '60 g',
     price: 4000,
     description: 'A warming blend for joint and muscle support, crafted from indigenous botanicals known for their anti-inflammatory properties.',
-    image: '/teas/imara.png',
+    image: '/teas/imara.webp',
   },
   {
     slug: 'mizani',
@@ -15,7 +15,7 @@ export const teas = [
     weight: '60 g',
     price: 4000,
     description: 'A harmonising blend for metabolic balance, drawing on adaptogens from the East African highlands.',
-    image: '/teas/mizani.png',
+    image: '/teas/mizani.webp',
   },
   {
     slug: 'moto',
@@ -24,7 +24,7 @@ export const teas = [
     weight: '60 g',
     price: 4000,
     description: 'An invigorating blend for natural energy and stamina, without caffeine jitters.',
-    image: '/teas/moto.png',
+    image: '/teas/moto.webp',
   },
   {
     slug: 'shujaa',
@@ -33,7 +33,7 @@ export const teas = [
     weight: '60 g',
     price: 4000,
     description: "A strengthening blend formulated for men's vitality, prostate health and endurance.",
-    image: '/teas/shujaa.png',
+    image: '/teas/shujaa.webp',
   },
   {
     slug: 'amani',
@@ -42,7 +42,7 @@ export const teas = [
     weight: '60 g',
     price: 4000,
     description: 'A soothing blend for cardiovascular wellness and healthy circulation, featuring botanicals used for centuries in traditional remedies.',
-    image: '/teas/amani.png',
+    image: '/teas/amani.webp',
   },
   {
     slug: 'pumzi',
@@ -51,7 +51,7 @@ export const teas = [
     weight: '60 g',
     price: 4000,
     description: 'A refreshing blend for respiratory wellness and immune support, drawing on highland herbs.',
-    image: '/teas/pumzi.png',
+    image: '/teas/pumzi.webp',
   },
   {
     slug: 'safi',
@@ -60,6 +60,6 @@ export const teas = [
     weight: '60 g',
     price: 4000,
     description: 'A cleansing blend for detoxification and digestive health, based on traditional purifying remedies.',
-    image: '/teas/safi.png',
+    image: '/teas/safi.webp',
   },
 ]

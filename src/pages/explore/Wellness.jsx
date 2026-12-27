@@ -28,7 +28,7 @@ const pillars = [
     key: 'workshop',
     title: 'Workshops & Retreats',
     desc: 'Herbal tea blending masterclasses, mindfulness intensives and multi-day wellness retreats combining movement, nature and farm-to-table meals.',
-    img: '/wellness/workshop-1.jpg',
+    img: '/wellness/workshop-1.webp',
   },
 ]
 
@@ -51,12 +51,11 @@ export default function Wellness() {
       {/* Hero */}
       <section className="well-hero">
         <div className="well-hero-bg">
-          <img src="/wellness/hike-2.jpg" alt="Forest hike through restored indigenous landscape" loading="eager" />
+          <img src="/wellness/hike-2.webp" alt="Forest hike through restored indigenous landscape" loading="eager" />
           <div className="well-hero-overlay" />
         </div>
         <div className="well-hero-content wrap">
           <ScrollReveal>
-            <span className="tag" style={{ background: 'rgba(255,255,255,0.15)', color: 'var(--white)', backdropFilter: 'blur(4px)' }}>Door 4</span>
             <h1>TereBra Wellness</h1>
             <p>Reconnect with nature through forest hikes, yoga, breathwork, workshops and immersive retreats in regenerated landscapes.</p>
             <div className="well-hero-badge">

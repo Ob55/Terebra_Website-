@@ -3,13 +3,20 @@ import { site } from '../data/site'
 const BASE = site.erpUrl
 
 async function request(path, opts = {}) {
-  const res = await fetch(`${BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...opts.headers },
-    ...opts,
-  })
-  const data = await res.json()
-  if (!res.ok) throw { status: res.status, ...data }
-  return data
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 5000)
+  try {
+    const res = await fetch(`${BASE}${path}`, {
+      headers: { 'Content-Type': 'application/json', ...opts.headers },
+      signal: controller.signal,
+      ...opts,
+    })
+    const data = await res.json()
+    if (!res.ok) throw { status: res.status, ...data }
+    return data
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 export async function getCatalogue() {
