@@ -7,7 +7,15 @@ import Button from '../components/Button.jsx'
 import BookingForm from '../components/BookingForm.jsx'
 import EventCalendar from '../components/EventCalendar.jsx'
 import LinkCards from '../components/LinkCards.jsx'
+import Photo from '../components/Photo.jsx'
+import { suppliedPhotos } from '../data/suppliedPhotos.js'
 import { bookingLabel, bookingOptions, centres, levels } from '../data/wellness.js'
+
+const paths = [
+  { photo: suppliedPhotos.hike, title: 'Hikes', body: 'Guided walks, from an easy forest morning to a full day at altitude.' },
+  { photo: suppliedPhotos.yoga, title: 'Yoga', body: 'Slow outdoor sessions with stretching, breathing and rest.' },
+  { photo: suppliedPhotos.herbs, title: 'Workshops', body: 'Hands-on sessions about plants, growing and cooking.' },
+]
 
 const appointment = bookingOptions[3]
 
@@ -23,7 +31,7 @@ export default function Wellness() {
     <>
       <Section tone="muted">
         <SectionHeading
-          eyebrow="TereBra Wellness"
+          eyebrow="TereBra Wellness · Coming soon"
           as="h1"
           title="Hikes, yoga and workshops coming up."
           intro="Pick a date, see what the day involves and tell us you are coming. These dates are provisional, and we confirm each one with everyone who has registered."
@@ -33,6 +41,19 @@ export default function Wellness() {
       </Section>
 
       <Section>
+        <SectionHeading title="Three ways to take part" />
+        <ul className="mt-10 grid gap-8 sm:grid-cols-3">
+          {paths.map((p) => (
+            <li key={p.title}>
+              <Photo photo={p.photo} sizes="(min-width: 640px) 33vw, 100vw" />
+              <h3 className="mt-4 text-xl text-ink">{p.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-body">{p.body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section className="!pt-0">
         <SectionHeading title="Which level suits you?" />
         <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
           {levels.map((l) => (

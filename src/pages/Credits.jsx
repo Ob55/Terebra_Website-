@@ -39,7 +39,7 @@ export default function Credits() {
         eyebrow="Credits"
         as="h1"
         title="Photography credits."
-        intro="Except for our own product pictures, the photographs on this site are openly licensed images from Wikimedia Commons, used while TereBra’s own photography is being produced. They are not photographs of TereBra’s work, and are credited here as their licences require."
+        intro="Most photographs on this site are openly licensed images from Wikimedia Commons, used while TereBra’s own photography is being produced. The jar and tea pack pictures are our own. The farm shop, hiking, yoga and dried herb pictures were supplied to us separately and are illustrations. None of these are photographs of TereBra’s work. The Wikimedia images are credited here as their licences require."
       />
 
       <h2 className="mt-14 text-2xl">Hero photographs</h2>

@@ -100,7 +100,7 @@
       ]
     },
     {
-      "source": "/products/(.*)",
+      "source": "/(products|supplied)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
