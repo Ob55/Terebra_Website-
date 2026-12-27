@@ -4,7 +4,7 @@ export const pillars = [
     name: 'Restore',
     tagline: 'Heal the land',
     description: 'Degraded landscapes become productive through soil rehabilitation, water harvesting and indigenous planting.',
-    image: '/pillars/restore-800.webp',
+    image: null,
     color: '#1F3D2B',
   },
   {
@@ -12,7 +12,7 @@ export const pillars = [
     name: 'Grow',
     tagline: 'Cultivate with purpose',
     description: 'Regenerative agriculture that builds soil health, sequesters carbon and produces nutritious food.',
-    image: '/pillars/grow-800.webp',
+    image: null,
     color: '#7AC943',
   },
   {
@@ -20,7 +20,7 @@ export const pillars = [
     name: 'Nourish',
     tagline: 'Feed body and soul',
     description: 'Farm-to-table produce and herbal teas grounded in indigenous nutritional science.',
-    image: '/pillars/nourish-800.webp',
+    image: null,
     color: '#C8A24A',
   },
   {
@@ -28,7 +28,7 @@ export const pillars = [
     name: 'Renew',
     tagline: 'Revitalise through nature',
     description: 'Wellness experiences, forest therapy and mindful movement in regenerated landscapes.',
-    image: '/pillars/renew-800.webp',
+    image: null,
     color: '#8B4A2B',
   },
   {
@@ -36,7 +36,7 @@ export const pillars = [
     name: 'Discover',
     tagline: 'Learn from the land',
     description: 'Courses, workshops and indigenous knowledge programmes that transform understanding into action.',
-    image: '/pillars/discover-800.webp',
+    image: null,
     color: '#2B2B2B',
   },
   {
@@ -44,7 +44,7 @@ export const pillars = [
     name: 'Preserve',
     tagline: 'Protect what matters',
     description: 'Biodiversity conservation, seed banking and the protection of indigenous botanical knowledge.',
-    image: '/pillars/preserve-800.webp',
+    image: null,
     color: '#1F3D2B',
   },
   {
@@ -52,7 +52,7 @@ export const pillars = [
     name: 'Empower',
     tagline: 'Build community resilience',
     description: 'Outgrower networks, skills transfer and economic opportunity rooted in regenerative practice.',
-    image: '/pillars/empower-800.webp',
+    image: null,
     color: '#7AC943',
   },
 ]

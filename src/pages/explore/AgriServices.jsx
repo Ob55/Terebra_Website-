@@ -41,7 +41,6 @@ export default function AgriServices() {
         </div>
         <div className="agri-hero-content wrap">
           <ScrollReveal>
-            <span className="tag tag-green">Door 1</span>
             <h1>AgriServices</h1>
             <p>Institutional-grade agriculture, delivered in Kenya. From land strategy and soil restoration to farm management and post-harvest logistics, we bring 40 years of expertise to every engagement.</p>
             <div style={{ display: 'flex', gap: '12px', marginTop: '28px', flexWrap: 'wrap' }}>
@@ -120,7 +119,7 @@ export default function AgriServices() {
         <ScrollReveal>
           <div className="agri-split">
             <div className="agri-split-img">
-              <img src="/photos/restored-800.webp" alt="Restored agricultural land in Kenya" loading="lazy" />
+              <img src="/photos/kk-forest-800.webp" alt="Fresh produce sorted for distribution at a TereBra operation" loading="lazy" />
             </div>
             <div className="agri-split-body">
               <p className="section-label">Proven track record</p>

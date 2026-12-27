@@ -3,6 +3,7 @@ import SEO from '../../components/SEO'
 import ScrollReveal from '../../components/ScrollReveal'
 import { teas } from '../../data/teas'
 import { useCart } from '../../shop/cart'
+import './Botanicals.css'
 
 export default function Botanicals() {
   const { addItem } = useCart()
@@ -13,38 +14,39 @@ export default function Botanicals() {
 
       <section className="wrap">
         <ScrollReveal>
-          <span className="tag tag-soil">Door 3</span>
-          <h1 style={{ marginTop: '12px' }}>TereBra Botanicals</h1>
+          <h1>TereBra Botanicals</h1>
           <p className="section-intro">The Uzima Collection: seven herbal teas, each crafted from indigenous East African botanicals studied by Dr Jack Githae over 56 years. Rooted in science. Grounded in tradition.</p>
         </ScrollReveal>
       </section>
 
       <section className="wrap">
         <ScrollReveal>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '48px', alignItems: 'center' }}>
+          <div className="bot-intro">
             <div>
-              <img src="/products/jars-800.webp" alt="Uzima Collection jars" loading="lazy" style={{ borderRadius: 'var(--radius)', width: '100%' }} />
+              <div className="bot-hero-card">
+                <span className="bot-hero-title">Seven Teas.<br/>One Tradition.</span>
+              </div>
             </div>
             <div>
               <h2>The Uzima Collection</h2>
-              <p style={{ marginTop: '16px' }}>Each tea in the Uzima Collection addresses a specific dimension of wellbeing. The blends draw on Dr Githae&rsquo;s catalogue of over 400 documented plant species, combining traditional knowledge with modern preparation methods.</p>
-              <p style={{ marginTop: '16px' }}>All teas are hand-blended in small batches, sun-dried and packed at source. 60 g per pack. KES 4,000.</p>
+              <p className="bot-body-text">Each tea in the Uzima Collection addresses a specific dimension of wellbeing. The blends draw on Dr Githae&rsquo;s catalogue of over 400 documented plant species, combining traditional knowledge with modern preparation methods.</p>
+              <p className="bot-body-text">All teas are hand-blended in small batches, sun-dried and packed at source. 60 g per pack. KES 4,000.</p>
             </div>
           </div>
         </ScrollReveal>
       </section>
 
       <section className="wrap">
-        <div className="grid g3" style={{ marginTop: '24px' }}>
+        <div className="grid g3 bot-tea-grid">
           {teas.map((tea, i) => (
             <ScrollReveal key={tea.slug} delay={i * 60}>
               <div className="card">
-                <img src={tea.image} alt={tea.name} loading="lazy" style={{ borderRadius: 'var(--radius-sm)', width: '100%', height: '200px', objectFit: 'cover', marginBottom: '16px' }} />
+                <img src={tea.image} alt={tea.name} loading="lazy" className="bot-tea-img" />
                 <h3>{tea.name}</h3>
-                <p style={{ fontSize: '0.8rem', color: 'var(--gold)', fontStyle: 'italic', marginBottom: '8px' }}>{tea.meaning}</p>
-                <p style={{ color: 'var(--grey)', fontSize: '0.9rem', marginBottom: '16px' }}>{tea.description}</p>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <strong style={{ color: 'var(--forest)' }}>KES {tea.price.toLocaleString()}</strong>
+                <p className="bot-tea-meaning">{tea.meaning}</p>
+                <p className="bot-tea-desc">{tea.description}</p>
+                <div className="bot-tea-footer">
+                  <strong className="bot-tea-price">KES {tea.price.toLocaleString()}</strong>
                   <button className="btn btn-green btn-sm" onClick={() => addItem(tea.slug)}>Add to cart</button>
                 </div>
               </div>
@@ -63,7 +65,7 @@ export default function Botanicals() {
 
       <section className="wrap text-center">
         <ScrollReveal>
-          <Link to="/about/knowledge-keepers" className="btn btn-forest">Meet the Knowledge Keepers</Link>
+          <Link to="/about" className="btn btn-forest">Learn About TereBra</Link>
         </ScrollReveal>
       </section>
     </>

@@ -5,6 +5,7 @@ export const courses = [
     description: 'Soil health, composting, water harvesting, cover crops and no-till systems for tropical smallholder contexts.',
     duration: '8 weeks',
     level: 'Beginner',
+    img: '/pillars/grow-800.webp',
   },
   {
     key: 'herbal-science',
@@ -12,6 +13,7 @@ export const courses = [
     description: 'Botany, traditional uses, preparation methods and safety of East African medicinal plants.',
     duration: '6 weeks',
     level: 'Beginner',
+    img: '/pillars/nourish-800.webp',
   },
   {
     key: 'nutrition',
@@ -19,6 +21,7 @@ export const courses = [
     description: 'Nutritional science of traditional African crops, meal planning and food as medicine.',
     duration: '6 weeks',
     level: 'Beginner',
+    img: '/photos/market-800.webp',
   },
   {
     key: 'land-restoration',
@@ -26,6 +29,7 @@ export const courses = [
     description: 'Degraded-land assessment, restoration planning, species selection and monitoring techniques.',
     duration: '10 weeks',
     level: 'Intermediate',
+    img: '/pillars/restore-800.webp',
   },
   {
     key: 'sustainable-living',
@@ -33,6 +37,7 @@ export const courses = [
     description: 'Integrating renewable energy, water management, waste cycling and regenerative food production at the household level.',
     duration: '8 weeks',
     level: 'Beginner',
+    img: '/pillars/renew-800.webp',
   },
   {
     key: 'wellness-practice',
@@ -40,5 +45,6 @@ export const courses = [
     description: 'Designing and leading nature-based wellness experiences, forest therapy and mindfulness programmes.',
     duration: '12 weeks',
     level: 'Intermediate',
+    img: '/wellness/workshop-3.jpeg',
   },
 ]
