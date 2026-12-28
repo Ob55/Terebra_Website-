@@ -3,7 +3,7 @@ import Button from './Button.jsx'
 import ConsentCheckbox from './ConsentCheckbox.jsx'
 import { Honeypot, FormStatus } from './FormBits.jsx'
 import { useFormSubmit } from '../hooks/useFormSubmit.js'
-import { bookingLabel, bookingOptions, events } from '../data/wellness.js'
+import { activities, bookingOptions } from '../data/wellness.js'
 
 // The ERP keeps a fixed list of fields, so the date and group size travel in the message.
 const prepare = ({ date, people, message, ...rest }) => ({
@@ -13,7 +13,7 @@ const prepare = ({ date, people, message, ...rest }) => ({
 
 /** Booking request for /wellness. Staff confirm each one; nothing is reserved automatically. */
 export default function BookingForm({ choice, onChoice }) {
-  const listed = events.some((e) => bookingLabel(e) === choice) // a listed activity already has its date
+  const listed = activities.some((a) => a.title === choice) // we set the date of a listed activity
   const { status, errors, formError, handleSubmit } = useFormSubmit({
     required: ['name', 'email', 'phone', ...(listed ? [] : ['date']), 'consent'],
     prepare,
@@ -23,8 +23,8 @@ export default function BookingForm({ choice, onChoice }) {
       <Honeypot />
       <input type="hidden" name="enquiry_type" value="wellness booking" />
       <Field as="select" name="service" label="What would you like to join or book?" value={choice} onChange={(e) => onChoice(e.target.value)}>
-        <optgroup label="Coming up">
-          {events.map((e) => <option key={e.id}>{bookingLabel(e)}</option>)}
+        <optgroup label="Planned">
+          {activities.map((a) => <option key={a.id}>{a.title}</option>)}
         </optgroup>
         <optgroup label="Arranged for you">
           {bookingOptions.map((o) => <option key={o}>{o}</option>)}

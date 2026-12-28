@@ -1,61 +1,71 @@
-import WellnessThread from '../components/WellnessThread.jsx'
-import Section from '../components/Section.jsx'
-import SectionHeading from '../components/SectionHeading.jsx'
+import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
-import Button from '../components/Button.jsx'
-import LinkCards from '../components/LinkCards.jsx'
 import ShuleChat from '../components/ShuleChat.jsx'
-import { courses, subjects } from '../data/courses.js'
+import { freeCourses, subjects } from '../data/courses.js'
+import { pillarPhotos } from '../data/pillarPhotos.js'
 
 export default function Shule() {
   return (
-    <>
-      <Section>
-        <SectionHeading
-          eyebrow="TereBra Shule"
-          as="h1"
-          title="Learn from the land, and from the people who know it."
-          intro="Shule is Swahili for school. It is where we will teach what we know about land, farming and African indigenous plants."
-          aside={<Button to="/contact?type=courses" size="lg">Tell me when courses open</Button>}
-        />
-      </Section>
+    <div className="v3">
+      <section className="wrap page-top">
+        <h1>TereBra Shule</h1>
+        <p className="section-intro" style={{ margin: '20px 0 28px' }}>Shule is Swahili for school. It is where we will teach what we know about land, farming and African indigenous plants.</p>
+        <Link to="/contact?type=courses" className="btn btn-green">Tell me when courses open</Link>
+      </section>
 
-      <Section tone="muted">
-        {courses.length ? (
-          <>
-            <SectionHeading title="Courses" />
-            <LinkCards
-              className="mt-10"
-              items={courses.map((c) => ({
-                title: c.title,
-                body: `${c.body} ${c.format}, ${c.length}. Starts ${c.starts}. ${c.price}.`,
-                to: '/contact?type=courses',
-                action: 'Ask for a place',
-              }))}
-            />
-          </>
-        ) : (
-          <>
-            <SectionHeading title="What we plan to teach" intro="Our first courses are being prepared. Tell us which subject you want and we will let you know when it opens." />
-            <LinkCards items={subjects} className="mt-10" />
-          </>
-        )}
-      </Section>
+      <section className="wrap">
+        <Reveal>
+          <p className="section-label">Start learning now</p>
+          <h2>Free courses you can start today</h2>
+          <p className="section-intro" style={{ margin: '12px 0 32px' }}>From other organisations. TereBra does not run them and is not connected to them.</p>
+        </Reveal>
+        <div className="shule-free-grid">
+          {freeCourses.map((c, i) => (
+            <Reveal key={c.url} delay={(i % 3) * 60}>
+              <a href={c.url} target="_blank" rel="noopener noreferrer" className="shule-free-card">
+                <span className="shule-topic-tag">{c.topic}</span>
+                <h3>{c.title}</h3>
+                <p className="shule-provider">{c.provider}</p>
+                <p className="shule-detail">{c.detail}</p>
+                <span className="shule-link-arrow">Open the course &rarr;</span>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+        <div className="shule-safety-note">
+          <strong>Safety note:</strong> breathing exercises are not suitable for everyone. If you have a heart, lung or neurological condition, or are pregnant, speak to a doctor first.
+        </div>
+      </section>
 
-      <Section>
-        <div className="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <Reveal>
-            <h2 className="text-3xl sm:text-4xl">Ask the Shule assistant</h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-body">
-              Put your question in English or Swahili. For anything about your own land, a visit from our
-              team will tell you more.
-            </p>
-            <Button to="/consultation" variant="outline" className="mt-6">Book a consultation</Button>
-          </Reveal>
+      <section className="wrap">
+        <Reveal>
+          <p className="section-label">Coming from TereBra</p>
+          <h2>What we plan to teach</h2>
+        </Reveal>
+        <div className="shule-course-grid" style={{ marginTop: 32 }}>
+          {subjects.map((s, i) => (
+            <Reveal key={s.title} delay={(i % 2) * 60}>
+              <div className="shule-course-card">
+                <div className="shule-course-img">
+                  <img src={`${pillarPhotos[s.photo].base}-800.webp`} alt={pillarPhotos[s.photo].alt} loading="lazy" />
+                  <div className="shule-course-badge">Coming soon</div>
+                </div>
+                <div className="shule-course-body"><h3>{s.title}</h3><p>{s.body}</p></div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap">
+        <div className="bot-intro" style={{ alignItems: 'start' }}>
+          <div>
+            <h2>Ask the Shule assistant</h2>
+            <p style={{ marginTop: 16 }}>Put your question in English or Swahili. For anything about your own land, a visit from our team will tell you more.</p>
+          </div>
           <ShuleChat />
         </div>
-      </Section>
-      <WellnessThread current="/shule" />
-    </>
+      </section>
+    </div>
   )
 }

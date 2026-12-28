@@ -25,3 +25,8 @@ keeps a fixed list of fields, so the date and group size are sent inside the mes
 5. Ask it a health question, a price question and a Swahili question, and check the answers.
 
 `npm run dev` does not run `api/`. Use `vercel dev`. `SHULE_CHAT_MODEL` changes the model.
+
+## Since the v3 design (28 December 2026)
+
+`/wellness` lists `activities` from `src/data/wellness.js`, without dates. The dated `events` and
+`EventCalendar.jsx` are kept but not shown, until the dates are agreed.

@@ -18,7 +18,7 @@ export default function Layout() {
       <ScrollToTop />
       <Navbar />
       {/* `key` restarts the entrance animation on every route change */}
-      <main key={pathname} className={`flex-1 ${pathname === landedOn ? '' : 'page-enter'}`}>
+      <main key={pathname} className={`flex-1 pt-[var(--nav-h)] ${pathname === landedOn ? '' : 'page-enter'}`}>
         <Outlet />
       </main>
       <Footer />
