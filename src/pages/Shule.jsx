@@ -41,6 +41,7 @@ export default function Shule() {
         <Reveal>
           <p className="section-label">Coming from TereBra</p>
           <h2>Proposed courses</h2>
+          <p className="section-intro" style={{ margin: '12px 0 0' }}>We are developing our curriculum. These are the subjects we plan to offer first.</p>
         </Reveal>
         <div className="shule-course-grid" style={{ marginTop: 32 }}>
           {proposed.map((s, i) => (
@@ -65,6 +66,14 @@ export default function Shule() {
           </div>
           <ShuleChat />
         </div>
+      </section>
+
+      <section className="wrap">
+        <Reveal className="dark-band text-center">
+          <h2>More courses and explainer videos to follow</h2>
+          <p style={{ maxWidth: 520, margin: '16px auto 24px' }}>TereBra Shule is growing. Register your interest and we will tell you when something new opens.</p>
+          <Link to="/contact?type=courses" className="btn btn-green">Tell me when courses open</Link>
+        </Reveal>
       </section>
     </div>
   )

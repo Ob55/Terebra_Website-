@@ -13,6 +13,11 @@ const paths = [
 
 const types = [...new Set(activities.map((a) => a.type))]
 const levels = [...new Set(activities.map((a) => a.level))]
+const stats = [
+  { value: types.length, label: 'types of activity' },
+  { value: activities.length, label: 'planned experiences' },
+  { value: new Set(activities.map((a) => a.place)).size, label: 'locations' },
+]
 
 export default function Wellness() {
   const [type, setType] = useState('')
@@ -66,6 +71,12 @@ export default function Wellness() {
               </Reveal>
             ))}
           </div>
+        </section>
+
+        <section className="wrap">
+          <Reveal className="dark-band well-stats">
+            {stats.map((s) => <div key={s.label} className="well-stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
+          </Reveal>
         </section>
 
         <section className="wrap" id="activities">

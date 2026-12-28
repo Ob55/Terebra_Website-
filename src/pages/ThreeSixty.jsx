@@ -1,92 +1,43 @@
 import { Link } from 'react-router-dom'
-import Section from '../components/Section.jsx'
-import Container from '../components/Container.jsx'
-import SectionHeading from '../components/SectionHeading.jsx'
-import Reveal from '../components/Reveal.jsx'
-import PillarLoop from '../components/PillarLoop.jsx'
-import CTABand from '../components/CTABand.jsx'
 import Photo from '../components/Photo.jsx'
+import Reveal from '../components/Reveal.jsx'
 import { doors } from '../data/doors.js'
-import { pillars } from '../data/pillars.js'
 import { pillarPhotos } from '../data/pillarPhotos.js'
-
-const doorOf = (p) => doors.find((d) => d.to === p.door)
+import { pillars } from '../data/pillars.js'
 
 export default function ThreeSixty() {
   return (
-    <>
-      <Section>
-        <SectionHeading
-          eyebrow="The 360° approach"
-          as="h1"
-          title="Seven pillars. One continuous cycle of life."
-          intro="Seven pillars form one closed loop, and our five workstreams carry them. AgriServices restores and grows. Uzima Farm Shops nourishes. Botanicals preserves. TereBra Wellness renews. TereBra Shule discovers and empowers."
-        />
-        <PillarLoop className="mt-14" />
-      </Section>
+    <div className="v3">
+      <section className="wrap page-top">
+        <p className="section-label">360° approach</p>
+        <h1>Seven pillars, one circle of care</h1>
+        <p className="section-intro" style={{ margin: '20px 0 0' }}>Every pillar strengthens the others. Restored land grows good food, good food supports wellbeing, and what people learn helps them restore more land.</p>
+      </section>
 
-      {/* Jump bar */}
-      <nav aria-label="Pillars on this page" className="sticky top-16 z-30 border-y border-line bg-surface">
-        <Container>
-          <ul className="-mx-2 flex gap-1 overflow-x-auto py-2 text-sm [scrollbar-width:none]">
-            {pillars.map((p) => (
-              <li key={p.id} className="shrink-0">
-                <a href={`#${p.id}`} className="block rounded-full px-3 py-1.5 font-medium text-ink/80 transition-colors duration-micro hover:bg-muted hover:text-ink">
-                  {p.n}. {p.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </nav>
+      {pillars.map((p, i) => {
+        const door = doors.find((d) => d.to === p.door)
+        return (
+          <section key={p.id} id={p.id} className="wrap" style={{ scrollMarginTop: 72 }}>
+            <Reveal className={`pillar-row${i % 2 ? ' pillar-row-flip' : ''}`}>
+              <Photo photo={pillarPhotos[p.id]} />
+              <div>
+                <span className="tag tag-green">{p.name}</span>
+                <h2 style={{ margin: '14px 0 12px' }}>{p.line}</h2>
+                <p>{p.detail}</p>
+                <Link to={p.door} className="text-link" style={{ display: 'inline-block', marginTop: 16 }}>Go to {door.name}</Link>
+              </div>
+            </Reveal>
+          </section>
+        )
+      })}
 
-      {pillars.map((p, i) => (
-        <section key={p.id} id={p.id} className={`scroll-mt-32 py-16 sm:py-20 ${i % 2 ? 'bg-muted' : 'bg-surface'}`}>
-          <Container>
-            <div className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-20 ${i % 2 ? 'lg:[&>*:first-child]:order-2' : ''}`}>
-              <Reveal variant={i % 2 ? 'right' : 'left'}>
-                <span className="font-display text-sm italic text-brand-800">Pillar {p.n} of 7, carried by {doorOf(p).name}</span>
-                <h2 className="mt-2 text-4xl sm:text-5xl">{p.name}</h2>
-                <p className="mt-4 font-display text-xl leading-snug text-ink">{p.line}</p>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-body">{p.detail}</p>
-                <Link
-                  to={p.door}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-800 underline-offset-4 hover:underline"
-                >
-                  Go to {doorOf(p).name} →
-                </Link>
-                <p className="mt-8 text-xs text-body">
-                  {i < pillars.length - 1 ? (
-                    <>
-                      Feeds into{' '}
-                      <a href={`#${pillars[i + 1].id}`} className="font-semibold text-ink hover:underline">
-                        {pillars[i + 1].name}
-                      </a>
-                    </>
-                  ) : (
-                    <>
-                      Closes the loop, back to{' '}
-                      <a href={`#${pillars[0].id}`} className="font-semibold text-ink hover:underline">
-                        {pillars[0].name}
-                      </a>
-                    </>
-                  )}
-                </p>
-              </Reveal>
-              <Reveal variant={i % 2 ? 'left' : 'right'} delay={80}>
-                <Photo photo={pillarPhotos[p.id]} />
-              </Reveal>
-            </div>
-          </Container>
-        </section>
-      ))}
-
-      <Section>
-        <CTABand
-          title="Every stage is a way to work with us."
-          intro="Restore land, supply plants, fund research or partner on the whole loop."
-        />
-      </Section>
-    </>
+      <section className="wrap">
+        <Reveal className="dark-band text-center">
+          <h2>The cycle never ends</h2>
+          <p style={{ maxWidth: 560, margin: '16px auto 24px' }}>Each pillar feeds the next, and the last leads back to the first.</p>
+          <Link to="/contact?type=partnership" className="btn btn-green">Work with us</Link>
+        </Reveal>
+      </section>
+    </div>
   )
 }

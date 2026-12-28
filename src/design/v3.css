@@ -2279,3 +2279,28 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 @media (max-width: 700px) {
   :where(.v3) .hero-overlay { background: rgba(31, 61, 43, 0.84); }
 }
+/* Inner pages: Contact, Consultation, Consultancy, Land restoration, Our brands, 360, Knowledge Keepers. */
+:where(.v3) .form-split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 32px; align-items: start; }
+:where(.v3) .pillar-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center; }
+:where(.v3) .pillar-row-flip > :first-child { order: 2; }
+:where(.v3) .card-title { font-size: 1.15rem; margin-bottom: 8px; }
+:where(.v3) .card-text { font-size: 0.92rem; color: var(--grey); }
+:where(.v3) .tick-card { display: flex; align-items: center; gap: 16px; padding: 24px; font-weight: 500; }
+:where(.v3) .tick-card span { color: var(--green-text); }
+:where(.v3) .contact-list > div { margin-top: 20px; }
+:where(.v3) .contact-list dt { font-weight: 600; margin-bottom: 4px; }
+:where(.v3) .contact-list dd { margin: 0; }
+:where(.v3) .contact-list dd span { display: block; font-size: 0.85rem; color: var(--grey); }
+:where(.v3) .site-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+:where(.v3) .band-quote { margin-top: 8px; font-family: var(--font-heading); font-size: 1.2rem; font-style: italic; }
+:where(.v3) .keeper-figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+:where(.v3) .keeper-figures .card { padding: 16px; }
+:where(.v3) .keeper-figures strong { display: block; font-family: var(--font-heading); font-size: 1.8rem; color: var(--green-text); }
+:where(.v3) .keeper-figures span { font-size: 0.8rem; color: var(--grey); }
+:where(.v3) .well-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+:where(.v3) .well-stat strong { display: block; font-family: var(--font-heading); font-size: 2.4rem; color: var(--green); }
+:where(.v3) .well-stat span { font-size: 0.88rem; color: rgba(250, 248, 244, 0.8); }
+@media (max-width: 900px) {
+  :where(.v3) .form-split, :where(.v3) .pillar-row { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  :where(.v3) .pillar-row-flip > :first-child { order: 0; }
+}

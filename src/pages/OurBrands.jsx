@@ -1,48 +1,69 @@
-import Section from '../components/Section.jsx'
-import SectionHeading from '../components/SectionHeading.jsx'
+import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
-import BrandCard from '../components/BrandCard.jsx'
-import CTABand from '../components/CTABand.jsx'
 import { brands, knowledgePlatform } from '../data/brands.js'
+import { doors } from '../data/doors.js'
+import { TAGLINE } from '../data/site.js'
+
+const programmes = doors.filter((d) => ['/wellness', '/shule'].includes(d.to))
 
 export default function OurBrands() {
   return (
-    <>
-      <Section>
-        <SectionHeading
-          eyebrow="Our brands"
-          as="h1"
-          title="One enterprise. Three brands. One purpose."
-          intro="TereBra is one umbrella enterprise. Our three brands are complementary parts of one whole, and food and feed formulations, animal wellbeing, research and holistic wellness run across all of them."
-        />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {brands.map((brand, i) => (
-            <Reveal key={brand.id} delay={i * 80}>
-              <BrandCard {...brand} />
+    <div className="v3">
+      <section className="wrap page-top">
+        <p className="section-label">Our brands</p>
+        <h1>One enterprise, five doors</h1>
+        <p className="section-intro" style={{ margin: '20px 0 0' }}>TereBra brings three commercial brands and two programmes together under one name.</p>
+      </section>
+
+      <section className="wrap">
+        <Reveal className="dark-band text-center">
+          <p className="section-label">Master brand</p>
+          <h2>TereBra</h2>
+          <p className="band-quote">{TAGLINE}</p>
+          <p style={{ maxWidth: 560, margin: '16px auto 0' }}>One enterprise whose parts support each other, with value flowing back to rural producers and the land.</p>
+        </Reveal>
+      </section>
+
+      <section className="wrap">
+        <Reveal><h2>Commercial brands</h2></Reveal>
+        <div className="grid g3" style={{ marginTop: 24 }}>
+          {brands.map((b, i) => (
+            <Reveal key={b.id} delay={i * 60}>
+              <div className="card">
+                <span className="tag tag-green">Door {i + 1} · {b.status}</span>
+                <h3 className="card-title" style={{ marginTop: 14 }}>{b.name}</h3>
+                <p className="card-text">{b.body}</p>
+                <Link to={b.cta.to} className="text-link" style={{ display: 'inline-block', marginTop: 16 }}>{b.cta.label}</Link>
+              </div>
             </Reveal>
           ))}
         </div>
-      </Section>
+      </section>
 
-      <Section tone="forest">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-          <Reveal variant="left">
-            <span className="eyebrow text-brand">{knowledgePlatform.line}</span>
-            <h2 className="mt-3 text-3xl text-white sm:text-4xl">{knowledgePlatform.name}</h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75">{knowledgePlatform.body}</p>
-          </Reveal>
-          <Reveal variant="right" delay={80} className="rounded-card border border-white/10 bg-forest-800 p-8">
-            <p className="font-display text-2xl leading-snug text-white">
-              From the farm to the formulation to the dinner table. One chain of trust, with value
-              flowing back to rural producers and the land.
-            </p>
-          </Reveal>
+      <section className="wrap">
+        <Reveal><h2>Programmes</h2></Reveal>
+        <div className="grid g2" style={{ marginTop: 24 }}>
+          {programmes.map((d, i) => (
+            <Reveal key={d.to} delay={i * 60}>
+              <div className="card">
+                <span className="tag tag-gold">Door {i + 4}</span>
+                <h3 className="card-title" style={{ marginTop: 14 }}>{d.name}</h3>
+                <p className="card-text">{d.thread}</p>
+                <Link to={d.to} className="text-link" style={{ display: 'inline-block', marginTop: 16 }}>Explore {d.name}</Link>
+              </div>
+            </Reveal>
+          ))}
         </div>
-      </Section>
+      </section>
 
-      <Section>
-        <CTABand title="Partner with any part of TereBra." intro="Tell us which brand or activity you are interested in and we will connect you with the right team." />
-      </Section>
-    </>
+      <section className="wrap">
+        <Reveal className="card">
+          <p className="section-label">{knowledgePlatform.line}</p>
+          <h2>{knowledgePlatform.name}</h2>
+          <p style={{ maxWidth: 720, margin: '16px 0 24px' }}>{knowledgePlatform.body}</p>
+          <Link to="/contact?type=partnership" className="btn btn-green">Partner with us</Link>
+        </Reveal>
+      </section>
+    </div>
   )
 }

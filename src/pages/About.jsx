@@ -97,6 +97,14 @@ export default function About() {
           ))}
         </div>
       </section>
+
+      <section className="wrap">
+        <Reveal className="dark-band text-center">
+          <h2>The cycle never ends</h2>
+          <p style={{ maxWidth: 560, margin: '16px auto 24px' }}>Healthy land grows good food and useful plants. What people learn from them helps restore more land.</p>
+          <Link to="/our-brands" className="btn btn-green">Explore our doors</Link>
+        </Reveal>
+      </section>
     </div>
   )
 }
