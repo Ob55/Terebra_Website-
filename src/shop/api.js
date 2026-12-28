@@ -34,6 +34,8 @@ const messages = {
   bad_code: 'Enter the 10-character code from your M-Pesa message.',
   too_many_codes: 'We have had several codes from this number today. Please message us and we will help.',
   checking: 'We are still checking the first code you sent.',
+  paid: 'This order is already paid. You do not need to pay again.',
+  expired: 'This order has expired. If you have already paid, your money is safe. Message us with your M-Pesa code.',
   wait: 'A prompt was sent just now. Please wait a moment before trying again.',
 }
 
