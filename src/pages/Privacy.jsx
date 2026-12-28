@@ -34,7 +34,7 @@ export default function Privacy() {
     <Section>
       <SectionHeading eyebrow="Privacy policy" as="h1" title="How we handle your personal data." intro={privacyIntro} />
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,44rem)_minmax(0,1fr)] lg:gap-16">
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
         <Reveal>
           <Prose>
             <p className="text-sm text-body">

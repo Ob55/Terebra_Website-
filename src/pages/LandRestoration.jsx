@@ -63,7 +63,7 @@ export default function LandRestoration() {
           <p className="section-label">Where we work</p>
           <h2>On the ground across Kenya</h2>
         </Reveal>
-        <div className="form-split" style={{ marginTop: 32 }}>
+        <div className="sites-split" style={{ marginTop: 32 }}>
           <Reveal><KenyaMap className="aspect-square w-full" /></Reveal>
           <ul className="site-list">
             {locations.map((loc) => (

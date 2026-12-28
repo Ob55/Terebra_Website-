@@ -17,7 +17,7 @@ export default function Terms() {
         intro="These terms govern your use of terebra.africa. They do not govern any engagement with Terebra Agri Services Ltd, which is contracted separately in writing."
       />
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,44rem)_minmax(0,1fr)] lg:gap-16">
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
         <Reveal>
           <Prose>
           <p className="text-sm text-body">Last updated 9 December 2026</p>
