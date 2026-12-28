@@ -1,23 +1,23 @@
 import { useRef, useState } from 'react'
 import BookingForm from '../components/BookingForm.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { suppliedPhotos } from '../data/suppliedPhotos.js'
-import { sitePhotos } from '../data/sitePhotos.js'
+import { v3Photos } from '../data/v3Photos.js'
 import { activities } from '../data/wellness.js'
 
-const large = (p) => `${p.base}-${p.widths[0]}.webp`
-
 const paths = [
-  { photo: suppliedPhotos.hike, title: 'Forest hikes', body: 'Guided walks to learn about native trees and how land recovers.' },
-  { photo: suppliedPhotos.yoga, title: 'Yoga and movement', body: 'Gentle outdoor sessions, for beginners and regulars.' },
-  { photo: sitePhotos.homeForest, title: 'Forest breathwork', body: 'Slow breathing and quiet time under the trees.' },
-  { photo: suppliedPhotos.herbs, title: 'Workshops and retreats', body: 'Hands-on sessions about plants and food, and longer stays in nature.' },
+  { photo: v3Photos.hike, title: 'Forest hikes', body: 'Guided walks to learn about native trees and how land recovers.' },
+  { photo: v3Photos.yoga, title: 'Yoga and movement', body: 'Gentle outdoor sessions, for beginners and regulars.' },
+  { photo: v3Photos.breath, title: 'Forest breathwork', body: 'Slow breathing and quiet time under the trees.' },
+  { photo: v3Photos.herbs, title: 'Workshops and retreats', body: 'Hands-on sessions about plants and food, and longer stays in nature.' },
 ]
 
 const types = [...new Set(activities.map((a) => a.type))]
+const levels = [...new Set(activities.map((a) => a.level))]
 
 export default function Wellness() {
   const [type, setType] = useState('')
+  const [level, setLevel] = useState('')
+  const shown = activities.filter((a) => (!type || a.type === type) && (!level || a.level === level))
   const [choice, setChoice] = useState(activities[0].title)
   const booking = useRef(null)
   const register = (what) => {
@@ -30,7 +30,7 @@ export default function Wellness() {
       <div className="v3">
         <section className="well-hero">
           <div className="well-hero-bg">
-            <img src={large(suppliedPhotos.hike)} alt={suppliedPhotos.hike.alt} />
+            <img {...v3Photos.valley} />
             <div className="well-hero-overlay" />
           </div>
           <div className="well-hero-content wrap">
@@ -57,7 +57,7 @@ export default function Wellness() {
             {paths.map((p, i) => (
               <Reveal key={p.title}>
                 <div className={`well-pillar ${i % 2 ? 'well-pillar-reverse' : ''}`}>
-                  <img src={large(p.photo)} alt={p.photo.alt} className="well-pillar-main" loading="lazy" />
+                  <img {...p.photo} className="well-pillar-main" loading="lazy" />
                   <div className="well-pillar-body">
                     <h3>{p.title}</h3>
                     <p>{p.body}</p>
@@ -72,25 +72,30 @@ export default function Wellness() {
           <Reveal>
             <p className="section-label">Planned experiences</p>
             <h2>Activities</h2>
-            <p className="section-intro" style={{ margin: '12px 0 0' }}>Dates, places and prices are still being agreed. Register and we will tell you first.</p>
+            <p className="section-intro" style={{ margin: '12px 0 0' }}>Dates and prices are still being agreed. Register and we will tell you first.</p>
           </Reveal>
           <div className="well-filters">
             <select value={type} onChange={(e) => setType(e.target.value)} className="well-select" aria-label="Type of activity">
               <option value="">All types</option>
               {types.map((t) => <option key={t}>{t}</option>)}
             </select>
+            <select value={level} onChange={(e) => setLevel(e.target.value)} className="well-select" aria-label="Level">
+              <option value="">Any level</option>
+              {levels.map((l) => <option key={l}>{l}</option>)}
+            </select>
           </div>
+          {!shown.length && <p className="well-empty">No activity matches both choices. Try another level or type.</p>}
           <div className="well-activity-grid">
-            {activities.filter((a) => !type || a.type === type).map((a) => (
+            {shown.map((a) => (
               <div key={a.id} className="well-activity-card">
                 <div className="well-activity-img">
-                  <img src={large(suppliedPhotos[a.photo])} alt="" loading="lazy" />
+                  <img src={v3Photos[a.photo].src} alt="" loading="lazy" />
                   <span className="well-activity-type">{a.type}</span>
                   <span className="well-activity-soon">Coming soon</span>
                 </div>
                 <div className="well-activity-body">
                   <h3>{a.title}</h3>
-                  <p className="well-activity-meta">{a.time}</p>
+                  <p className="well-activity-meta">{a.time} · {a.place}</p>
                   <p className="well-activity-desc">{a.body}</p>
                   <div className="well-activity-footer"><span className="well-activity-level">{a.level}</span></div>
                   <button type="button" onClick={() => register(a.title)} className="btn btn-green btn-sm well-activity-cta" aria-label={`Register interest in ${a.title}`}>Register interest</button>

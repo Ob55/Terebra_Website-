@@ -94,7 +94,7 @@
       ]
     },
     {
-      "source": "/(products|supplied)/(.*)",
+      "source": "/(products|supplied|v3)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

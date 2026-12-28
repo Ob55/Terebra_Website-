@@ -2242,6 +2242,9 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 :where(.v3) .well-activity-card, :where(.v3) .well-activity-body { display: flex; flex-direction: column; }
 :where(.v3) .well-activity-body, :where(.v3) .well-activity-desc { flex: 1; }
 :where(.v3) .well-cta-section { margin-top: 0; }
+:where(.v3) .hero-tag { background: rgba(255, 255, 255, 0.16); color: var(--white); }
+/* Keeps the headline readable over the icons that are part of the home photograph. */
+:where(.v3) .hero-overlay { background: linear-gradient(to right, rgba(31, 61, 43, 0.95) 0%, rgba(31, 61, 43, 0.82) 40%, rgba(31, 61, 43, 0.15) 75%); }
 /* Readable text colours. */
 :where(.v3) .btn-green, :where(.v3) .btn-green:hover, :where(.v3) .shop-tab.active { color: var(--forest); }
 :where(.v3) .section-label, :where(.v3) .nav-link.active, :where(.v3) .shule-link-arrow, :where(.v3) .shop-tab:hover { color: var(--green-text); }
@@ -2272,4 +2275,7 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 @media (max-width: 600px) {
   :root { --nav-h: 56px; }
   :where(.v3) section.wrap { padding-block: 32px; }
+}
+@media (max-width: 700px) {
+  :where(.v3) .hero-overlay { background: rgba(31, 61, 43, 0.84); }
 }

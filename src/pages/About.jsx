@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import { pillars } from '../data/pillars.js'
-import { sitePhotos } from '../data/sitePhotos.js'
+import { v3Photos } from '../data/v3Photos.js'
 
 // Layout from Dennis's v3 design, with the approved words. "40 years" and similar figures are left out
 // until confirmed (docs/sign-off.md). The founders' sentence is used exactly as supplied.
@@ -36,8 +36,8 @@ export default function About() {
             <Link to="/knowledge-keepers" className="btn btn-forest" style={{ marginTop: 24 }}>Meet the Knowledge Keepers</Link>
           </div>
           <div className="agri-split-img">
-            <img src={`${sitePhotos.species.base}-1200.webp`} alt={sitePhotos.species.alt} loading="lazy" />
-            <p className="photo-note">{sitePhotos.species.caption}</p>
+            <img {...v3Photos.solar} loading="lazy" />
+            <p className="photo-note">Crops growing beneath solar panels.</p>
           </div>
         </Reveal>
       </section>

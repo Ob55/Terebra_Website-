@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import HealthDisclaimer from '../components/HealthDisclaimer.jsx'
 import { shopSections } from '../data/shopSections.js'
 import { shopItems } from '../data/uzima.js'
+import { v3Photos } from '../data/v3Photos.js'
 import TeaCard from '../shop/TeaCard.jsx'
 
 // Dennis's v3 tabs over our own cart (shop/ShopContext.jsx) and checkout. Only the teas use the cart
@@ -42,7 +43,8 @@ export default function Shop() {
         {section.items ? (
           <div className="grid g3">
             {section.items.map((item) => (
-              <div key={item.title} className="card shop-service">
+              <div key={item.title} className="card shop-product shop-service">
+                {item.photo && <img src={v3Photos[item.photo].src} alt="" loading="lazy" />}
                 {item.status && <span className="tag tag-gold">{item.status}</span>}
                 <h3>{item.title}</h3>
                 <p className="shop-svc-desc">{item.body}</p>

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
-import { heroImages, heroSrcSet } from '../data/heroImages.js'
+import { v3Photos } from '../data/v3Photos.js'
 import { TAGLINE } from '../data/site.js'
 
 const doors = [
@@ -16,11 +16,12 @@ export default function Home() {
     <div className="v3">
       <section className="hero">
         <div className="hero-bg">
-          <img {...heroSrcSet(heroImages[0])} alt={heroImages[0].alt} fetchpriority="high" />
+          <img {...v3Photos.hero} fetchpriority="high" />
           <div className="hero-overlay" />
         </div>
         <div className="hero-content wrap">
           <div className="hero-card">
+            <span className="tag hero-tag">Wellness enterprise</span>
             <h1>{TAGLINE}</h1>
             <p>From restoring soil to herbal teas, good food and time in the forest. Five doors to natural wellbeing.</p>
             <div className="hero-actions">
