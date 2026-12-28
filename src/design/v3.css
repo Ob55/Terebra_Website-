@@ -17,7 +17,7 @@
   --radius-sm: 12px;
   --font-heading: 'Fraunces', Georgia, serif;
   --font-body: 'Work Sans', -apple-system, sans-serif;
-  --max-w: 1180px;
+  --gutter: clamp(16px, 2.5vw, 48px); /* the only space left and right of every page */
   --nav-h: 64px;
 }
 html { scroll-padding-top: calc(var(--nav-h) + 16px); }
@@ -43,7 +43,7 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 :where(.v3) a { color: var(--forest); text-decoration: none; transition: color 0.2s var(--ease-out); }
 :where(.v3) a:hover { color: var(--green); }
 
-:where(.v3) .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+:where(.v3) .wrap { width: 100%; padding: 0 var(--gutter); }
 
 :where(.v3) section { padding: 96px 0; }
 
@@ -2234,8 +2234,8 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 :where(.v3) section.wrap.page-top { padding-block: 72px 24px; }
 :where(.v3) .text-center p, :where(.v3) p.text-center { margin-inline: auto; }
 /* Hero text lines up with the rest of the page. */
-:where(.v3) .agri-hero-content, :where(.v3) .uzima-hero-content, :where(.v3) .well-hero-content { max-width: var(--max-w); width: 100%; }
-:where(.v3) .hero-text { max-width: 580px; }
+:where(.v3) .agri-hero-content, :where(.v3) .uzima-hero-content, :where(.v3) .well-hero-content { max-width: none; width: 100%; }
+:where(.v3) .hero-text { max-width: 42rem; }
 :where(.v3) .hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
 /* Cards in a row are the same height. */
 :where(.v3) :is(.grid, .doors-grid, .value-chain, .agri-capabilities, .uzima-cat-grid, .uzima-values, .well-activity-grid, .shule-free-grid, .shule-course-grid) > .reveal > * { height: 100%; }
@@ -2304,3 +2304,32 @@ html { scroll-padding-top: calc(var(--nav-h) + 16px); }
   :where(.v3) .form-split, :where(.v3) .pillar-row { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   :where(.v3) .pillar-row-flip > :first-child { order: 0; }
 }
+
+/* Full width: pages reach both edges, so wide screens get more columns, bigger photographs and larger text. */
+@media (min-width: 1600px) { html { font-size: 17.5px; } }
+@media (min-width: 2200px) { html { font-size: 20px; } }
+:where(.v3) .section-intro { max-width: 54rem; }
+:where(.v3) .hero-card { max-width: 42rem; }
+:where(.v3) .hero-card p { max-width: 34rem; }
+:where(.v3) .sites-split { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 901px) {
+  :where(.v3) .agri-split-img img, :where(.v3) .uzima-vision-img img { height: clamp(380px, 28vw, 640px); }
+  :where(.v3) .well-activity-img img { height: clamp(180px, 16vw, 380px); }
+  :where(.v3) .shule-course-img img { height: clamp(180px, 16vw, 380px); }
+  :where(.v3) .shop-service > img { height: clamp(200px, 15vw, 360px); }
+  :where(.v3) .sites-split { grid-template-columns: 1fr 1.3fr; gap: 48px; }
+}
+@media (min-width: 1200px) {
+  :where(.v3) .well-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+  :where(.v3) .well-pillar { gap: 28px; }
+  :where(.v3) .well-pillar-reverse { direction: ltr; }
+  :where(.v3) .well-pillar-main { height: clamp(240px, 18vw, 420px); }
+  :where(.v3) .shule-course-grid { grid-template-columns: repeat(3, 1fr); }
+  :where(.v3) .pillars-detail-grid { grid-template-columns: repeat(7, 1fr); gap: 16px; }
+  :where(.v3) .keeper-row img { max-height: 620px; }
+}
+@media (min-width: 1500px) {
+  :where(.v3) .shule-free-grid { grid-template-columns: repeat(5, 1fr); }
+}
+/* Keeps the hikers in the picture on wide screens. */
+:where(.v3) .well-hero-bg img { object-position: center 88%; }

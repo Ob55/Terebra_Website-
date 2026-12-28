@@ -138,7 +138,7 @@ export default function Checkout() {
     <Section>
       <SectionHeading eyebrow="Checkout" as="h1" title="Where should your tea go?" />
       <form onSubmit={onSubmit} onInput={(e) => setErrors((x) => (x[e.target.name] ? { ...x, [e.target.name]: undefined } : x))} noValidate className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
-        <div className="flex max-w-2xl flex-col gap-6">
+        <div className="flex flex-col gap-6">
           <Choice legend="How would you like to pay?" name="method" options={methods} value={method} onChange={setMethod} />
           {paybill && <PaybillBox total={total} error={errors.mpesa_code} />}
           {/* With Paybill the name comes from the M-Pesa payment. */}

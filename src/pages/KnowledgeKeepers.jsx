@@ -20,7 +20,7 @@ export default function KnowledgeKeepers() {
       </section>
 
       <section className="wrap">
-        <Reveal className="pillar-row" style={{ alignItems: 'start' }}>
+        <Reveal className="pillar-row keeper-row" style={{ alignItems: 'start' }}>
           {/* Stands in for Dr Githae's approved portrait (docs/sign-off.md) */}
           <Photo photo={sitePhotos.kkForest} />
           <div>
