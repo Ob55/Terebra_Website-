@@ -3,7 +3,8 @@ import Button from '../components/Button.jsx'
 import { IconCheck } from '../components/icons/Icons.jsx'
 import { kes } from './ShopContext.jsx'
 import CodeAgain from './CodeAgain.jsx'
-import { copy, helpUrl, reasons, slowText, usePayment } from './usePayment.js'
+import PayByCode from './PayByCode.jsx'
+import { copy, helpUrl, reasons, usePayment } from './usePayment.js'
 
 const promptSteps = ['Send the request to your phone', 'Enter your M-Pesa PIN', 'Payment confirmed']
 const codeSteps = ['Send us your M-Pesa code', 'We check the payment', 'Payment confirmed']
@@ -54,25 +55,27 @@ function Panel({ eyebrow, title, intro, children }) {
 }
 
 function Live({ payment, phone, email, onClose }) {
-  const { order, view, slow, problem, busy, retry, enterCode, askCode, canRetry } = usePayment(payment.key, payment.data)
+  const { order, view, late, offerCode, problem, busy, retry, enterCode, askCode, canRetry } = usePayment(payment.key, payment.data)
   const paid = view === 'paid'
   const sending = busy && canRetry
+  const byCode = Boolean(payment.code) || view === 'checking' || askCode
   const intro = sending ? 'Sending a new request to your phone.'
+    : late ? copy.late.intro
     : view === 'waiting' ? `We sent a request for ${kes(order.total)} to ${phone}. Enter your M-Pesa PIN on your phone to pay.`
-    : view === 'checking' ? `We are looking for your payment among our Paybill payments. You can close this and we will email your receipt to ${email} as soon as it is confirmed.`
+    : view === 'checking' ? `We are looking for your payment among our Paybill payments. ${email ? `You can close this and we will email your receipt to ${email} as soon as it is confirmed.` : `Keep this page open, or message us with your order number. We will contact you on ${phone}.`}`
     : paid && email ? `We are sending your receipt to ${email}, and will contact you on ${phone} about pick-up or delivery.`
     : copy[view].intro
   return (
-    <Panel eyebrow={order ? `Order ${order.orderNo}` : 'Your order'} title={sending ? 'One moment…' : copy[view].title} intro={intro}>
+    <Panel eyebrow={order ? `Order ${order.orderNo}` : 'Your order'} title={sending ? 'One moment…' : copy[late ? 'late' : view].title} intro={intro}>
       {view === 'failed' && !sending && reasons[order?.reason] && <p className="mt-3 text-sm font-medium text-ink">{reasons[order.reason]}</p>}
-      <Steps code={Boolean(payment.code)} current={paid ? 3 : sending || view === 'unpaid' ? 0 : 1} stopped={!sending && (canRetry || view === 'expired' || askCode)} />
+      {!late && <Steps code={byCode} current={paid ? 3 : sending || view === 'unpaid' ? 0 : 1} stopped={!sending && (canRetry || view === 'expired' || askCode)} />}
+      {offerCode && !sending && <PayByCode total={order.total} busy={busy} onCode={enterCode} />}
       {askCode && <CodeAgain busy={busy} onCode={enterCode} />}
       {paid && order.receipt && (
         <p className="mt-6 rounded-card bg-badge-bg px-5 py-4 text-base text-ink">
           {kes(order.total)} paid. M-Pesa receipt <strong className="font-semibold tracking-wide">{order.receipt}</strong>
         </p>
       )}
-      <div role="status">{slow && <p className="mt-5 rounded-lg bg-gold/10 px-4 py-3 text-sm leading-relaxed text-ink ring-1 ring-gold/40">{slowText}</p>}</div>
       <div role="alert">{problem && <p className="mt-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">{problem}</p>}</div>
       <div className="mt-7 flex flex-wrap gap-3">
         {canRetry && (

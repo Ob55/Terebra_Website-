@@ -41,6 +41,8 @@ and **a typed code never marks an order paid by itself**: the ERP must have rece
 - **Paybill connected** (ERP → Settings → M-Pesa → Connect Paybill, needs the live Daraja key and secret):
   Safaricom reports every payment to the ERP, which confirms the code and emails the receipt by itself. After
   40 seconds without the payment, the customer is asked to check the code.
+- If the phone request is not answered in 30 seconds, or fails, the pop-up and the order page offer the Paybill and
+  a box for the code, for the same order.
 - **Not connected yet:** staff confirm each code against the M-Pesa statement, under ERP → Payments → To confirm.
 
 ## Testing a payment on the live site
