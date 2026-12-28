@@ -33,3 +33,13 @@ export const consultancy = [
     body: 'Practical guidance on planning, structuring and growing an agricultural enterprise that is good for the land and the balance sheet.',
   },
 ]
+
+// Areas of expertise from Dennis's v3 design, shown on /consultancy and in the shop.
+export const expertise = [
+  'Regenerative agriculture strategy',
+  'Land restoration feasibility',
+  'Farm investment due diligence',
+  'Herbal product development',
+  'Outgrower programme design',
+  'Wellness retreat planning',
+]

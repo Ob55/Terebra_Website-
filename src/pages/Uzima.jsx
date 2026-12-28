@@ -16,16 +16,20 @@ const journey = [
 ]
 
 const shelves = [
-  { icon: '🥬', title: 'Fresh produce', items: ['Leafy greens', 'Tomatoes', 'Avocados', 'Root vegetables', 'Herbs'] },
-  { icon: '🌾', title: 'Indigenous grains', items: ['Finger millet', 'Sorghum', 'Amaranth'] },
-  { icon: '🍵', title: 'Herbal teas', items: ['The Uzima Collection', 'From TereBra Botanicals'] },
-  { icon: '🍯', title: 'Pantry staples', items: ['Honey', 'Cooking oils', 'Dried legumes', 'Spices'] },
+  { icon: '🥬', title: 'Fresh produce', body: 'Seasonal vegetables, fruits and herbs.', items: ['Leafy greens', 'Tomatoes', 'Avocados', 'Root vegetables', 'Herbs'] },
+  { icon: '🌾', title: 'Indigenous grains', body: 'Traditional grains that have fed communities for generations.', items: ['Finger millet', 'Sorghum', 'Amaranth'] },
+  { icon: '🍵', title: 'Herbal teas', body: 'Dr Githae’s teas for everyday moments.', items: ['The Uzima Collection', 'From TereBra Botanicals'] },
+  { icon: '🍯', title: 'Pantry staples', body: 'Everyday basics from Kenyan producers.', items: ['Honey', 'Cooking oils', 'Dried legumes', 'Spices'] },
 ]
 
+// The design's six commitments, worded as aims because no shop is open.
 const aims = [
   { icon: 'advisory', title: 'Know your grower', body: 'We want you to see who grew your food, and where.' },
   { icon: 'farming', title: 'Care for the soil', body: 'We want to work with growers who look after their land.' },
+  { icon: 'nursery', title: 'Indigenous varieties', body: 'We want traditional grains, greens and roots on the shelf.' },
+  { icon: 'restore', title: 'In season', body: 'We want the selection to follow the growing seasons.' },
   { icon: 'community', title: 'Fair returns', body: 'We want growers to share in the value of what they grow.' },
+  { icon: 'valuechain', title: 'Less waste', body: 'We want packaging that can be used again or composted.' },
 ]
 
 export default function Uzima() {
@@ -94,6 +98,7 @@ export default function Uzima() {
                 <div className="uzima-cat-card">
                   <div className="uzima-cat-icon" aria-hidden="true">{s.icon}</div>
                   <h3>{s.title}</h3>
+                  <p>{s.body}</p>
                   <ul className="uzima-cat-items">{s.items.map((item) => <li key={item}>{item}</li>)}</ul>
                 </div>
               </Reveal>
@@ -105,7 +110,7 @@ export default function Uzima() {
       <section className="wrap">
         <Reveal className="text-center">
           <p className="section-label">What we are aiming for</p>
-          <h2>Good for you, good for growers</h2>
+          <h2>Six commitments</h2>
         </Reveal>
         <div className="uzima-values">
           {aims.map((v, i) => {
@@ -125,11 +130,23 @@ export default function Uzima() {
 
       <section className="uzima-cta-section">
         <div className="wrap">
-          <Reveal className="dark-band text-center">
-            <h2>Be part of it early</h2>
-            <p style={{ marginTop: 12 }}>Tell us where you would shop, or what you grow and could supply.</p>
-            <div className="hero-row" style={{ justifyContent: 'center' }}>
-              <Link to="/contact?type=products" className="btn btn-green">Get in touch</Link>
+          <Reveal className="uzima-cta-card">
+            <div className="uzima-cta-left">
+              <h2>Be the first to shop</h2>
+              <p>Tell us where you would shop, or what you grow and could supply. We will let you know when the first shop opens.</p>
+              <div className="uzima-cta-buttons">
+                <Link to="/contact?type=products" className="btn btn-green">Register interest</Link>
+                <Link to="/botanicals" className="btn btn-outline">Browse Botanicals</Link>
+              </div>
+            </div>
+            <div className="uzima-cta-checklist">
+              <h3 className="card-title">What we are planning</h3>
+              <ul>
+                <li>The story of who grew each item</li>
+                <li>Fresh produce in season</li>
+                <li>Indigenous grains and herbal teas</li>
+                <li>A fair share for growers</li>
+              </ul>
             </div>
           </Reveal>
         </div>

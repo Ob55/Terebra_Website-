@@ -30,6 +30,10 @@ export default function Botanicals() {
         </div>
         <HealthDisclaimer className="mt-10" />
       </section>
+
+      <section className="wrap text-center">
+        <Link to="/about" className="btn btn-forest">Learn about TereBra</Link>
+      </section>
     </div>
   )
 }

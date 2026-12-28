@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import HealthDisclaimer from '../components/HealthDisclaimer.jsx'
+import { expertise } from '../data/consultancy.js'
 import { shopSections } from '../data/shopSections.js'
 import { shopItems } from '../data/uzima.js'
 import { v3Photos } from '../data/v3Photos.js'
@@ -57,6 +58,13 @@ export default function Shop() {
             <div className="grid g4">{shopItems.map((tea) => <TeaCard key={tea.slug} tea={tea} />)}</div>
             <HealthDisclaimer className="mt-10" />
           </>
+        )}
+        {section.id === 'agriservices' && (
+          <div className="shop-areas-band">
+            <h3>Areas of expertise</h3>
+            <div className="shop-areas-list">{expertise.map((a) => <span key={a} className="shop-area-tag">{a}</span>)}</div>
+            <Link to="/consultation" className="btn btn-forest btn-sm">Book a consultation</Link>
+          </div>
         )}
       </section>
     </div>

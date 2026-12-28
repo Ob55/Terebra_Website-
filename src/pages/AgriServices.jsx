@@ -130,6 +130,15 @@ export default function AgriServices() {
               </div>
             </div>
             <div className="agri-cta-side">
+              <div className="agri-cta-card" style={{ marginBottom: 16 }}>
+                <h3>What to expect</h3>
+                <ul>
+                  <li>A first conversation about your land</li>
+                  <li>A site visit</li>
+                  <li>A written recommendation</li>
+                  <li>No obligation</li>
+                </ul>
+              </div>
               <div className="agri-cta-card">
                 <h3>Prefer to talk now?</h3>
                 <p>Call us on <a href={PHONE_HREF} className="text-link">{PHONE}</a> or message us on <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-link">WhatsApp</a>.</p>
