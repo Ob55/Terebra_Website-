@@ -9,7 +9,7 @@
 // only the public name and descriptor.
 // `slug` is the tea's id in the shop: the ERP matches it to a product when an order is placed.
 // `price` is what the shop shows, so keep it the same as the ERP's price. `onSale: true` lets customers
-// buy it; without it "Add to cart" answers "Low stock" (docs/shop.md).
+// buy it; without it the tea shows "On sale soon" (docs/shop.md).
 // `tint` is the pack's own background colour, used only to stage the artwork.
 const pack = (slug, tint, alt) => ({ base: `/packs/${slug}`, widths: [1200, 600], ratio: '3/4', tint, alt })
 

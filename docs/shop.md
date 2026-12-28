@@ -11,7 +11,7 @@ invoice, payment and receipt.
    **KEBS permit number** and stock. The ERP refuses orders for anything else.
 2. `src/data/uzima.js`: add `onSale: true` to the tea, then publish the website.
 
-Until then "Add to cart" on that tea answers "Low stock". The price is in both places. The ERP charges
+Until then the tea shows "On sale soon" and a waitlist link, and it cannot be added to the cart. The price is in both places. The ERP charges
 **its** price, so change both together.
 
 To stop all orders at once, untick **Online shop open** in ERP → Settings. The shop pages stay up and

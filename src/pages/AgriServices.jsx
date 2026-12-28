@@ -1,60 +1,145 @@
-import WellnessThread from '../components/WellnessThread.jsx'
-import Section from '../components/Section.jsx'
-import SectionHeading from '../components/SectionHeading.jsx'
-import Button from '../components/Button.jsx'
-import CTABand from '../components/CTABand.jsx'
-import LinkCards from '../components/LinkCards.jsx'
-import { consultancy } from '../data/consultancy.js'
+import { Link } from 'react-router-dom'
+import Reveal from '../components/Reveal.jsx'
+import { serviceIcons } from '../components/icons/Icons.jsx'
+import { pillarPhotos } from '../data/pillarPhotos.js'
+import { sitePhotos } from '../data/sitePhotos.js'
+import { PHONE, PHONE_HREF, WHATSAPP_URL } from '../data/site.js'
 
-const routes = [
-  { icon: 'restore', title: 'Land restoration', body: 'Indigenous trees and shrubs, plant nurseries and our project sites across Kenya.', to: '/land-restoration', action: 'See our restoration work' },
-  { icon: 'advisory', title: 'Consultancy', body: 'Advice for farms, organisations, counties and funders, from first site visit to written plan.', to: '/consultancy', action: 'See consultancy services' },
-  { icon: 'community', title: 'Book a consultation', body: 'Tell us about your land and what you want it to do. We reply within two working days.', to: '/consultation', action: 'Book a consultation' },
+// Layout from Dennis's v3 design. Its performance figures (hectares, yields, crops and years) are left
+// out until there is evidence for them (docs/sign-off.md).
+const chain = [
+  { phase: 'Assess', label: 'Land strategy and tenure', items: ['Site identification', 'Due diligence', 'Soil and water study', 'Tenure advice'] },
+  { phase: 'Design', label: 'Restoration and development', items: ['Soil rehabilitation', 'Water harvesting', 'Irrigation design', 'Field layout'] },
+  { phase: 'Build', label: 'Production setup', items: ['Crop planning', 'Input sourcing', 'Infrastructure', 'Planting'] },
+  { phase: 'Operate', label: 'Farm management', items: ['Crop oversight', 'Workforce planning', 'Monitoring', 'Record keeping'] },
+  { phase: 'Harvest', label: 'After the harvest', items: ['Drying and grading', 'Storage', 'Processing', 'Packaging'] },
+  { phase: 'Scale', label: 'Outgrowers and markets', items: ['Smallholder networks', 'Extension services', 'Market links', 'Compliance'] },
 ]
 
-// How a project moves, from Dennis's v3 design. TO CONFIRM (docs/sign-off.md).
-const phases = [
-  { title: 'Assess', body: 'Visit the site, study the soil and water, and check what the land can support.' },
-  { title: 'Design', body: 'Plan the restoration, water harvesting and field layout.' },
-  { title: 'Build', body: 'Prepare the ground, source seedlings and inputs, and plant.' },
-  { title: 'Operate', body: 'Care for the crops and trees, and keep track of progress.' },
-  { title: 'Harvest', body: 'Handle, dry, grade and store what the land produces.' },
-  { title: 'Scale', body: 'Bring in neighbouring growers and connect them to markets.' },
+const capabilities = [
+  { icon: 'advisory', title: 'Strategy and advice', body: 'Feasibility, market and farm planning for landowners, organisations and funders.' },
+  { icon: 'restore', title: 'Land restoration', body: 'Bringing back degraded land with indigenous species and water harvesting.' },
+  { icon: 'farming', title: 'Farm management', body: 'Day-to-day farm work, from planting calendars to harvest.' },
+  { icon: 'community', title: 'Outgrower programmes', body: 'Working with smallholders on training, inputs and routes to market.' },
+]
+
+const clients = [
+  { title: 'Investors and funders', body: 'Organisations that want to put money into farming or restoration and need a team on the ground.' },
+  { title: 'Development agencies', body: 'Organisations planning agricultural programmes that need local experience.' },
+  { title: 'Landowners and companies', body: 'People and companies who want to develop, restore or improve land in Kenya.' },
 ]
 
 export default function AgriServices() {
   return (
-    <>
-      <Section>
-        <SectionHeading
-          eyebrow="TereBra AgriServices"
-          as="h1"
-          title="Land restoration and farm advisory in Kenya."
-          intro="Grow and regenerate. We help landowners, farms and organisations restore degraded land and build agricultural enterprises that last."
-          aside={<Button to="/consultation" size="lg">Book a consultation</Button>}
-        />
-        <LinkCards items={routes} className="mt-12" />
-      </Section>
-      <Section tone="muted">
-        <SectionHeading eyebrow="What we cover" title="From the soil to the market." />
-        <LinkCards items={consultancy} className="mt-12" />
-      </Section>
-      <Section>
-        <SectionHeading title="From first visit to harvest." intro="Six steps, each building on the one before. Start wherever your land is today." />
-        <ol className="mt-12 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-6">
-          {phases.map((p, i) => (
-            <li key={p.title} className="border-t-4 border-brand pt-4">
-              <span className="text-sm font-semibold tabular-nums text-brand-800">Step {i + 1}</span>
-              <h3 className="mt-1 text-xl text-ink">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-body">{p.body}</p>
+    <div className="v3">
+      <section className="agri-hero">
+        <div className="agri-hero-bg">
+          <img src={`${pillarPhotos.grow.base}-1200.webp`} alt={pillarPhotos.grow.alt} />
+          <div className="agri-hero-overlay" />
+        </div>
+        <div className="agri-hero-content wrap">
+          <div className="hero-text">
+            <h1>AgriServices</h1>
+            <p>Land restoration and farm advice in Kenya, from the first site visit to the harvest and beyond.</p>
+            <div className="hero-row">
+              <Link to="/consultation" className="btn btn-green">Request a consultation</Link>
+              <Link to="/contact" className="btn agri-btn-outline">Talk to our team</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap">
+        <Reveal className="text-center">
+          <p className="section-label">Our approach</p>
+          <h2>The agricultural value chain</h2>
+          <p className="section-intro center">Six phases, each building on the one before. Start wherever your land is today.</p>
+        </Reveal>
+        <ol className="value-chain">
+          {chain.map((step) => (
+            <li key={step.phase} className="vc-step">
+              <div className="vc-phase-badge">{step.phase}</div>
+              <div className="vc-arrow" />
+              <h3 className="vc-title">{step.label}</h3>
+              <ul className="vc-items">{step.items.map((item) => <li key={item}>{item}</li>)}</ul>
             </li>
           ))}
         </ol>
-      </Section>
-      <Section className="!pt-0">
-        <CTABand title="Tell us about your land." cta="Book a consultation" to="/consultation" />
-      </Section>
-      <WellnessThread current="/agriservices" />
-    </>
+      </section>
+
+      <section className="wrap">
+        <Reveal>
+          <p className="section-label">What we do</p>
+          <h2>Core capabilities</h2>
+        </Reveal>
+        <div className="agri-capabilities">
+          {capabilities.map((c, i) => {
+            const Icon = serviceIcons[c.icon]
+            return (
+              <Reveal key={c.title} delay={i * 80}>
+                <div className="cap-card">
+                  <div className="cap-icon"><Icon width={30} height={30} aria-hidden="true" /></div>
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                </div>
+              </Reveal>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="wrap">
+        <Reveal className="agri-split">
+          <div className="agri-split-img">
+            <img src={`${sitePhotos.restored.base}-1200.webp`} alt={sitePhotos.restored.alt} loading="lazy" />
+            <p className="photo-note">{sitePhotos.restored.caption}</p>
+          </div>
+          <div className="agri-split-body">
+            <p className="section-label">Land restoration</p>
+            <h2>From degraded land to working land</h2>
+            <p>We plant and propagate African indigenous trees and shrubs, rebuild soil and protect water, so that land can support people and nature again.</p>
+            <Link to="/land-restoration" className="btn btn-forest" style={{ marginTop: 24 }}>Learn about land restoration</Link>
+          </div>
+        </Reveal>
+      </section>
+
+      <section className="wrap">
+        <Reveal className="text-center">
+          <p className="section-label">Who it is for</p>
+          <h2>Built around your land</h2>
+        </Reveal>
+        <div className="grid g3" style={{ marginTop: 40 }}>
+          {clients.map((c, i) => (
+            <Reveal key={c.title} delay={i * 100}>
+              <div className="card client-card">
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="agri-cta-section">
+        <div className="wrap">
+          <Reveal className="agri-cta">
+            <div className="agri-cta-body">
+              <h2>Start a conversation about your land</h2>
+              <p>Tell us about your land and what you want it to do. We reply within two working days.</p>
+              <div className="hero-row">
+                <Link to="/consultation" className="btn btn-green">Book a consultation</Link>
+                <Link to="/consultancy" className="btn btn-outline">See consultancy services</Link>
+              </div>
+            </div>
+            <div className="agri-cta-side">
+              <div className="agri-cta-card">
+                <h3>Prefer to talk now?</h3>
+                <p>Call us on <a href={PHONE_HREF} className="text-link">{PHONE}</a> or message us on <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-link">WhatsApp</a>.</p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </div>
   )
 }

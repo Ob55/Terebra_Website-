@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import { preloadPage } from './routes.jsx'
 import './index.css'
+import './design/v3.css'
 
 const container = document.getElementById('root')
 

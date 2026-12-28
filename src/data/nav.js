@@ -1,27 +1,14 @@
 import { doors } from './doors.js'
 
-// Primary navigation (Navbar). Items with `children` render as dropdowns;
-// `end` makes Home active only on "/".
+// Primary navigation (Navbar). Every other page is linked from the footer.
 export const navItems = [
-  { label: 'Home', to: '/', end: true },
-  {
-    label: 'About',
-    children: [
-      { label: 'Our story', to: '/about', note: 'Why TereBra exists and what we believe' },
-      { label: '360° approach', to: '/360-approach', note: 'Seven pillars, one cycle of life' },
-      { label: 'Knowledge Keepers', to: '/knowledge-keepers', note: 'Dr Jack Githae and indigenous knowledge' },
-      { label: 'Our brands', to: '/our-brands', note: 'AgriServices, Uzima Farm Shops, Botanicals' },
-    ],
-  },
-  { label: 'Explore', children: doors.map(({ name, to, line }) => ({ label: name, to, note: line })) },
-  {
-    label: 'Services',
-    children: [
-      { label: 'Land restoration', to: '/land-restoration', note: 'Indigenous trees, nurseries and project sites' },
-      { label: 'Consultancy', to: '/consultancy', note: 'Advice for farms and organisations' },
-      { label: 'Book a consultation', to: '/consultation', note: 'Talk to us about your land' },
-    ],
-  },
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'AgriServices', to: '/agriservices' },
+  { label: 'Farm Shops', to: '/uzima' },
+  { label: 'Botanicals', to: '/botanicals' },
+  { label: 'Wellness', to: '/wellness' },
+  { label: 'Shule', to: '/shule' },
   { label: 'Shop', to: '/shop' },
 ]
 
@@ -29,6 +16,9 @@ export const footerCompanyLinks = [
   { label: 'Our story', to: '/about' },
   { label: 'The 360° approach', to: '/360-approach' },
   { label: 'Knowledge Keepers', to: '/knowledge-keepers' },
+  { label: 'Our brands', to: '/our-brands' },
+  { label: 'Land restoration', to: '/land-restoration' },
+  { label: 'Consultancy', to: '/consultancy' },
 ]
 
 export const footerBrandLinks = [

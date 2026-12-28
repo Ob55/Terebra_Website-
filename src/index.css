@@ -93,7 +93,8 @@
   }
 
   /* The top of a page is already on screen: show it without waiting for JavaScript. */
-  main > :first-child .reveal {
+  main > :first-child:not(.v3) .reveal,
+  main > .v3 > :first-child .reveal {
     opacity: 1;
     transform: none;
     transition: none;

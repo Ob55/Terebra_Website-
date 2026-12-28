@@ -1,68 +1,139 @@
-import WellnessThread from '../components/WellnessThread.jsx'
-import Section from '../components/Section.jsx'
-import SectionHeading from '../components/SectionHeading.jsx'
+import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
-import Button from '../components/Button.jsx'
-import Photo from '../components/Photo.jsx'
-import LinkCards from '../components/LinkCards.jsx'
+import { serviceIcons } from '../components/icons/Icons.jsx'
 import { sitePhotos } from '../data/sitePhotos.js'
 import { suppliedPhotos } from '../data/suppliedPhotos.js'
 
-const ways = [
-  { icon: 'harvest', title: 'Shop with us', body: 'Tell us your area and what you would like to find on the shelves.', to: '/contact?type=products', action: 'Register your interest' },
-  { icon: 'community', title: 'Supply us', body: 'Farmers and grower groups, tell us what you grow, where, and when it is ready.', to: '/contact?type=products', action: 'Offer your produce' },
-  { icon: 'farming', title: 'Our teas', body: 'The Uzima Collection of herbal teas, from TereBra Botanicals.', to: '/botanicals', action: 'See the teas' },
+// Layout from Dennis's v3 design. No shop is open, so everything here is a plan. Claims such as "100%
+// traceable" and "0 synthetic chemicals", and prices, are left out until confirmed (docs/sign-off.md).
+const journey = [
+  { title: 'Seed', body: 'Indigenous varieties chosen for flavour, nutrition and the local climate.' },
+  { title: 'Soil', body: 'Compost and cover crops that build living soil.' },
+  { title: 'Grow', body: 'Kenyan growers producing food close to the land they know.' },
+  { title: 'Harvest', body: 'Picked when ready and handled with care.' },
+  { title: 'Shop', body: 'On the shelf with the story of who grew it and where.' },
+  { title: 'Table', body: 'Good food for your family, with value going back to the grower.' },
 ]
 
-// What we hope to stock. No prices, sourcing figures or farming-method claims until they are confirmed.
 const shelves = [
-  { title: 'Fresh produce', body: 'Leafy greens, tomatoes, avocados, root vegetables and herbs in season.' },
-  { title: 'Indigenous grains', body: 'Finger millet, sorghum and amaranth.' },
-  { title: 'Pantry staples', body: 'Honey, dried legumes, cooking oils and spices.' },
-  { title: 'Herbal teas', body: 'The Uzima Collection, from TereBra Botanicals.' },
+  { icon: '🥬', title: 'Fresh produce', items: ['Leafy greens', 'Tomatoes', 'Avocados', 'Root vegetables', 'Herbs'] },
+  { icon: '🌾', title: 'Indigenous grains', items: ['Finger millet', 'Sorghum', 'Amaranth'] },
+  { icon: '🍵', title: 'Herbal teas', items: ['The Uzima Collection', 'From TereBra Botanicals'] },
+  { icon: '🍯', title: 'Pantry staples', items: ['Honey', 'Cooking oils', 'Dried legumes', 'Spices'] },
+]
+
+const aims = [
+  { icon: 'advisory', title: 'Know your grower', body: 'We want you to see who grew your food, and where.' },
+  { icon: 'farming', title: 'Care for the soil', body: 'We want to work with growers who look after their land.' },
+  { icon: 'community', title: 'Fair returns', body: 'We want growers to share in the value of what they grow.' },
 ]
 
 export default function Uzima() {
   return (
-    <>
-      <Section>
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          <Reveal>
-            <span className="eyebrow">Uzima Farm Shops · Planned</span>
-            <h1 className="mt-3 text-4xl leading-[1.1] sm:text-5xl">From our villages to your dinner table.</h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-body">
-              Uzima means wholeness. We are planning farm shops that bring responsibly sourced food from
-              rural growers to city families, so you know who grew your food and how.
-            </p>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-body">
-              No shop is open yet. We will list each location here when it opens.
-            </p>
-            <Button to="/contact?type=products" size="lg" className="mt-8">Tell us where you would shop</Button>
-          </Reveal>
-          <Photo photo={sitePhotos.market} />
+    <div className="v3">
+      <section className="uzima-hero">
+        <div className="uzima-hero-bg">
+          <img src={`${sitePhotos.market.base}-1200.webp`} alt={sitePhotos.market.alt} />
+          <div className="uzima-hero-overlay" />
         </div>
-      </Section>
-      <Section tone="muted">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
-          <Photo photo={suppliedPhotos.farmShop} />
-          <div>
-            <SectionHeading title="What we plan to put on the shelves." />
-            <dl className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
-              {shelves.map((s) => (
-                <div key={s.title} className="border-t-2 border-brand pt-4">
-                  <dt className="font-display text-xl font-semibold text-ink">{s.title}</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-body">{s.body}</dd>
-                </div>
-              ))}
-            </dl>
+        <div className="uzima-hero-content wrap">
+          <div className="hero-text">
+            <h1>Uzima Farm Shops</h1>
+            <p className="uzima-hero-sub">From our villages to your dinner table. We are planning farm shops that link rural growers with city families.</p>
+            <div className="hero-row">
+              <div className="uzima-hero-badge"><span className="uzima-badge-dot" /><span>Planned</span></div>
+              <Link to="/contact?type=products" className="btn btn-green">Register interest</Link>
+            </div>
           </div>
         </div>
-      </Section>
-      <Section>
-        <SectionHeading title="Be part of it early." />
-        <LinkCards items={ways} className="mt-10" />
-      </Section>
-      <WellnessThread current="/uzima" />
-    </>
+      </section>
+
+      <section className="uzima-vision">
+        <div className="wrap">
+          <Reveal className="uzima-vision-inner">
+            <div className="uzima-vision-text">
+              <p className="section-label">The vision</p>
+              <h2>Know your food</h2>
+              <p>Uzima means wholeness. We want you to know who grew your food and how. No shop is open yet, and we will list each one here when it opens.</p>
+            </div>
+            <div className="uzima-vision-img">
+              <img src={`${suppliedPhotos.farmShop.base}-960.webp`} alt={suppliedPhotos.farmShop.alt} loading="lazy" />
+              <p className="photo-note">{suppliedPhotos.farmShop.caption}</p>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="wrap">
+        <Reveal className="text-center">
+          <p className="section-label">The plan</p>
+          <h2>From seed to table</h2>
+        </Reveal>
+        <div className="uzima-timeline">
+          <div className="uzima-timeline-line" />
+          {journey.map((s, i) => (
+            <Reveal key={s.title}>
+              <div className={`uzima-tl-item ${i % 2 ? 'uzima-tl-right' : 'uzima-tl-left'}`}>
+                <div className="uzima-tl-dot" aria-hidden="true">0{i + 1}</div>
+                <div className="uzima-tl-card"><h3>{s.title}</h3><p>{s.body}</p></div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="uzima-cat-section">
+        <div className="wrap">
+          <Reveal className="text-center">
+            <p className="section-label">What we hope to stock</p>
+            <h2>Four shelves to start with</h2>
+          </Reveal>
+          <div className="uzima-cat-grid">
+            {shelves.map((s, i) => (
+              <Reveal key={s.title} delay={i * 80}>
+                <div className="uzima-cat-card">
+                  <div className="uzima-cat-icon" aria-hidden="true">{s.icon}</div>
+                  <h3>{s.title}</h3>
+                  <ul className="uzima-cat-items">{s.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap">
+        <Reveal className="text-center">
+          <p className="section-label">What we are aiming for</p>
+          <h2>Good for you, good for growers</h2>
+        </Reveal>
+        <div className="uzima-values">
+          {aims.map((v, i) => {
+            const Icon = serviceIcons[v.icon]
+            return (
+              <Reveal key={v.title} delay={i * 60}>
+                <div className="uzima-val-card">
+                  <div className="uzima-val-icon"><Icon width={26} height={26} aria-hidden="true" /></div>
+                  <h3>{v.title}</h3>
+                  <p>{v.body}</p>
+                </div>
+              </Reveal>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="uzima-cta-section">
+        <div className="wrap">
+          <Reveal className="dark-band text-center">
+            <h2>Be part of it early</h2>
+            <p style={{ marginTop: 12 }}>Tell us where you would shop, or what you grow and could supply.</p>
+            <div className="hero-row" style={{ justifyContent: 'center' }}>
+              <Link to="/contact?type=products" className="btn btn-green">Get in touch</Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+    </div>
   )
 }

@@ -34,7 +34,7 @@ export const shopSections = [
     title: 'Activities and appointments',
     intro: 'Request a place and we will confirm the date and price with you.',
     items: [
-      { icon: 'restore', title: 'Hikes', body: 'Planned group walks from Karura Forest to the Aberdares.', to: '/wellness', action: 'See coming hikes' },
+      { icon: 'restore', title: 'Hikes', body: 'Guided group walks, planned for beginners and regular hikers.', to: '/wellness', action: 'See coming hikes' },
       { icon: 'wellness', title: 'Yoga and workshops', body: 'Sessions for beginners and regulars, and for companies.', to: '/wellness', action: 'See coming sessions' },
       { icon: 'community', title: 'Wellness appointment', body: 'Ask for an appointment and we will arrange a time.', to: '/wellness#book', action: 'Request an appointment' },
     ],

@@ -81,6 +81,18 @@ export const events = [
   },
 ]
 
+// What /wellness shows today: planned activities from Dennis's v3 design, with no dates or prices until
+// they are agreed. `events` above, with its provisional dates, is not shown (components/EventCalendar.jsx).
+// `photo` is a key of data/suppliedPhotos.js.
+export const activities = [
+  { id: 'forest-walk', type: 'Hike', title: 'Forest Restoration Walk', time: 'Half day', level: 'All levels', photo: 'hike', body: 'Walk through indigenous forest and learn about native trees, soil and how a forest recovers.' },
+  { id: 'sunrise-yoga', type: 'Yoga', title: 'Sunrise Yoga in the Forest', time: 'Morning session', level: 'Beginner', photo: 'yoga', body: 'Gentle morning yoga among the trees.' },
+  { id: 'breathwork', type: 'Breathwork', title: 'Forest Breathwork', time: 'Morning session', level: 'All levels', photo: 'yoga', body: 'Slow, guided breathing outdoors, with time to rest.' },
+  { id: 'tea-blending', type: 'Workshop', title: 'Herbal Tea Blending', time: 'Half day', level: 'All levels', photo: 'herbs', body: 'Learn how herbs are blended for tea, and take home a blend of your own.' },
+  { id: 'biodiversity', type: 'Hike', title: 'Biodiversity Trail', time: 'Full day', level: 'Intermediate', photo: 'hike', body: 'A longer guided walk to look for highland plants and birds.' },
+  { id: 'retreat', type: 'Retreat', title: 'Weekend Wellness Retreat', time: 'Friday to Sunday', level: 'All levels', photo: 'yoga', body: 'Two nights of yoga, nature walks, workshops and good food.' },
+]
+
 export const eventTypes = [
   { id: 'hike', name: 'Hikes', one: 'Hike' },
   { id: 'yoga', name: 'Yoga', one: 'Yoga' },
