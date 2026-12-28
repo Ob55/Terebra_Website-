@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import { serviceIcons } from '../components/icons/Icons.jsx'
-import { sitePhotos } from '../data/sitePhotos.js'
 import { suppliedPhotos } from '../data/suppliedPhotos.js'
+import { v3Photos } from '../data/v3Photos.js'
 
 // Layout from Dennis's v3 design. No shop is open, so everything here is a plan. Claims such as "100%
 // traceable" and "0 synthetic chemicals", and prices, are left out until confirmed (docs/sign-off.md).
@@ -33,7 +33,7 @@ export default function Uzima() {
     <div className="v3">
       <section className="uzima-hero">
         <div className="uzima-hero-bg">
-          <img src={`${sitePhotos.market.base}-1200.webp`} alt={sitePhotos.market.alt} />
+          <img {...v3Photos.shop} />
           <div className="uzima-hero-overlay" />
         </div>
         <div className="uzima-hero-content wrap">

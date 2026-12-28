@@ -5,14 +5,15 @@
 //     starts: '14 March 2027', price: 'KES 5,000', body: 'What you will learn.' }
 export const courses = []
 
-// Subject areas shown while courses are being prepared. TO CONFIRM (docs/sign-off.md).
-export const subjects = [
-  { icon: 'restore', photo: 'restore', title: 'Restoring land', body: 'Soil, water and choosing indigenous trees and shrubs.' },
-  { icon: 'nursery', photo: 'grow', title: 'Running a nursery', body: 'From collecting seed to field-ready seedlings.' },
-  { icon: 'book', photo: 'preserve', title: 'Indigenous plants', body: 'Getting to know African plants and the knowledge around them.' },
-  { icon: 'farming', photo: 'empower', title: 'Regenerative farming', body: 'Practices that rebuild soil and keep land productive.' },
-  { icon: 'bees', photo: 'nourish', title: 'Livestock and bees', body: 'Husbandry, feeds and beekeeping on an integrated farm.' },
-  { icon: 'advisory', photo: 'discover', title: 'Farming as a business', body: 'Planning, costs, markets and records.' },
+// Proposed courses from Dennis's v3 design, shown until real ones open. TO CONFIRM (docs/sign-off.md).
+// Course lengths are left out until they are agreed. `photo` is a key of data/v3Photos.js.
+export const proposed = [
+  { photo: 'gardener', level: 'Beginner', title: 'Regenerative Agriculture Fundamentals', body: 'Soil health, composting, water harvesting, cover crops and no-till for small farms.' },
+  { photo: 'herbs', level: 'Beginner', title: 'Introduction to Herbal Science', body: 'Botany, traditional uses, preparation and safety of East African plants.' },
+  { photo: 'waterTank', level: 'Beginner', title: 'Nutrition and Indigenous Foods', body: 'Traditional African crops, what they offer and how to plan meals with them.' },
+  { photo: 'maize', level: 'Intermediate', title: 'Land Restoration in Practice', body: 'Assessing degraded land, planning its restoration, choosing species and monitoring.' },
+  { photo: 'solar', level: 'Beginner', title: 'Sustainable Living Systems', body: 'Renewable energy, water, waste and growing food at home.' },
+  { photo: 'breath', level: 'Intermediate', title: 'Wellness Facilitation', body: 'Designing and leading wellness activities in nature.' },
 ]
 
 // Free courses run by other organisations, from Dennis's v3 design. Check the links from time to time.

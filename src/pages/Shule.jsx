@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import ShuleChat from '../components/ShuleChat.jsx'
-import { freeCourses, subjects } from '../data/courses.js'
-import { pillarPhotos } from '../data/pillarPhotos.js'
+import { freeCourses, proposed } from '../data/courses.js'
+import { v3Photos } from '../data/v3Photos.js'
 
 export default function Shule() {
   return (
@@ -40,17 +40,17 @@ export default function Shule() {
       <section className="wrap">
         <Reveal>
           <p className="section-label">Coming from TereBra</p>
-          <h2>What we plan to teach</h2>
+          <h2>Proposed courses</h2>
         </Reveal>
         <div className="shule-course-grid" style={{ marginTop: 32 }}>
-          {subjects.map((s, i) => (
+          {proposed.map((s, i) => (
             <Reveal key={s.title} delay={(i % 2) * 60}>
               <div className="shule-course-card">
                 <div className="shule-course-img">
-                  <img src={`${pillarPhotos[s.photo].base}-800.webp`} alt={pillarPhotos[s.photo].alt} loading="lazy" />
+                  <img {...v3Photos[s.photo]} loading="lazy" />
                   <div className="shule-course-badge">Coming soon</div>
                 </div>
-                <div className="shule-course-body"><h3>{s.title}</h3><p>{s.body}</p></div>
+                <div className="shule-course-body"><div className="shule-course-tags"><span className="tag tag-green">{s.level}</span></div><h3>{s.title}</h3><p>{s.body}</p></div>
               </div>
             </Reveal>
           ))}

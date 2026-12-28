@@ -1,25 +1,41 @@
-// The shop's five sections, in the same order as data/doors.js.
-// `items` are arranged with our team (no cart). The teas come from data/uzima.js.
+import { proposed } from './courses.js'
+import { activities } from './wellness.js'
+
+// The shop's five sections, in the same order as data/doors.js, with the services and produce from
+// Dennis's v3 design. `items` are arranged with our team (no cart). The teas come from data/uzima.js.
+// Farm prices and farming-method claims are left out until confirmed (docs/sign-off.md).
+const service = (title, body) => ({ title, body, to: '/consultation', action: 'Book a consultation' })
+const produce = (title, body) => ({ title, body, status: 'Coming soon', to: '/contact?type=products', action: 'Register interest' })
+
 export const shopSections = [
   {
     id: 'agriservices',
     name: 'AgriServices',
-    title: 'For your land',
-    intro: 'Seedlings and advice for farms, homes, schools and organisations.',
+    title: 'Consultancy services',
+    intro: 'Agriculture and land services. Prices are given on request.',
     items: [
-      { icon: 'nursery', title: 'Indigenous tree seedlings', body: 'Tell us your county, the size of the land and how many trees you need. We will advise on species and send a price.', to: '/contact?type=restoration', action: 'Ask for a price' },
-      { icon: 'advisory', title: 'Land and farm consultation', body: 'Talk through your land with our team, starting with a conversation and then a site visit.', to: '/consultation', action: 'Book a consultation' },
-      { icon: 'restore', title: 'Restoration project', body: 'For organisations and larger landowners. We assess the site, plan the restoration and plant.', to: '/contact?type=restoration', action: 'Send a project enquiry' },
+      { title: 'Indigenous tree seedlings', body: 'Tell us your county, the size of the land and how many trees you need. We will advise on species and send a price.', to: '/contact?type=restoration', action: 'Ask for a price' },
+      service('Land strategy and tenure', 'Finding a site, due diligence and advice on tenure for farming and conservation land.'),
+      service('Land restoration', 'Soil rehabilitation, water harvesting and replanting with indigenous species.'),
+      service('Production areas', 'Irrigation design, field layout, crop planning and inputs for new and existing areas.'),
+      service('Farm management', 'Running the farm, planning the team, looking after crops and keeping track of progress.'),
+      service('After the harvest', 'Drying, grading, packaging, storage and processing.'),
+      service('Outgrower programmes', 'Smallholder networks, training, inputs and routes to market.'),
     ],
   },
   {
     id: 'uzima',
     name: 'Uzima Farm Shops',
-    title: 'From the farm',
-    intro: 'Food from Kenyan growers. These are in development, so tell us what you want first.',
+    title: 'Farm produce',
+    intro: 'Uzima Farm Shops are planned. Tell us what you want first and we will let you know when it is ready.',
     items: [
-      { icon: 'harvest', title: 'Kenyan cashew nuts', status: 'Coming soon', body: 'Cashews grown and processed in Kenya.', to: '/contact?type=products', action: 'Tell me when ready' },
-      { icon: 'farming', title: 'Dryland grain flours', status: 'Coming soon', body: 'Flours from grains that do well in Kenya’s drylands.', to: '/contact?type=products', action: 'Tell me when ready' },
+      produce('Fresh vegetables', 'Kale, spinach, tomatoes, onions and seasonal greens.'),
+      produce('Fruits', 'Avocados, mangoes, passion fruit and bananas.'),
+      produce('Indigenous grains', 'Finger millet, sorghum, amaranth and flours made from them.'),
+      produce('Fresh herbs and spices', 'Rosemary, basil, lemongrass, turmeric and indigenous herbs.'),
+      produce('Honey', 'Honey from Kenyan beekeepers.'),
+      produce('Eggs', 'Eggs from Kenyan farms.'),
+      produce('Kenyan cashew nuts', 'Cashews grown and processed in Kenya.'),
     ],
   },
   {
@@ -31,21 +47,15 @@ export const shopSections = [
   {
     id: 'wellness',
     name: 'TereBra Wellness',
-    title: 'Activities and appointments',
-    intro: 'Request a place and we will confirm the date and price with you.',
-    items: [
-      { icon: 'restore', title: 'Hikes', body: 'Guided group walks, planned for beginners and regular hikers.', to: '/wellness', action: 'See coming hikes' },
-      { icon: 'wellness', title: 'Yoga and workshops', body: 'Sessions for beginners and regulars, and for companies.', to: '/wellness', action: 'See coming sessions' },
-      { icon: 'community', title: 'Wellness appointment', body: 'Ask for an appointment and we will arrange a time.', to: '/wellness#book', action: 'Request an appointment' },
-    ],
+    title: 'Wellness activities',
+    intro: 'Hikes, yoga, breathwork, workshops and retreats. We will confirm the date and price with you.',
+    items: activities.map((a) => ({ title: a.title, body: `${a.time}. ${a.body}`, photo: a.photo, status: 'Coming soon', to: '/wellness#book', action: 'Register interest' })),
   },
   {
     id: 'shule',
     name: 'TereBra Shule',
     title: 'Courses',
-    intro: 'Learn about land, farming and African indigenous plants.',
-    items: [
-      { icon: 'book', title: 'Courses', status: 'Coming soon', body: 'Our first courses are being prepared. See the subjects and tell us which one you want.', to: '/shule', action: 'See the subjects' },
-    ],
+    intro: 'Learn about land, farming, plants and healthy living.',
+    items: proposed.map((c) => ({ title: c.title, body: c.body, photo: c.photo, status: 'Coming soon', to: '/contact?type=courses', action: 'Register interest' })),
   },
 ]

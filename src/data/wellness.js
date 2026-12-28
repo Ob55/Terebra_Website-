@@ -83,14 +83,15 @@ export const events = [
 
 // What /wellness shows today: planned activities from Dennis's v3 design, with no dates or prices until
 // they are agreed. `events` above, with its provisional dates, is not shown (components/EventCalendar.jsx).
-// `photo` is a key of data/suppliedPhotos.js.
+// `photo` is a key of data/v3Photos.js. The design gave Murang'a and Nandi as the counties, but
+// data/locations.js says Nyeri and Nakuru, so only the place names are shown until that is settled.
 export const activities = [
-  { id: 'forest-walk', type: 'Hike', title: 'Forest Restoration Walk', time: 'Half day', level: 'All levels', photo: 'hike', body: 'Walk through indigenous forest and learn about native trees, soil and how a forest recovers.' },
-  { id: 'sunrise-yoga', type: 'Yoga', title: 'Sunrise Yoga in the Forest', time: 'Morning session', level: 'Beginner', photo: 'yoga', body: 'Gentle morning yoga among the trees.' },
-  { id: 'breathwork', type: 'Breathwork', title: 'Forest Breathwork', time: 'Morning session', level: 'All levels', photo: 'yoga', body: 'Slow, guided breathing outdoors, with time to rest.' },
-  { id: 'tea-blending', type: 'Workshop', title: 'Herbal Tea Blending', time: 'Half day', level: 'All levels', photo: 'herbs', body: 'Learn how herbs are blended for tea, and take home a blend of your own.' },
-  { id: 'biodiversity', type: 'Hike', title: 'Biodiversity Trail', time: 'Full day', level: 'Intermediate', photo: 'hike', body: 'A longer guided walk to look for highland plants and birds.' },
-  { id: 'retreat', type: 'Retreat', title: 'Weekend Wellness Retreat', time: 'Friday to Sunday', level: 'All levels', photo: 'yoga', body: 'Two nights of yoga, nature walks, workshops and good food.' },
+  { id: 'forest-walk', type: 'Hike', title: 'Forest Restoration Walk', time: 'Half day', place: 'Kigogoini', level: 'All levels', photo: 'hike', body: 'Walk through indigenous forest and learn about native tree species, soil and how a forest recovers.' },
+  { id: 'sunrise-yoga', type: 'Yoga', title: 'Sunrise Yoga in the Forest', time: 'Morning session', place: 'Kigogoini', level: 'Beginner', photo: 'yoga', body: 'Gentle morning yoga surrounded by indigenous trees.' },
+  { id: 'breathwork', type: 'Breathwork', title: 'Forest Breathwork', time: 'Morning session', place: 'Kigogoini', level: 'All levels', photo: 'breath', body: 'Guided breathing under the forest canopy, with time to slow down and rest.' },
+  { id: 'tea-blending', type: 'Workshop', title: 'Herbal Tea Blending Masterclass', time: 'Half day', place: 'Kigogoini', level: 'All levels', photo: 'herbs', body: 'Learn the art of herbal blending and take home a custom blend of your own.' },
+  { id: 'biodiversity', type: 'Hike', title: 'Biodiversity Trail', time: 'Full day', place: 'Kiptangwanyi', level: 'Intermediate', photo: 'garden', body: 'A guided trail through highland forest to look for plants and birds.' },
+  { id: 'retreat', type: 'Retreat', title: 'Weekend Wellness Retreat', time: 'Friday to Sunday', place: 'Kigogoini', level: 'All levels', photo: 'meditation', body: 'Two nights in the forest with yoga, guided meditation, nature walks, workshops and farm-to-table meals.' },
 ]
 
 export const eventTypes = [

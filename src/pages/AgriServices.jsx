@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import { serviceIcons } from '../components/icons/Icons.jsx'
-import { pillarPhotos } from '../data/pillarPhotos.js'
-import { sitePhotos } from '../data/sitePhotos.js'
+import { v3Photos } from '../data/v3Photos.js'
 import { PHONE, PHONE_HREF, WHATSAPP_URL } from '../data/site.js'
 
 // Layout from Dennis's v3 design. Its performance figures (hectares, yields, crops and years) are left
@@ -34,7 +33,7 @@ export default function AgriServices() {
     <div className="v3">
       <section className="agri-hero">
         <div className="agri-hero-bg">
-          <img src={`${pillarPhotos.grow.base}-1200.webp`} alt={pillarPhotos.grow.alt} />
+          <img {...v3Photos.harvest} />
           <div className="agri-hero-overlay" />
         </div>
         <div className="agri-hero-content wrap">
@@ -91,12 +90,11 @@ export default function AgriServices() {
       <section className="wrap">
         <Reveal className="agri-split">
           <div className="agri-split-img">
-            <img src={`${sitePhotos.restored.base}-1200.webp`} alt={sitePhotos.restored.alt} loading="lazy" />
-            <p className="photo-note">{sitePhotos.restored.caption}</p>
+            <img {...v3Photos.crates} loading="lazy" />
           </div>
           <div className="agri-split-body">
             <p className="section-label">Land restoration</p>
-            <h2>From degraded land to working land</h2>
+            <h2>From degraded land to productive enterprise</h2>
             <p>We plant and propagate African indigenous trees and shrubs, rebuild soil and protect water, so that land can support people and nature again.</p>
             <Link to="/land-restoration" className="btn btn-forest" style={{ marginTop: 24 }}>Learn about land restoration</Link>
           </div>
