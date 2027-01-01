@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import PlanBand from '../components/PlanBand.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { v3Photos } from '../data/v3Photos.js'
 import { TAGLINE } from '../data/site.js'
@@ -31,6 +32,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <PlanBand />
 
       <section className="wrap">
         <Reveal>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Logo from './Logo.jsx'
 import { navItems } from '../data/nav.js'
+import { PLAN_URL } from '../data/site.js'
 import { useShop } from '../shop/ShopContext.jsx'
 
 export default function Navbar() {
@@ -46,6 +47,7 @@ export default function Navbar() {
             ))}
           </ul>
           <div className="nav-actions">
+            <a href={PLAN_URL} className="btn btn-green nav-plan">Get my plan</a>
             <Link to="/cart" className="nav-cart" aria-label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
