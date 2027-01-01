@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import HealthDisclaimer from '../components/HealthDisclaimer.jsx'
 import Photo from '../components/Photo.jsx'
-import PlanBand from '../components/PlanBand.jsx'
+import AccountBand from '../components/AccountBand.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { productPhotos } from '../data/productPhotos.js'
 import { uzimaTeas } from '../data/uzima.js'
@@ -32,7 +32,7 @@ export default function Botanicals() {
         <HealthDisclaimer className="mt-10" />
       </section>
 
-      <PlanBand />
+      <AccountBand />
 
       <section className="wrap text-center">
         <Link to="/about" className="btn btn-forest">Learn about TereBra</Link>

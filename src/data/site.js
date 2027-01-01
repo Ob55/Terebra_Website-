@@ -32,8 +32,8 @@ export const PHONE_HREF = 'tel:+254726535597'
 export const WHATSAPP_URL = 'https://wa.me/254726535597'
 
 // The patient portal lives in the Terebra ERP, a separate project with its own repository.
-// PLAN_URL opens the goal quiz, which needs no sign-in.
-export const PLAN_URL = 'https://erp-system.terebra.africa/start'
+// REGISTER_URL shows the registration page even to someone already signed in; /start would skip to their dashboard.
+export const REGISTER_URL = 'https://erp-system.terebra.africa/register'
 export const SIGN_IN_URL = 'https://erp-system.terebra.africa/login'
 
 // The TereBra Botanicals consumer shop is a separate website. Its address is
